@@ -24,15 +24,15 @@
         <div class="eyebrow">TABLE TENNIS PORTAL · OKINAWA</div>
         <h1>卓球を、<br><span>学ぶ・遊ぶ・手に入れる。</span></h1>
         <p class="lead" id="tagline">PingPongMasterは、沖縄から発信する卓球の総合サイトです。技の解説、卓球ゲーム、練習に役立つ資料を、ひとつの場所にまとめています。</p>
-        <div class="row"><a class="btn pri big" href="game/">ゲームを無料で遊ぶ</a><a class="btn big" href="learn.html">技を学ぶ</a></div>
+        <div class="row"><a class="btn pri big" href="gamecenter.html">ゲームセンターで遊ぶ</a><a class="btn big" href="learn.html">技を学ぶ</a></div>
       </div>
-      <a class="shot" style="padding:0;display:block;border-radius:18px;overflow:hidden;border:1px solid var(--line)" href="game/"><img src="assets/ppm-cover.png" alt="卓球ゲームPING PONG MASTERの画面。ネオンの卓球台で2人の選手が打ち合っている" width="1200" height="675"></a>
+      <a class="shot" style="padding:0;display:block;border-radius:18px;overflow:hidden;border:1px solid var(--line)" href="gamecenter.html"><img src="assets/ppm-cover.png" alt="卓球ゲームPING PONG MASTERの画面。ネオンの卓球台で2人の選手が打ち合っている" width="1200" height="675"></a>
     </section>
     <nav class="hub" aria-label="コンテンツ">
       <a href="learn.html"><small>LEARN</small><b>技を学ぶ</b><span>ドライブ・チキータ・ツッツキなど11の技</span></a>
-      <a href="game/"><small>GAME</small><b>ゲーム</b><span>琉球ビーチで練習、世界の選手と試合</span></a>
+      <a href="gamecenter.html"><small>GAME CENTER</small><b>ゲームセンター</b><span>ネオンの卓球ゲーム。無料で2回、500円で遊び放題</span></a>
+      <a href="#learnsite"><small>QUIZ &amp; STUDY</small><b>学習サイト</b><span>クイズ1032問・戦術・回転理論。用語集は無料</span></a>
       <a href="store.html"><small>STORE</small><b>ストア</b><span>資料・PDF・動画・ゲーム・アプリ</span></a>
-      <a href="#videos"><small>VIDEO</small><b>動画</b><span>プレー動画と解説</span></a>
     </nav>
   </div>
 
@@ -45,9 +45,22 @@
 
   <section class="block band">
     <div class="wrap" style="padding-block:6px">
-      <div class="sec-head"><div><div class="eyebrow">GAME</div><h2>卓球ゲーム PING PONG MASTER</h2></div></div>
-      <p class="muted" style="margin:0 0 14px;max-width:40em">ネオンの卓球台で、技を練習して級を上げ、世界の選手と試合や大会に挑みます。スマホ・iPad・パソコンで遊べて、無料で2回試せます。気に入ったら買い切り500円でずっと遊べます。</p>
-      <div class="row"><a class="btn pri" href="game/">無料で遊ぶ</a><a class="btn" href="item.html?id=ppm-game">フル版について</a></div>
+      <div class="sec-head"><div><div class="eyebrow">GAME CENTER</div><h2>ゲームセンター</h2></div></div>
+      <p class="muted" style="margin:0 0 14px;max-width:40em">ネオンの卓球台で、技を練習して級を上げ、世界の選手と試合や大会に挑みます。スマホ・iPad・パソコンで遊べて、無料で2回試せます。気に入ったら買い切り500円で遊び放題。新しいゲームも順に追加していきます。</p>
+      <div class="row"><a class="btn pri" href="gamecenter.html">ゲームセンターへ</a><a class="btn" href="game/">いますぐ無料で遊ぶ</a></div>
+    </div>
+  </section>
+
+  <section class="block" id="learnsite">
+    <div class="wrap">
+      <div class="sec-head"><div><div class="eyebrow">QUIZ &amp; STUDY</div><h2>学習サイト</h2></div></div>
+      <div class="promo">
+        <img src="assets/ppm-learn-cover.png" alt="卓球の学習サイトの表紙。クイズ1032問、戦術、回転理論、体幹トレーニング、練習メニュー" width="1200" height="675" loading="lazy">
+        <div class="in">
+          <p style="margin:0">クイズ全1032問、戦術、回転理論、体幹トレーニング、練習メニュー。<b>用語集（358語）はずっと無料</b>。各項目の最初の3つも無料でためせます。全部ひらくパスは、買い切り1,000円です。</p>
+          <div class="row"><a class="btn pri" href="item.html?id=ppm-learn">くわしく見る</a><a class="btn" id="learnOpen" href="#" target="_blank" rel="noopener" hidden>無料でためす</a></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -88,6 +101,7 @@
   const show=list.slice(0,3);
   const soon=['document','video','app'].filter(c=>!list.some(p=>p.category===c)).slice(0,Math.max(0,3-show.length));
   document.getElementById('pick').innerHTML=show.map(p=>`<a class="card" href="item.html?id=${encodeURIComponent(p.id)}"><div class="img">${p.image?`<img src="${esc(p.image)}" alt="" loading="lazy">`:''}</div><div class="body"><span class="cat">${esc(CATS[p.category]||'')}</span><span class="t">${esc(p.title)}</span><span class="muted" style="font-size:13px">${esc(p.short||'')}</span><span class="p">${p.price?yen(p.price):'無料'}</span></div></a>`).concat(soon.map(c=>`<div class="card soon"><div class="img">${esc(CATS[c])}</div><div class="body"><span class="t">準備中</span><span class="muted" style="font-size:13px">公開までもうしばらくお待ちください。</span></div></div>`)).join('');
+  if(S.learnUrl){const a=document.getElementById('learnOpen');a.href=S.learnUrl;a.hidden=false}
   document.getElementById('videoBox').innerHTML=S.youtubeUrl?`<p class="muted" style="margin:0 0 12px">プレー動画や技の解説をYouTubeで公開しています。</p><a class="btn pri" href="${esc(S.youtubeUrl)}" target="_blank" rel="noopener">YouTubeで見る</a>`:'<p class="muted" style="margin:0">動画は準備中です。</p>';
   document.getElementById('news').innerHTML=(S.news||[]).map(n=>{const inner=`<time datetime="${esc(n.date)}">${esc(String(n.date).replace(/-/g,'.'))}</time><span>${esc(n.title)}</span>`;return n.url?`<a href="${esc(n.url)}">${inner}</a>`:`<div>${inner}</div>`}).join('')||'<p class="muted">お知らせはまだありません。</p>';
   document.getElementById('contact').textContent=S.email?('メール：'+S.email):'お問い合わせ先は準備中です。';

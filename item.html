@@ -18,14 +18,16 @@
 </main>
 <script>
 (async()=>{
-  const {esc,yen,products,CATS,S,buyUrl}=STORE;
+  const {esc,yen,products,CATS,S,buyUrl,shareHtml}=STORE;
   const id=new URLSearchParams(location.search).get('id');
-  const p=(await products()).find(x=>x.id===id);
+  const all=await products();const p=all.find(x=>x.id===id);
   const box=document.getElementById('item');
   if(!p){box.innerHTML='<div class="panel"><h1>商品が見つかりません</h1><p>リンクが古い可能性があります。<a href="store.html#items">ストアへ</a></p></div>';return}
   document.title=p.title+' | '+(S.name||'STORE');
   const buy=buyUrl(p);
-  const isGame=p.type==='game';
+  const isGame=p.type==='game',isLic=p.type==='license',codeType=isGame||isLic;
+  const rel=p.related?all.find(x=>x.id===p.related):null;
+  const ext=u=>/^https?:\/\//.test(u||'');
   box.innerHTML=`
   <div style="display:flex;flex-direction:column;gap:18px;min-width:0">
     <div class="media">${p.image?`<img src="${esc(p.image)}" alt="${esc(p.title)}の画像">`:''}</div>
@@ -33,19 +35,23 @@
     ${p.bullets&&p.bullets.length?`<div><h2 style="font-size:18px;margin-bottom:8px">できること</h2><ul class="points">${p.bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul></div>`:''}
     <div><h2 style="font-size:18px;margin-bottom:8px">説明</h2><p class="desc">${esc(p.description||'')}</p></div>
     ${p.requirements?`<div><h2 style="font-size:18px;margin-bottom:8px">動作環境</h2><p class="note" style="margin:0">${esc(p.requirements)}</p></div>`:''}
+    ${rel?`<a class="card" style="flex-direction:row;align-items:center" href="${rel.id==='ppm-game'?'gamecenter.html':'item.html?id='+encodeURIComponent(rel.id)}"><div class="img" style="width:140px;flex:none;aspect-ratio:16/9">${rel.image?`<img src="${esc(rel.image)}" alt="" loading="lazy">`:''}</div><div class="body"><span class="cat">あわせてどうぞ</span><span class="t">${esc(rel.title)}</span><span class="p">${rel.price?yen(rel.price):'無料'}</span></div></a>`:''}
   </div>
   <aside class="buybox" aria-label="購入">
-    <div class="price">${p.price?yen(p.price):'無料'}<small>${p.price?'税込・買い切り':''}</small></div>
-    ${isGame?`<a class="btn big" href="${esc(p.playUrl||'game/')}">まずは無料で遊ぶ（${p.freePlays||2}回まで）</a>`:''}
+    ${p.badge?`<span class="chip on" style="align-self:flex-start">${esc(p.badge)}</span>`:''}<div class="price">${p.price?yen(p.price):'無料'}<small>${p.price?'税込・買い切り':''}</small></div>
+    ${codeType&&(p.freeUrl||p.playUrl)?`<a class="btn big" href="${esc(p.freeUrl||p.playUrl)}"${ext(p.freeUrl||p.playUrl)?' target="_blank" rel="noopener"':''}>${esc(p.freeLabel||'まずは無料でためす')}</a>`:''}
     ${p.price?(buy?`<a class="btn pri big" href="${esc(buy)}">購入する（カード決済）</a>`:`<button class="btn pri big" disabled>準備中（まだ購入できません）</button>`):''}
     ${S.lineUrl?`<a class="btn line" href="${esc(S.lineUrl)}" target="_blank" rel="noopener">LINEで質問する</a>`:''}
     <div class="notice"><b>ご購入前にご確認ください</b><br>
       ・お支払いはクレジットカード（Stripe）です。<br>
-      ・${isGame?'支払い完了後すぐに、購入完了ページでフル版が使えるようになります。':'支払い完了後すぐに、購入完了ページからダウンロードできます。'}<br>
+      ・${isGame?'支払い完了後すぐに、購入完了ページで遊び放題になります。':isLic?'支払い完了後すぐに、購入完了ページの「学習サイトを開く」ボタンで、全部ひらきます。':'支払い完了後すぐに、購入完了ページからダウンロードできます。'}<br>
+      ${codeType?`・1つの購入コードで${isGame?'遊べる':'使える'}のは1台です。機種変更のときは1回だけ新しい端末に移せます（前の端末では${isGame?'遊べ':'使え'}なくなります）。購入コードは人に教えないでください。<br>`:''}
       ・デジタル商品のため、購入後の返品・キャンセルはできません。不具合で使えない場合は返金します。<br>
       ・購入すると<a href="legal/terms.html">利用規約</a>に同意したものとします。</div>
     <p class="note" style="margin:0"><a href="legal/tokushoho.html">特定商取引法に基づく表記</a>・<a href="legal/privacy.html">プライバシーポリシー</a></p>
+    <div><h2 style="font-size:16px;margin-bottom:8px">友だちにも教える</h2><div id="shareBox"></div></div>
   </aside>`;
+  document.getElementById('shareBox').innerHTML=shareHtml(location.href.split('#')[0],`${p.title}｜${S.name||''}`);
 })();
 </script>
 </body>
