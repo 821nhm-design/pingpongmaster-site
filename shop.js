@@ -23,11 +23,12 @@
 
   function header(){
     const here = location.pathname.split('/').pop() || 'index.html';
-    const L = [['index.html','ホーム'],['learn.html','技を学ぶ'],['game/','ゲーム'],['store.html','ストア'],['restore.html','購入した商品']];
+    const L = [['index.html','ホーム'],['learn.html','技を学ぶ'],['gamecenter.html','ゲームセンター'],['store.html','ストア'],['restore.html','購入した商品']];
+    if (S.learnUrl) L.splice(2, 0, [S.learnUrl, '学習サイト', true]);
     const h = document.createElement('header'); h.className = 'site';
     h.innerHTML = `<div class="wrap"><a class="logo" href="${root}index.html">${esc(S.name || 'PingPongMaster')}</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav">メニュー</button>
-      <nav class="links" id="mainnav" aria-label="メニュー">${L.map(([u,t]) => `<a href="${root}${u}"${here === u ? ' aria-current="page"' : ''}>${t}</a>`).join('')}${S.lineUrl ? `<a class="line" href="${esc(S.lineUrl)}" target="_blank" rel="noopener">LINE</a>` : ''}
+      <nav class="links" id="mainnav" aria-label="メニュー">${L.map(([u,t,ext]) => ext ? `<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>` : `<a href="${root}${u}"${here === u ? ' aria-current="page"' : ''}>${t}</a>`).join('')}${S.lineUrl ? `<a class="line" href="${esc(S.lineUrl)}" target="_blank" rel="noopener">LINE</a>` : ''}
       <button class="skin" type="button" id="skinBtn"></button></nav></div>`;
     document.body.prepend(h);
     const btn = h.querySelector('#skinBtn');
@@ -44,6 +45,23 @@
       <nav aria-label="規約"><a href="${root}legal/tokushoho.html">特定商取引法に基づく表記</a><a href="${root}legal/privacy.html">プライバシーポリシー</a><a href="${root}legal/terms.html">利用規約</a></nav></div>`;
     document.body.append(f);
   }
-  window.STORE = { S, CATS, esc, yen, products, buyUrl, root };
+  /* シェア（友だち・SNS）：X・LINE・Facebook・リンクのコピー・端末の共有メニュー */
+  function shareHtml(url, text){
+    const u = encodeURIComponent(url), t = encodeURIComponent(text);
+    return `<div class="row share" data-url="${esc(url)}" data-text="${esc(text)}">
+      <a class="btn" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${t}&url=${u}">Xでシェア</a>
+      <a class="btn line" target="_blank" rel="noopener" href="https://social-plugins.line.me/lineit/share?url=${u}">LINEで送る</a>
+      <a class="btn" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${u}">Facebook</a>
+      <button class="btn" type="button" data-share-copy>リンクをコピー</button>
+      ${navigator.share ? '<button class="btn" type="button" data-share-native>そのほかのアプリで送る</button>' : ''}</div>`;
+  }
+  document.addEventListener('click', e => {
+    const c = e.target.closest('[data-share-copy]'), n = e.target.closest('[data-share-native]');
+    const box = (c || n) && (c || n).closest('.share');
+    if (!box) return;
+    if (c) { const b = c; (navigator.clipboard ? navigator.clipboard.writeText(box.dataset.url) : Promise.reject()).then(() => { b.textContent = 'コピーしました'; setTimeout(() => { b.textContent = 'リンクをコピー'; }, 2500); }, () => { window.prompt('このリンクをコピーして、送ってください', box.dataset.url); }); }
+    if (n) { navigator.share({ title: S.name || '', text: box.dataset.text, url: box.dataset.url }).catch(() => {}); }
+  });
+  window.STORE = { S, CATS, esc, yen, products, buyUrl, root, shareHtml };
   document.addEventListener('DOMContentLoaded', () => { header(); footer(); document.title = document.title.replace('{shop}', S.name || 'PingPongMaster'); });
 })();

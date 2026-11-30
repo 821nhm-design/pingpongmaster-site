@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ja" data-root="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ゲームセンター｜PingPongMaster</title>
+<meta name="description" content="ネオンの卓球ゲーム「PING PONG MASTER」が遊べるゲームセンター。無料で2回遊べて、気に入ったら500円（買い切り）で遊び放題。スマホ・iPad・パソコンで遊べます。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ゲームセンター｜PingPongMaster">
+<meta property="og:description" content="ネオンの卓球台で世界の選手と勝負！無料で2回遊べて、500円（買い切り）で遊び放題。">
+<meta property="og:image" content="https://pingpongmaster-site.pages.dev/assets/ppm-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070b22">
+<link rel="icon" href="game/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+<script src="shop.js"></script>
+</head>
+<body>
+<main>
+  <div class="wrap">
+    <section class="gc-hero">
+      <div>
+        <div class="eyebrow">GAME CENTER · OKINAWA</div>
+        <h1 class="neon-sign">ゲームセンター</h1>
+        <p class="lead">ネオンの卓球台で、世界の選手と勝負。琉球ビーチで技をみがいて、試合・大会・リーグ戦へ。スマホ・iPad・パソコンで遊べます。</p>
+        <div class="gc-price"><span class="chip on">発売記念価格</span><span class="price" id="price">¥500<small>税込・買い切りで遊び放題</small></span></div>
+        <div class="row" id="cta"><a class="btn pri big" href="game/">無料で遊ぶ（2回まで）</a><span id="buyHere"></span></div>
+        <div class="gc-banner" id="owned" hidden style="margin-top:14px">購入ずみです。この端末では、遊び放題です。</div>
+        <p class="muted" style="font-size:13px;margin:12px 0 0">ログインは不要です。無料の2回が終わったら、500円で続きが遊べます。</p>
+      </div>
+      <a class="shot" href="game/"><img src="assets/ppm-cover.png" alt="卓球ゲームPING PONG MASTERの画面。ネオンの卓球台で2人の選手が打ち合っている" width="1200" height="675"></a>
+    </section>
+  </div>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head"><div><div class="eyebrow">GAMES</div><h2>遊べるゲーム</h2></div></div>
+      <div class="cabs">
+        <article class="cab">
+          <div class="img"><img src="assets/ppm-cover.png" alt="" loading="lazy"><span class="chip on tag">遊べます</span></div>
+          <div class="body"><span class="t">PING PONG MASTER</span>
+            <p>琉球ビーチの練習場で、ドライブ・チキータなど11種類の技をみがき、10級から1級へ。CPU試合、8人トーナメント「RYUKYU OPEN」、6人リーグ戦に挑戦できます。</p>
+            <div class="row"><a class="btn pri" href="game/">遊ぶ</a></div></div>
+        </article>
+        <article class="cab soon">
+          <div class="img">COMING SOON<span class="chip soon tag">準備中</span></div>
+          <div class="body"><span class="t">ライジング道場</span>
+            <p>いま準備しています。公開できるようになったら、ここでお知らせします。</p></div>
+        </article>
+        <article class="cab soon">
+          <div class="img">COMING SOON<span class="chip soon tag">準備中</span></div>
+          <div class="body"><span class="t">こすって回転をかける練習ゲーム</span>
+            <p>ラケットをこすって、回転をかける感覚を練習するゲームを作っています。</p></div>
+        </article>
+      </div>
+      <p class="note" style="margin-top:12px">新しいゲームは、できあがったものから順に追加していきます。追加したゲームも、同じ購入コードで遊べるようにする予定です（時期は決まり次第お知らせします）。</p>
+    </div>
+  </section>
+
+  <section class="block band">
+    <div class="wrap">
+      <div class="eyebrow">HOW IT WORKS</div>
+      <h2>遊びかた・買いかた</h2>
+      <div class="steps">
+        <div><b>1</b><h3>まず無料で2回</h3><p class="muted" style="margin:6px 0 0">登録もログインもなしで、すぐ遊べます。</p></div>
+        <div><b>2</b><h3>500円で遊び放題</h3><p class="muted" style="margin:6px 0 0">カード決済（Stripe）。買い切りで、追加の料金はありません。</p></div>
+        <div><b>3</b><h3>1台で使えます</h3><p class="muted" style="margin:6px 0 0">1つの購入コードで遊べるのは1台。機種変更のときは、1回だけ新しい端末に移せます。</p></div>
+      </div>
+      <div class="notice" style="margin-top:14px;max-width:46em"><b>ご購入前にご確認ください</b><br>
+        ・デジタル商品のため、購入後の返品・キャンセルはできません。不具合で遊べない場合は返金します。<br>
+        ・購入すると<a href="legal/terms.html">利用規約</a>に同意したものとします。<br>
+        <a href="legal/tokushoho.html">特定商取引法に基づく表記</a>・<a href="legal/privacy.html">プライバシーポリシー</a></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head"><div><div class="eyebrow">SHARE</div><h2>友だちにも教えよう</h2></div></div>
+      <p class="muted" style="margin:0 0 12px;max-width:40em">卓球仲間、家族、学校やクラブの友だちに。リンクを送るだけで、すぐ遊べます。</p>
+      <div id="share"></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head"><div><div class="eyebrow">LEARN</div><h2>知識もみがく：学習サイト</h2></div></div>
+      <div class="promo">
+        <img src="assets/ppm-learn-cover.png" alt="卓球の学習サイトの表紙。クイズ1032問、戦術、回転理論、体幹トレーニング、練習メニュー" width="1200" height="675" loading="lazy">
+        <div class="in">
+          <p style="margin:0">クイズ全1032問、戦術、回転理論、体幹トレーニング、練習メニュー。<b>用語集（358語）はずっと無料</b>です。ゲームで体を動かして、学習サイトで頭もきたえよう。</p>
+          <div class="row"><a class="btn pri" id="learnGo" href="item.html?id=ppm-learn">学習サイトのくわしい説明</a><a class="btn" id="learnOpen" href="#" target="_blank" rel="noopener" hidden>学習サイトを無料でためす</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+(async()=>{
+  const {esc,yen,products,buyUrl,S,shareHtml}=STORE;
+  const list=await products();
+  const g=list.find(p=>p.id==='ppm-game');
+  const buy=g?buyUrl(g):'';
+  if(g&&g.price)document.getElementById('price').innerHTML=yen(g.price)+'<small>税込・買い切りで遊び放題</small>';
+  document.getElementById('buyHere').innerHTML=buy?`<a class="btn big" href="${esc(buy)}">購入する（カード決済）</a>`:'<button class="btn big" disabled>購入は準備中です</button>';
+  try{const l=JSON.parse(localStorage.getItem('ppm-license')||'null');if(l&&l.pid==='ppm-game'){document.getElementById('owned').hidden=false;document.getElementById('buyHere').innerHTML=''}}catch(e){}
+  const base=location.origin+location.pathname.replace(/[^/]*$/,'');
+  document.getElementById('share').innerHTML=shareHtml(base+'gamecenter.html','ネオンの卓球ゲームが遊べる「ゲームセンター」！無料で2回遊べるよ🏓');
+  if(S.learnUrl){const a=document.getElementById('learnOpen');a.href=S.learnUrl;a.hidden=false}
+})();
+</script>
+</body>
+</html>

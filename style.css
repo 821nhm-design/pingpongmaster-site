@@ -128,3 +128,31 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:70
 .chip.on{color:#1a1200;background:var(--gold,#ffd166);border-color:transparent}
 .band{background:var(--bg2);border-block:1px solid var(--line)}
 nav.links a[aria-current="page"]{color:var(--ao)}
+
+/* ゲームセンター */
+.gc-hero{padding-block:40px 26px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:center}
+@media (max-width:820px){.gc-hero{grid-template-columns:1fr;padding-block:26px 18px}}
+.neon-sign{font-family:var(--f-disp);font-weight:400;font-size:clamp(36px,9vw,66px);line-height:1.1;margin:8px 0 0;color:#fff;text-shadow:0 0 6px #fff,0 0 18px var(--ao),0 0 44px var(--ao),0 0 84px var(--beni)}
+:root[data-skin="ryukyu"] .neon-sign{color:var(--ao);text-shadow:2px 2px 0 var(--gold)}
+@media (prefers-reduced-motion:no-preference){.neon-sign{animation:neonflick 7s infinite}}
+@keyframes neonflick{0%,18%,22%,62%,64%,100%{opacity:1}20%,63%{opacity:.78}}
+.gc-hero .lead{font-size:16px;color:var(--lead);margin:14px 0 14px;max-width:32em}
+.gc-hero .shot{display:block;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 0 60px rgba(60,90,255,.3)}
+.gc-price{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.cabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.cab{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.cab .img{aspect-ratio:16/9;background:var(--imgbg);display:grid;place-items:center;position:relative}
+.cab .img img{width:100%;height:100%;object-fit:cover}
+.cab .img .tag{position:absolute;top:10px;left:10px}
+.cab .body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cab .body .t{font-weight:900;font-size:17px}
+.cab .body p{margin:0;font-size:14px;color:var(--lead)}
+.cab .body .row{margin-top:auto;padding-top:4px}
+.cab.soon{opacity:.82;border-style:dashed}
+.cab.soon .img{font-family:var(--f-disp);font-size:22px;color:var(--muted);letter-spacing:.12em}
+.chip.soon{color:var(--ink);border-color:var(--gold)}
+.gc-banner{border:1px solid var(--ok);background:rgba(79,227,154,.1);border-radius:12px;padding:10px 14px;font-weight:700;color:var(--ok)}
+.promo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+@media (max-width:760px){.promo{grid-template-columns:1fr}}
+.promo img{width:100%;height:100%;object-fit:cover}
+.promo .in{padding:18px;display:flex;flex-direction:column;gap:10px}
