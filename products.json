@@ -19,7 +19,7 @@
     "image": "assets/ppm-cover.png",
     "playUrl": "gamecenter.html",
     "freePlays": 2,
-    "paymentLink": "https://buy.stripe.com/test_28E9ATamEfYFgJqfSF3ZK00",
+    "paymentLink": "https://buy.stripe.com/7sY28rbqIfYF78QdKx3ZK06",
     "badge": "発売記念価格",
     "freeUrl": "game/",
     "freeLabel": "まずは無料で遊ぶ（2回まで）",
@@ -47,7 +47,7 @@
     "freeUrl": "https://pingpongai-fy83ekxm.manus.space/",
     "freeLabel": "学習サイトを無料でためす",
     "related": "ppm-game",
-    "paymentLink": "https://buy.stripe.com/test_cNi7sL1Q88wddxe49X3ZK01",
+    "paymentLink": "https://buy.stripe.com/6oU5kDcuMh2J64M7m93ZK05",
     "badge": "発売記念価格"
   }
 ]
