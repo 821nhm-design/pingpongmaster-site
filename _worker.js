@@ -4,6 +4,7 @@
  *
  * 必須（シークレット）
  *   STRIPE_SECRET_KEY    Stripe の制限付きキー（Checkout Sessions・Products・Prices・PaymentIntents・PaymentMethods の「読み取り」だけ許可）
+ *                        ※ STRIPE_LIVE_KEY が入っていれば、そちらを優先して使います（本番キーを「追加」だけで入れ替えるため）
  *   LICENSE_SECRET       購入コード・ダウンロードリンクを作る合言葉（最初に1回だけ決めて、変えない）
  *   SELLER_NAME          販売事業者名（氏名）
  *   SELLER_ADDRESS       住所（購入者にだけ、購入完了画面とメールで表示）
@@ -33,8 +34,9 @@ async function hmacHex(secret, msg) {
   return [...new Uint8Array(sig)].map(b => b.toString(16).padStart(2, '0')).join('');
 }
 function safeEqual(a, b) { if (a.length !== b.length) return false; let r = 0; for (let i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i); return r === 0; }
+function stripeKey(env) { return env.STRIPE_LIVE_KEY || env.STRIPE_SECRET_KEY; }
 async function stripe(env, path) {
-  const r = await fetch('https://api.stripe.com/v1/' + path, { headers: { Authorization: 'Bearer ' + env.STRIPE_SECRET_KEY } });
+  const r = await fetch('https://api.stripe.com/v1/' + path, { headers: { Authorization: 'Bearer ' + stripeKey(env) } });
   const j = await r.json();
   if (!r.ok) throw new Error((j.error && j.error.message) || 'Stripe error');
   return j;
@@ -194,10 +196,10 @@ const handler = {
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
     // 設定の確認用（秘密の値は出さず、入っているかどうかだけ）
     if (url.pathname === '/api/health') {
-      const k = String(env.STRIPE_SECRET_KEY || '');
+      const k = String(stripeKey(env) || '');
       return json({ ok: true, stripe: !!k, stripeMode: k.includes('_live_') ? 'live' : k.includes('_test_') ? 'test' : 'none', license: !!env.LICENSE_SECRET, admin: !!env.ADMIN_KEY, kv: !!env.STORE_KV, mail: !!(env.RESEND_API_KEY && env.MAIL_FROM), webhook: !!env.STRIPE_WEBHOOK_SECRET });
     }
-    if (!env.STRIPE_SECRET_KEY || !env.LICENSE_SECRET) return json({ ok: false, reason: 'not_configured' }, 503);
+    if (!stripeKey(env) || !env.LICENSE_SECRET) return json({ ok: false, reason: 'not_configured' }, 503);
     const later = p => { if (ctx && ctx.waitUntil) ctx.waitUntil(p); else return p; };
     try {
       // 購入完了ページ：支払いを確認して受け渡し
