@@ -150,6 +150,18 @@ nav.links a[aria-current="page"]{color:var(--ao)}
 .cab .body .row{margin-top:auto;padding-top:4px}
 .cab.soon{opacity:.82;border-style:dashed}
 .cab.soon .img{font-family:var(--f-disp);font-size:22px;color:var(--muted);letter-spacing:.12em}
+.cab.rising-dojo-card{color:var(--ink);text-decoration:none;border-color:rgba(47,217,207,.55)}
+.cab.rising-dojo-card:focus-visible{outline:2px solid var(--ao);outline-offset:3px}
+.rising-dojo-art{background:radial-gradient(ellipse at 50% 120%,rgba(47,217,207,.42),transparent 58%),linear-gradient(135deg,#101b4b,#24134e 55%,#102f4a)}
+.rising-dojo-mark{font-family:var(--f-disp);font-size:clamp(24px,5vw,36px);line-height:1.15;letter-spacing:.08em;text-align:center;color:#fff;text-shadow:0 0 10px rgba(47,217,207,.85),0 0 28px rgba(255,79,139,.5)}
+.rising-dojo-guide{margin-top:18px;padding:18px;background:var(--bg2);border:1px solid var(--line);border-radius:18px}
+.rising-dojo-guide-heading{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.rising-dojo-guide h3{font-size:18px}
+.rising-dojo-guide h4{margin:14px 0 4px;font-size:15px}
+.rising-dojo-guide p,.rising-dojo-guide ol{margin:0;color:var(--lead);font-size:14px}
+.rising-dojo-guide ol{padding-left:1.5em}
+.rising-dojo-guide li{padding-left:2px;margin:3px 0}
+.rising-dojo-guide>.btn{margin-top:14px}
 .chip.soon{color:var(--ink);border-color:var(--gold)}
 .gc-banner{border:1px solid var(--ok);background:rgba(79,227,154,.1);border-radius:12px;padding:10px 14px;font-weight:700;color:var(--ok)}
 .promo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
