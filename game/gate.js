@@ -55,7 +55,7 @@
   function handle(d, code, mail, st){
     if (d && d.ok && d.pid === PID) {
       saveLic(code);
-      st.innerHTML = d.moved ? 'この端末に引っ越しました。前の端末では遊べなくなりました。<br>引っ越しは、これで使い終わりました。' : 'この端末がフル版になりました！';
+      st.innerHTML = d.owner ? 'オーナー用コードです。この端末で、何回でも遊べます！' : d.moved ? 'この端末に引っ越しました。前の端末では遊べなくなりました。<br>引っ越しは、これで使い終わりました。' : 'この端末がフル版になりました！';
       setTimeout(showTitle, d.moved ? 2600 : 900);
       return;
     }
@@ -77,8 +77,8 @@
     if (b.dataset.act === 'paywall') { showPaywall('フル版にする'); return; }
     if (b.dataset.act === 'cert') { showCert(); return; }
     var code = (document.getElementById('ppmCode').value || '').trim(), mail = (document.getElementById('ppmMail').value || '').trim(), st = document.getElementById('ppmSt');
-    if (!mail) { st.textContent = '購入したときのメールアドレスを入力してください。'; return; }
     if (!code) { st.textContent = '購入コードを入力してください。'; return; }
+    if (!mail && !/^[a-z0-9-]+\.owner[A-Za-z0-9]*\./.test(code)) { st.textContent = '購入したときのメールアドレスを入力してください。'; return; }
     st.textContent = '確認しています…';
     activate(code, mail, false).then(function(d){ handle(d, code, mail, st); })
       .catch(function(){ st.textContent = '通信できませんでした。ネットにつないでもう一度お試しください。'; });

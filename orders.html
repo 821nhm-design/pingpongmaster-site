@@ -18,11 +18,24 @@
   <form class="panel" id="f" style="max-width:520px;margin-top:14px">
     <label class="f">合言葉（Cloudflareに入れた ADMIN_KEY）<input type="text" id="k" autocomplete="off" required></label>
     <div class="row"><button class="btn pri" type="submit">表示する</button><span class="status" id="st"></span></div>
+    <div class="row" style="margin-top:10px"><button class="btn" type="button" id="own">オーナー用コード（無制限）を出す</button></div>
+    <div id="ownBox" style="margin-top:10px"></div>
   </form>
   <div id="sum" class="row" style="margin-top:16px"></div>
   <div style="overflow-x:auto;margin-top:12px"><table class="tbl" id="tb" style="min-width:760px"></table></div>
 </main>
 <script>
+/* オーナー用コード：何台でも、メールの確認なしで使える（人には教えない） */
+document.getElementById('own').addEventListener('click',async()=>{
+  const {esc}=STORE;const box=document.getElementById('ownBox');const k=document.getElementById('k').value.trim();
+  if(!k){box.innerHTML='<span class="status err">先に合言葉を入れてください。</span>';return}
+  box.innerHTML='<span class="status">確認しています…</span>';
+  try{const r=await fetch('/api/owner-code',{method:'POST',headers:{'x-admin-key':k}});const d=await r.json();
+    if(!d.ok){box.innerHTML='<span class="status err">'+(d.reason==='auth'?'合言葉が違います。':'出せませんでした。')+'</span>';return}
+    box.innerHTML='<p class="muted" style="margin:0 0 8px">あなた専用です。人には教えないでください。ゲームの「購入コードをお持ちの方」や、学習サイトの「購入済みの方」に入れます。メールアドレスは、ゲームでは空でOK。学習サイトでは入力欄が必須なので、なんでもよいアドレス（例：a@a.com）を入れてください。</p>'+d.codes.map(c=>`<div class="panel" style="margin-bottom:8px"><b>${esc(c.title)}</b><div class="code" style="word-break:break-all">${esc(c.code)}</div><button type="button" class="btn sm" data-own-copy="${esc(c.code)}">コピー</button></div>`).join('');
+    box.onclick=async ev=>{const b=ev.target.closest('[data-own-copy]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.ownCopy);b.textContent='コピーしました'}catch(e){b.textContent='コピーできませんでした。文字を長押ししてコピーしてください'}};
+  }catch(err){box.innerHTML='<span class="status err">通信できませんでした。</span>'}
+});
 document.getElementById('f').addEventListener('submit',async e=>{
   e.preventDefault();const {esc,yen}=STORE;const st=document.getElementById('st');st.className='status';st.textContent='読み込んでいます…';
   const k=document.getElementById('k').value.trim();
