@@ -11,6 +11,7 @@
  *   SELLER_PHONE         電話番号（同上）
  *   SELLER_EMAIL         お問い合わせ・通知を受け取るメールアドレス
  *   ADMIN_KEY            注文一覧ページ（/orders.html）を見るための合言葉
+ *   ADMIN_KEY_NEW        合言葉を入れ替えたいとき用（あれば ADMIN_KEY より優先。iPad では編集ボタンがないので、新しい名前で「追加」する）
  * 任意
  *   PAID_FILES           ファイル商品の本当のダウンロード先。例: {"care-guide":"https://drive.google.com/..."}
  *   SHOP_NAME            お店の名前
@@ -35,6 +36,8 @@ async function hmacHex(secret, msg) {
 }
 function safeEqual(a, b) { if (a.length !== b.length) return false; let r = 0; for (let i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i); return r === 0; }
 function stripeKey(env) { return env.STRIPE_LIVE_KEY || env.STRIPE_SECRET_KEY; }
+/* 合言葉：ADMIN_KEY_NEW があればそれを使う（iPad でも「追加」だけで入れ替えられるように）。なければ ADMIN_KEY */
+function adminKey(env) { return env.ADMIN_KEY_NEW || env.ADMIN_KEY; }
 async function stripe(env, path) {
   const r = await fetch('https://api.stripe.com/v1/' + path, { headers: { Authorization: 'Bearer ' + stripeKey(env) } });
   const j = await r.json();
@@ -207,7 +210,7 @@ const handler = {
     // 設定の確認用（秘密の値は出さず、入っているかどうかだけ）
     if (url.pathname === '/api/health') {
       const k = String(stripeKey(env) || '');
-      return json({ ok: true, stripe: !!k, stripeMode: k.includes('_live_') ? 'live' : k.includes('_test_') ? 'test' : 'none', license: !!env.LICENSE_SECRET, admin: !!env.ADMIN_KEY, kv: !!env.STORE_KV, mail: !!(env.RESEND_API_KEY && env.MAIL_FROM), webhook: !!env.STRIPE_WEBHOOK_SECRET });
+      return json({ ok: true, stripe: !!k, stripeMode: k.includes('_live_') ? 'live' : k.includes('_test_') ? 'test' : 'none', license: !!env.LICENSE_SECRET, admin: !!adminKey(env), adminNew: !!env.ADMIN_KEY_NEW, kv: !!env.STORE_KV, mail: !!(env.RESEND_API_KEY && env.MAIL_FROM), webhook: !!env.STRIPE_WEBHOOK_SECRET });
     }
     if (!stripeKey(env) || !env.LICENSE_SECRET) return json({ ok: false, reason: 'not_configured' }, 503);
     const later = p => { if (ctx && ctx.waitUntil) ctx.waitUntil(p); else return p; };
@@ -254,7 +257,7 @@ const handler = {
       }
       // 販売者用：オーナー用の無制限コードを出す（ゲーム・学習サイトの商品ごと）
       if (url.pathname === '/api/owner-code' && request.method === 'POST') {
-        if (!env.ADMIN_KEY || !safeEqual(request.headers.get('x-admin-key') || '', env.ADMIN_KEY)) return json({ ok: false, reason: 'auth' }, 401);
+        if (!adminKey(env) || !safeEqual(request.headers.get('x-admin-key') || '', adminKey(env))) return json({ ok: false, reason: 'auth' }, 401);
         const tail = ownerTail(env);
         const items = (await loadProducts(env, origin)).filter(p => p.type === 'game' || p.type === 'license');
         const codes = [];
@@ -263,7 +266,7 @@ const handler = {
       }
       // 販売者用：端末の登録を消す（お問い合わせで特別に戻すとき）
       if (url.pathname === '/api/license-reset' && request.method === 'POST') {
-        if (!env.ADMIN_KEY || !safeEqual(request.headers.get('x-admin-key') || '', env.ADMIN_KEY)) return json({ ok: false, reason: 'auth' }, 401);
+        if (!adminKey(env) || !safeEqual(request.headers.get('x-admin-key') || '', adminKey(env))) return json({ ok: false, reason: 'auth' }, 401);
         if (!env.STORE_KV) return json({ ok: false, reason: 'no_kv' });
         const { code } = await request.json();
         await env.STORE_KV.delete('lic:' + String(code || '').trim());
@@ -285,7 +288,7 @@ const handler = {
       }
       // 注文一覧（販売者用）
       if (url.pathname === '/api/orders') {
-        if (!env.ADMIN_KEY || !safeEqual(request.headers.get('x-admin-key') || '', env.ADMIN_KEY)) return json({ ok: false, reason: 'auth' }, 401);
+        if (!adminKey(env) || !safeEqual(request.headers.get('x-admin-key') || '', adminKey(env))) return json({ ok: false, reason: 'auth' }, 401);
         if (!env.STORE_KV) return json({ ok: false, reason: 'no_kv' });
         const keys = await env.STORE_KV.list({ prefix: 'o:', limit: 200 });
         const orders = [];
