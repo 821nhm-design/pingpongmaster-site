@@ -81,8 +81,17 @@ async function checkCode(env, code) {
   const parts = String(code || '').trim().split('.');
   if (parts.length !== 3) return null;
   const [pid, tail, sig] = parts;
+  if (tail.startsWith('owner') && tail !== ownerTail(env)) return null; // 古いオーナー用コード（OWNER_REV を変えたあと）は使えない
   const good = (await hmacHex(env.LICENSE_SECRET, pid + '.' + tail)).slice(0, 20);
   return safeEqual(good, sig) ? pid : null;
+}
+
+/* オーナー用コード：端末の数・メールアドレスの確認なしで、何台でも使える（販売者本人だけが、管理キーで取り出せる）。
+   形は 商品ID.owner.署名。流出したときは、Cloudflare の変数 OWNER_REV に 2 などを入れると、前のオーナー用コードは使えなくなる */
+const ownerTail = env => ('owner' + String(env.OWNER_REV || '').replace(/[^A-Za-z0-9]/g, '')).slice(0, 16);
+async function ownerPid(env, code) {
+  const pid = await checkCode(env, code);
+  return pid && String(code || '').trim().split('.')[1] === ownerTail(env) ? pid : null;
 }
 
 /* ゲームの利用端末：1つの購入コードで同時に使えるのは1台。機種変更（引っ越し）は1回だけ */
@@ -94,6 +103,7 @@ async function activate(env, code, email, device, confirmMove) {
   const pid = await checkCode(env, code);
   if (!pid) return { ok: false, reason: 'bad_code' };
   if (!goodDevice(device)) return { ok: false, reason: 'bad_device' };
+  if (await ownerPid(env, code)) return { ok: true, pid, owner: true, movesLeft: MAX_MOVES };
   if (!env.STORE_KV) return { ok: true, pid, nokv: true };
   const owner = await orderEmail(env, code);
   if (owner && email !== null && normEmail(email) !== owner) return { ok: false, reason: 'email' };
@@ -234,12 +244,22 @@ const handler = {
         const code = String(b.code || '').trim();
         const pid = await checkCode(env, code);
         if (!pid) return json({ ok: false, reason: 'bad_code' });
+        if (await ownerPid(env, code)) return json({ ok: true, pid, owner: true });
         if (!env.STORE_KV || !goodDevice(b.device)) return json({ ok: true, pid });
         const lic = await kvGet(env, 'lic:' + code);
         if (!lic && b.noActivate) return json({ ok: false, reason: 'not_activated' });
         if (!lic) { const r = await activate(env, code, null, String(b.device), false); return json(r); }
         if (lic.device !== b.device) return json({ ok: false, reason: 'other_device' });
         return json({ ok: true, pid, movesLeft: Math.max(0, MAX_MOVES - (lic.moves || 0)) });
+      }
+      // 販売者用：オーナー用の無制限コードを出す（ゲーム・学習サイトの商品ごと）
+      if (url.pathname === '/api/owner-code' && request.method === 'POST') {
+        if (!env.ADMIN_KEY || !safeEqual(request.headers.get('x-admin-key') || '', env.ADMIN_KEY)) return json({ ok: false, reason: 'auth' }, 401);
+        const tail = ownerTail(env);
+        const items = (await loadProducts(env, origin)).filter(p => p.type === 'game' || p.type === 'license');
+        const codes = [];
+        for (const p of items) codes.push({ pid: p.id, title: p.title || p.id, code: await makeCode(env, p.id, tail) });
+        return json({ ok: true, codes });
       }
       // 販売者用：端末の登録を消す（お問い合わせで特別に戻すとき）
       if (url.pathname === '/api/license-reset' && request.method === 'POST') {
