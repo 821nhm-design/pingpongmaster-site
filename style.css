@@ -3,7 +3,7 @@
   color-scheme:dark;
   --bg:#070b22; --bg2:#0d1434; --card:#111a40; --line:rgba(140,170,255,.2);
   --ink:#eef3ff; --muted:#9aa6cc; --ao:#2fd9cf; --beni:#ff4f8b; --gold:#ffd25e; --ok:#4fe39a; --bad:#ff6b6b;
-  --tint:var(--tint); --hdr:rgba(7,11,34,.86); --lead:#cfd8f6; --grad:linear-gradient(90deg,#20bfb6,#5a6cff); --logo:linear-gradient(90deg,#4ff0e6,#8f8bff 50%,#ff5fa2); --imgbg:linear-gradient(135deg,#14205a,#2a0f3a); --on-acc:#05121a;
+  --tint:rgba(140,170,255,.08); --hdr:rgba(7,11,34,.86); --lead:#cfd8f6; --grad:linear-gradient(90deg,#20bfb6,#5a6cff); --logo:linear-gradient(90deg,#4ff0e6,#8f8bff 50%,#ff5fa2); --imgbg:linear-gradient(135deg,#14205a,#2a0f3a); --on-acc:#05121a;
   --f-disp:"Dela Gothic One","Zen Kaku Gothic New","Hiragino Sans",sans-serif;
   --f-body:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;
   --f-num:"Chakra Petch","Zen Kaku Gothic New",ui-monospace,sans-serif;
@@ -132,6 +132,10 @@ nav.links a[aria-current="page"]{color:var(--ao)}
 /* ゲームセンター */
 .gc-hero{padding-block:40px 26px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:center}
 @media (max-width:820px){.gc-hero{grid-template-columns:1fr;padding-block:26px 18px}}
+.gc-hero-text-only{grid-template-columns:minmax(0,1fr);padding-block:30px 20px}
+.gc-hero-text-only>div{max-width:780px;margin-inline:auto;text-align:center}
+.gc-hero-text-only .lead{margin-inline:auto}
+.gc-hero-text-only .gc-price,.gc-hero-text-only .row{justify-content:center}
 .neon-sign{font-family:var(--f-disp);font-weight:400;font-size:clamp(36px,9vw,66px);line-height:1.1;margin:8px 0 0;color:#fff;text-shadow:0 0 6px #fff,0 0 18px var(--ao),0 0 44px var(--ao),0 0 84px var(--beni)}
 :root[data-skin="ryukyu"] .neon-sign{color:var(--ao);text-shadow:2px 2px 0 var(--gold)}
 @media (prefers-reduced-motion:no-preference){.neon-sign{animation:neonflick 7s infinite}}
@@ -149,6 +153,12 @@ nav.links a[aria-current="page"]{color:var(--ao)}
 .cab .body p{margin:0;font-size:14px;color:var(--lead)}
 .cab .body .row{margin-top:auto;padding-top:4px}
 .cab.ppm-game-card .body>.chip{align-self:flex-start}
+.cab.ppm-game-card .img.ppm-game-cover{display:block;position:relative;aspect-ratio:2.05/1;overflow:hidden;text-decoration:none;background:#07182b}
+.cab.ppm-game-card .img.ppm-game-cover img{object-fit:cover;object-position:center 18%}
+@media (prefers-reduced-motion:no-preference){.cab.ppm-game-card .img.ppm-game-cover img{transition:transform .2s ease-out}.cab.ppm-game-card .img.ppm-game-cover:hover img{transform:scale(1.025)}}
+.cab.ppm-game-card .img.ppm-game-cover:focus-visible{outline:3px solid var(--gold);outline-offset:-4px}
+.cab.ppm-game-card .ppm-game-cover .tag{left:auto;right:10px;width:max-content;z-index:2}
+.ppm-game-cover-title{position:absolute;left:12px;bottom:10px;z-index:1;max-width:calc(100% - 24px);padding:6px 12px;border:1px solid rgba(255,210,94,.8);border-radius:9px;background:linear-gradient(90deg,rgba(255,210,94,.96),rgba(255,111,132,.96));color:#091227;font-family:var(--f-num);font-weight:900;font-size:clamp(12px,1.4vw,16px);letter-spacing:.04em;line-height:1.2;box-shadow:0 5px 18px rgba(0,0,0,.35);white-space:nowrap}
 .cab.soon{opacity:.82;border-style:dashed}
 .cab.soon .img{font-family:var(--f-disp);font-size:22px;color:var(--muted);letter-spacing:.12em}
 .cab.rising-dojo-card{color:var(--ink);text-decoration:none;border-color:rgba(47,217,207,.55)}
