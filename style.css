@@ -153,12 +153,16 @@ nav.links a[aria-current="page"]{color:var(--ao)}
 .cab .body p{margin:0;font-size:14px;color:var(--lead)}
 .cab .body .row{margin-top:auto;padding-top:4px}
 .cab.ppm-game-card .body>.chip{align-self:flex-start}
+.cab.ppm-game-card{align-self:start}
 .cab.ppm-game-card .img.ppm-game-cover{display:block;position:relative;aspect-ratio:2.05/1;overflow:hidden;text-decoration:none;background:#07182b}
 .cab.ppm-game-card .img.ppm-game-cover img{object-fit:cover;object-position:center 18%}
 @media (prefers-reduced-motion:no-preference){.cab.ppm-game-card .img.ppm-game-cover img{transition:transform .2s ease-out}.cab.ppm-game-card .img.ppm-game-cover:hover img{transform:scale(1.025)}}
 .cab.ppm-game-card .img.ppm-game-cover:focus-visible{outline:3px solid var(--gold);outline-offset:-4px}
 .cab.ppm-game-card .ppm-game-cover .tag{left:auto;right:10px;width:max-content;z-index:2}
-.ppm-game-cover-title{position:absolute;left:12px;bottom:10px;z-index:1;max-width:calc(100% - 24px);padding:6px 12px;border:1px solid rgba(255,210,94,.8);border-radius:9px;background:linear-gradient(90deg,rgba(255,210,94,.96),rgba(255,111,132,.96));color:#091227;font-family:var(--f-num);font-weight:900;font-size:clamp(12px,1.4vw,16px);letter-spacing:.04em;line-height:1.2;box-shadow:0 5px 18px rgba(0,0,0,.35);white-space:nowrap}
+.ppm-game-cover-title{position:absolute;left:10px;bottom:10px;z-index:1;display:flex;flex-direction:column;gap:2px;max-width:calc(100% - 106px);padding:7px 11px;border:1px solid rgba(255,210,94,.9);border-radius:9px;background:linear-gradient(90deg,rgba(255,210,94,.98),rgba(255,111,132,.98));color:#091227;box-shadow:0 5px 18px rgba(0,0,0,.38)}
+.ppm-game-cover-name{font-family:var(--f-num);font-size:clamp(14px,1.4vw,18px);font-weight:900;letter-spacing:.04em;line-height:1.15;white-space:nowrap}
+.ppm-game-cover-subtitle{font-size:11px;font-weight:900;letter-spacing:.01em;line-height:1.25}
+.ppm-game-cover-play{position:absolute;right:10px;bottom:10px;z-index:3;padding:7px 11px;border:1px solid rgba(255,255,255,.45);border-radius:9px;background:var(--grad);color:#fff;font-size:14px;font-weight:900;line-height:1.2;text-shadow:0 1px 4px rgba(0,0,0,.4);box-shadow:0 5px 18px rgba(0,0,0,.35)}
 .cab.soon{opacity:.82;border-style:dashed}
 .cab.soon .img{font-family:var(--f-disp);font-size:22px;color:var(--muted);letter-spacing:.12em}
 .cab.rising-dojo-card{color:var(--ink);text-decoration:none;border-color:rgba(47,217,207,.55)}
