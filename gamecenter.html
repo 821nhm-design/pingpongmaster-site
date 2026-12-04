@@ -45,8 +45,8 @@
             <p>琉球ビーチの練習場で、ドライブ・チキータなど11種類の技をみがき、10級から1級へ。CPU試合、8人トーナメント「RYUKYU OPEN」、6人リーグ戦に挑戦できます。</p>
             <div class="row"><a class="btn pri" href="game/">遊ぶ</a></div></div>
         </article>
-        <a class="cab rising-dojo-card" href="https://claude.ai/artifact/SnF9d6sAfFHovP2Es1aAFB" target="_blank" rel="noopener noreferrer" aria-label="ライジング道場を無料で遊ぶ（新しいタブで開く）">
-          <div class="img rising-dojo-art" aria-hidden="true"><span class="chip on tag">無料で遊べます</span><span class="rising-dojo-mark">RISING<br>DOJO</span></div>
+        <a class="cab rising-dojo-card" id="rising-dojo-card" href="https://claude.ai/artifact/SnF9d6sAfFHovP2Es1aAFB" target="_blank" rel="noopener noreferrer" aria-label="ライジング道場を無料で遊ぶ（新しいタブで開く）">
+          <div class="img rising-dojo-art"><img id="rising-dojo-cover" src="assets/rising-dojo-part1.jpg" alt="ライジング道場の表紙 PART 1" width="1200" height="675" loading="lazy" decoding="async"><span class="chip on tag">無料で遊べます</span></div>
           <div class="body"><span class="t">ライジング道場</span>
             <p>正面から飛んでくる球を『上がり際』でとらえる、打点とタイミングの練習ゲーム。Lv1〜15、プロの速さまで。</p>
             <div class="row"><span class="btn pri">無料で遊ぶ ↗</span></div></div>
@@ -113,6 +113,24 @@
     </div>
   </section>
 </main>
+<script>
+(()=>{
+  const coverKey='ppm-rising-cover';
+  const covers=['assets/rising-dojo-part1.jpg','assets/rising-dojo-part2.jpg','assets/rising-dojo-part3.jpg'];
+  const card=document.getElementById('rising-dojo-card');
+  const image=document.getElementById('rising-dojo-cover');
+  if(!card||!image)return;
+  const readIndex=()=>{try{const value=localStorage.getItem(coverKey);return value==='0'||value==='1'||value==='2'?Number(value):0}catch(e){return 0}};
+  let index=readIndex();
+  const showCover=()=>{image.src=covers[index];image.alt=`ライジング道場の表紙 PART ${index+1}`};
+  showCover();
+  card.addEventListener('click',()=>{
+    index=(index+1)%covers.length;
+    try{localStorage.setItem(coverKey,String(index))}catch(e){}
+    showCover();
+  });
+})();
+</script>
 <script>
 (async()=>{
   const {esc,yen,products,buyUrl,S,shareHtml}=STORE;
