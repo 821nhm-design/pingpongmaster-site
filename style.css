@@ -148,6 +148,7 @@ nav.links a[aria-current="page"]{color:var(--ao)}
 .cab .body .t{font-weight:900;font-size:17px}
 .cab .body p{margin:0;font-size:14px;color:var(--lead)}
 .cab .body .row{margin-top:auto;padding-top:4px}
+.cab.ppm-game-card .body>.chip{align-self:flex-start}
 .cab.soon{opacity:.82;border-style:dashed}
 .cab.soon .img{font-family:var(--f-disp);font-size:22px;color:var(--muted);letter-spacing:.12em}
 .cab.rising-dojo-card{color:var(--ink);text-decoration:none;border-color:rgba(47,217,207,.55)}
