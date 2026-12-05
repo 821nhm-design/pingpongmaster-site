@@ -184,3 +184,20 @@ nav.links a[aria-current="page"]{color:var(--ao)}
 @media (max-width:760px){.promo{grid-template-columns:1fr}}
 .promo img{width:100%;height:100%;object-fit:cover}
 .promo .in{padding:18px;display:flex;flex-direction:column;gap:10px}
+
+/* ===== 動きの共通ルール（全ページ） ===== */
+header.site{position:sticky}
+.read-prog{position:absolute;left:0;right:0;bottom:-1px;height:3px;pointer-events:none}
+.read-prog::before{content:"";position:absolute;left:0;top:0;bottom:0;width:calc(var(--p,0)*100%);background:linear-gradient(90deg,#4ff0e6,#8f8bff,#ff5fa2,#ffd25e)}
+.read-prog i{position:absolute;top:50%;left:calc(var(--p,0)*100%);width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:#fff;box-shadow:0 0 8px #fff,0 0 14px #ff5fa2;transform:rotate(calc(var(--p,0)*1440deg))}
+:root[data-skin="ryukyu"] .read-prog::before{background:linear-gradient(90deg,#0a7f9f,#d8344c,#e0a400)}
+:root[data-skin="ryukyu"] .read-prog i{background:#ff8a3d;box-shadow:none}
+.btn{transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s,filter .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
+.card,.tech,.hub a,.cab{transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .3s}
+a.card:hover,.hub a:hover,.cab:hover{transform:translateY(-4px);border-color:var(--ao);box-shadow:0 18px 40px -24px var(--ao)}
+.tech:target,.tech.hit{border-color:var(--beni);box-shadow:0 0 0 3px color-mix(in srgb,var(--beni) 35%,transparent);animation:techPing 1.2s ease-out}
+@keyframes techPing{0%{transform:scale(.97)}40%{transform:scale(1.02)}100%{transform:none}}
+nav.links a{transition:background-color .2s,color .2s}
+@media (prefers-reduced-motion:reduce){.btn,.card,.tech,.hub a,.cab{transition:none}.btn:hover,a.card:hover,.hub a:hover,.cab:hover{transform:none}.tech:target,.tech.hit{animation:none}}

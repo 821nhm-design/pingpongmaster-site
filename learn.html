@@ -12,9 +12,9 @@
 <link rel="icon" href="game/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=ryukyu-motion-20261205">
 <script src="config.js"></script>
-<script src="shop.js"></script>
+<script src="shop.js?v=ryukyu-motion-20261205"></script>
 </head>
 <body>
 <main class="wrap" style="padding-block:28px">
@@ -36,7 +36,8 @@
 <script>
 (async()=>{const {esc}=STORE;const r=await fetch('techs.json').then(r=>r.json()).catch(()=>[]);
 if(STORE.S.learnUrl){const a=document.getElementById('learnOpen');a.href=STORE.S.learnUrl;a.hidden=false}
-document.getElementById('all').innerHTML=r.map(t=>`<article class="tech" id="${esc(t.id)}"><span class="k">${esc(t.en)}</span><b>${esc(t.name)}</b><p>${esc(t.what)}</p><dl><dt>いつ</dt><dd>${esc(t.when)}</dd><dt>コツ</dt><dd>${esc(t.point)}</dd></dl></article>`).join('')})();
+document.getElementById('all').innerHTML=r.map(t=>`<article class="tech" id="${esc(t.id)}"><span class="k">${esc(t.en)}</span><b>${esc(t.name)}</b><p>${esc(t.what)}</p><dl><dt>いつ</dt><dd>${esc(t.when)}</dd><dt>コツ</dt><dd>${esc(t.point)}</dd></dl></article>`).join('');
+const h=decodeURIComponent(location.hash.slice(1)),el=h&&document.getElementById(h);if(el){el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});el.classList.add('hit')}})();
 </script>
 </body>
 </html>

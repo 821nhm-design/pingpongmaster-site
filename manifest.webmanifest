@@ -1,0 +1,15 @@
+{
+  "name": "PingPongMaster｜沖縄発の卓球総合サイト",
+  "short_name": "PingPongMaster",
+  "description": "卓球の技・ゲーム・クイズ・卓球タイプ診断。沖縄から発信する卓球の総合サイト。",
+  "lang": "ja",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b0f2e",
+  "theme_color": "#0b0f2e",
+  "icons": [
+    { "src": "/game/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/game/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

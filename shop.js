@@ -31,6 +31,11 @@
       <nav class="links" id="mainnav" aria-label="メニュー">${L.map(([u,t,ext]) => ext ? `<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>` : `<a href="${root}${u}"${here === u ? ' aria-current="page"' : ''}>${t}</a>`).join('')}${S.lineUrl ? `<a class="line" href="${esc(S.lineUrl)}" target="_blank" rel="noopener">LINE</a>` : ''}
       <button class="skin" type="button" id="skinBtn"></button></nav></div>`;
     document.body.prepend(h);
+    /* 読んだ量を示すバー（ボールが転がる） */
+    const pr = document.createElement('div'); pr.className = 'read-prog'; pr.setAttribute('aria-hidden', 'true'); pr.innerHTML = '<i></i>';
+    h.appendChild(pr);
+    const upd = () => { const m = document.documentElement.scrollHeight - innerHeight; pr.style.setProperty('--p', m > 0 ? Math.min(1, scrollY / m) : 0); };
+    addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
     const btn = h.querySelector('#skinBtn');
     const label = () => { btn.textContent = getSkin() === 'ryukyu' ? '配色：琉球' : '配色：ネオン'; };
     label();
