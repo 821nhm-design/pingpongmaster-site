@@ -68,5 +68,7 @@
     if (n) { navigator.share({ title: S.name || '', text: box.dataset.text, url: box.dataset.url }).catch(() => {}); }
   });
   window.STORE = { S, CATS, esc, yen, products, buyUrl, root, shareHtml };
+  /* 全ページ共通のワールドドック */
+  (function(){ const sc = document.createElement('script'); sc.src = root + 'dock.js?v=ryukyu-motion-20261205c'; sc.defer = true; document.head.appendChild(sc); })();
   document.addEventListener('DOMContentLoaded', () => { header(); footer(); document.title = document.title.replace('{shop}', S.name || 'PingPongMaster'); });
 })();

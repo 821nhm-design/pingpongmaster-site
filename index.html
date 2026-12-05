@@ -20,10 +20,10 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
-<link rel="stylesheet" href="style.css?v=ryukyu-motion-20261205">
-<link rel="stylesheet" href="home.css?v=ryukyu-motion-20261205">
+<link rel="stylesheet" href="style.css?v=ryukyu-motion-20261205c">
+<link rel="stylesheet" href="home.css?v=ryukyu-motion-20261205c">
 <script src="config.js"></script>
-<script src="shop.js?v=ryukyu-motion-20261205"></script>
+<script src="shop.js?v=ryukyu-motion-20261205c"></script>
 </head>
 <body class="home">
 <main>
@@ -53,9 +53,15 @@
           <span class="ln"><span class="split grad">極める。</span></span>
         </h1>
         <p class="ryu-lead">琉球の海と風から生まれた、卓球の総合サイト。<br class="pc">技の解説、無料で遊べる卓球ゲーム、クイズ1032問。<br class="pc">小学生から大学生、卓球愛好家まで、ここから始めよう。</p>
+        <ul class="ryu-devices" aria-label="遊べる・学べる場所">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>スマホ</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M11 17h2"/></svg>iPad</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>PC</li>
+          <li class="real"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 5 5"/><circle cx="20" cy="5" r="1.6"/></svg>REAL卓球</li>
+        </ul>
         <div class="row ryu-cta">
           <a class="btn pri big shine magnetic" href="game/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>無料でゲームを遊ぶ</a>
-          <a class="btn big glass magnetic" href="#shindan">卓球タイプ診断</a>
+          <a class="btn big glass magnetic" href="#worlds">学習サイトもみる</a>
         </div>
         <dl class="ryu-stats">
           <div><dt>技の解説</dt><dd><b data-count="11">11</b><small>種類</small></dd></div>
@@ -76,49 +82,48 @@
     </div>
   </div>
 
-  <!-- ===== HUB ===== -->
-  <section class="sec" id="hub">
+
+  <!-- ===== 2つの世界 + REAL ===== -->
+  <section class="sec worlds" id="worlds">
     <div class="wrap">
-      <nav class="hub2" aria-label="コンテンツ">
-        <a href="learn.html" class="hub-card reveal tilt" style="--c:#2fd9cf">
-          <span class="hub-ic"><svg viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg></span>
-          <small>LEARN</small><b>技を学ぶ</b><span>ドライブ・チキータ・ツッツキなど11の技</span><em class="go" aria-hidden="true">→</em>
-        </a>
-        <a href="gamecenter.html" class="hub-card reveal tilt" style="--c:#ff4f8b">
-          <span class="hub-ic"><svg viewBox="0 0 24 24"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-4 3.6C2.6 9.4 2 14.5 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.4-1.4A2 2 0 0 1 9.8 16h4.4a2 2 0 0 1 1.4.6L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.5-.6-6.6-.7-7.3A4 4 0 0 0 17.3 5z"/></svg></span>
-          <small>GAME CENTER</small><b>ゲームセンター</b><span>ネオンの卓球ゲーム。無料で2回、500円で遊び放題</span><em class="go" aria-hidden="true">→</em>
-        </a>
-        <a href="#learnsite" class="hub-card reveal tilt" style="--c:#ffd25e">
-          <span class="hub-ic"><svg viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/></svg></span>
-          <small>QUIZ &amp; STUDY</small><b>学習サイト</b><span>クイズ1032問・戦術・回転理論。用語集は無料</span><em class="go" aria-hidden="true">→</em>
-        </a>
-        <a href="store.html" class="hub-card reveal tilt" style="--c:#8f8bff">
-          <span class="hub-ic"><svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></span>
-          <small>STORE</small><b>ストア</b><span>資料・PDF・動画・ゲーム・アプリ</span><em class="go" aria-hidden="true">→</em>
-        </a>
-      </nav>
+      <div class="sec-head reveal"><div><div class="eyebrow">TWO WORLDS + REAL</div><h2 class="big-h">学んで、遊んで、台で打つ。</h2><p class="muted worlds-lead">学習サイトとゲームセンターは、別々のサイト。ボタンひとつで行き来できます。画面下のドックを<b>長押し</b>すると、行き先をのぞき見できます。</p></div></div>
+      <div class="worlds-grid">
+        <article class="world world-learn reveal tilt">
+          <img src="assets/ppm-learn-cover.png" alt="" width="1200" height="675" loading="lazy">
+          <div class="world-glass">
+            <span class="world-tag">LEARN WORLD</span>
+            <h3>学習サイト</h3>
+            <ul><li>クイズ1032問</li><li>戦術・回転理論・体幹</li><li>用語集358語はずっと無料</li></ul>
+            <div class="row"><a class="btn pri shine" id="learnOpen" href="item.html?id=ppm-learn">学習サイトへ</a><a class="btn glass" href="item.html?id=ppm-learn">くわしく</a></div>
+          </div>
+        </article>
+        <div class="world-bridge" aria-hidden="true"><span class="bridge-ball"></span><svg viewBox="0 0 24 24"><path d="M7 7h13l-4-4M17 17H4l4 4"/></svg></div>
+        <article class="world world-play reveal tilt">
+          <img src="assets/ppm-cover-title.jpg" alt="" width="1200" height="675" loading="lazy">
+          <div class="world-glass">
+            <span class="world-tag">PLAY WORLD</span>
+            <h3>ゲームセンター</h3>
+            <ul><li>PING PONG MASTER</li><li>ライジング道場</li><li>無料で遊べる・500円で遊び放題</li></ul>
+            <div class="row"><a class="btn pri shine" href="game/">無料で遊ぶ</a><a class="btn glass" href="gamecenter.html">ゲームセンターへ</a></div>
+          </div>
+        </article>
+      </div>
+      <ol class="loop reveal" aria-label="上達のサイクル">
+        <li><a href="learn.html"><small>01 · LEARN</small><b>頭で知る</b><span>技とコツを読む・クイズで確かめる</span></a></li>
+        <li><a href="game/"><small>02 · PLAY</small><b>画面で試す</b><span>スマホ・iPad・PCのゲームで練習</span></a></li>
+        <li><a href="#real"><small>03 · REAL</small><b>台で打つ</b><span>今日のチャレンジを本物の台で</span></a></li>
+        <i class="loop-ball" aria-hidden="true"></i>
+      </ol>
     </div>
   </section>
 
   <div class="minsa" aria-hidden="true"></div>
 
-  <!-- ===== みんなの卓球（学年・レベル別） ===== -->
-  <section class="sec" id="for-you">
+  <!-- ===== 今日のREALチャレンジ ===== -->
+  <section class="sec real-sec" id="real">
     <div class="wrap">
-      <div class="sec-head reveal"><div><div class="eyebrow">FOR EVERYONE</div><h2 class="big-h">みんなの卓球、ここから。</h2></div></div>
-      <div class="who-tabs reveal" role="tablist" aria-label="あなたに合う楽しみ方">
-        <button role="tab" aria-selected="true" aria-controls="whoPanel" data-who="es">小学生</button>
-        <button role="tab" aria-selected="false" aria-controls="whoPanel" data-who="jh">中学生</button>
-        <button role="tab" aria-selected="false" aria-controls="whoPanel" data-who="hs">高校生</button>
-        <button role="tab" aria-selected="false" aria-controls="whoPanel" data-who="uni">大学生</button>
-        <button role="tab" aria-selected="false" aria-controls="whoPanel" data-who="fan">愛好家・指導者</button>
-      </div>
-      <div class="who-panel reveal" id="whoPanel" role="tabpanel" aria-live="polite"></div>
-      <details class="who-map reveal" id="whoMap" open>
-        <summary><span>早見表</span>学年ごとのおすすめを、まとめて見る</summary>
-        <div class="who-map-in" id="whoMapIn"></div>
-        <p class="who-note">※ 学年はめやすです。自分のレベルに合わせて、ほかの学年のおすすめも自由に使ってください。</p>
-      </details>
+      <div class="sec-head reveal"><div><div class="eyebrow">TODAY'S REAL CHALLENGE</div><h2 class="big-h">今日のREALチャレンジ</h2></div><span class="real-date" id="realDate"></span></div>
+      <div class="real-card reveal" id="realCard"></div>
     </div>
   </section>
 
@@ -141,6 +146,47 @@
     </div>
   </section>
 
+
+  <!-- ===== みんなの卓球（学年・レベル別） ===== -->
+  <section class="sec" id="for-you">
+    <div class="wrap">
+      <div class="sec-head reveal"><div><div class="eyebrow">FOR EVERYONE</div><h2 class="big-h">みんなの卓球、ここから。</h2></div></div>
+      <div class="who-tabs reveal" role="tablist" aria-label="あなたに合う楽しみ方">
+        <button role="tab" aria-selected="true" aria-controls="whoPanel" data-who="es">小学生</button>
+        <button role="tab" aria-selected="false" aria-controls="whoPanel" data-who="jh">中学生</button>
+        <button role="tab" aria-selected="false" aria-controls="whoPanel" data-who="hs">高校生</button>
+        <button role="tab" aria-selected="false" aria-controls="whoPanel" data-who="uni">大学生</button>
+        <button role="tab" aria-selected="false" aria-controls="whoPanel" data-who="fan">愛好家・指導者</button>
+      </div>
+      <div class="who-panel reveal" id="whoPanel" role="tabpanel" aria-live="polite"></div>
+      <details class="who-map reveal" id="whoMap" open>
+        <summary><span>早見表</span>学年ごとのおすすめを、まとめて見る</summary>
+        <div class="who-map-in" id="whoMapIn"></div>
+        <p class="who-note">※ 学年はめやすです。自分のレベルに合わせて、ほかの学年のおすすめも自由に使ってください。</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== どの画面でも、REALでも ===== -->
+  <section class="sec devices-sec" id="devices">
+    <div class="wrap">
+      <div class="sec-head reveal"><div><div class="eyebrow">ANY SCREEN + REAL</div><h2 class="big-h">スマホでも、iPadでも、PCでも。<br>そして、REALの台へ。</h2></div></div>
+      <div class="dev-stage reveal" aria-hidden="true">
+        <div class="dev laptop"><div class="scr"><img src="assets/ppm-og.jpg" alt="" loading="lazy"></div><div class="base"></div></div>
+        <div class="dev tablet"><div class="scr"><img src="assets/ppm-learn-cover.png" alt="" loading="lazy"></div></div>
+        <div class="dev phone"><div class="scr"><img src="assets/ppm-cover-title.jpg" alt="" loading="lazy"></div></div>
+        <div class="dev paddle"><span>REAL</span></div>
+        <span class="dev-ball"></span>
+      </div>
+      <ul class="dev-list">
+        <li class="reveal"><small>SMARTPHONE</small><b>通学中にクイズ</b><span>すきま時間に1問ずつ。用語集も無料。</span></li>
+        <li class="reveal"><small>iPad</small><b>部活の前にゲーム</b><span>大きな画面で、技の練習モード。</span></li>
+        <li class="reveal"><small>PC</small><b>じっくり戦術</b><span>回転理論や戦術を、腰をすえて。</span></li>
+        <li class="reveal real"><small>REAL</small><b>台で今日のお題</b><span>学んだことを、本物の卓球台で。</span></li>
+      </ul>
+    </div>
+  </section>
+
   <div class="minsa" aria-hidden="true"></div>
 
   <!-- ===== 技を学ぶ ===== -->
@@ -151,35 +197,6 @@
     </div>
   </section>
 
-  <!-- ===== ゲームセンター ===== -->
-  <section class="sec game-band">
-    <div class="wrap game-in">
-      <div class="game-text reveal">
-        <div class="eyebrow">GAME CENTER</div>
-        <h2 class="big-h neon-h">PING PONG<br>MASTER</h2>
-        <p>ネオンの卓球台で技を練習して級を上げ、世界の選手と試合や大会に挑もう。スマホ・iPad・パソコンで遊べて、<b>無料で2回</b>試せます。気に入ったら買い切り500円で遊び放題。</p>
-        <div class="row"><a class="btn pri big shine magnetic" href="game/">いますぐ無料で遊ぶ</a><a class="btn big glass" href="gamecenter.html">ゲームセンターへ</a></div>
-      </div>
-      <a class="game-shot reveal tilt" href="gamecenter.html" aria-label="ゲームセンターを見る">
-        <img src="assets/ppm-cover.png" alt="卓球ゲームPING PONG MASTERの画面。ネオンの卓球台で2人の選手が打ち合っている" width="1200" height="675" loading="lazy">
-        <span class="glare" aria-hidden="true"></span>
-      </a>
-    </div>
-  </section>
-
-  <!-- ===== 学習サイト ===== -->
-  <section class="sec" id="learnsite">
-    <div class="wrap">
-      <div class="sec-head reveal"><div><div class="eyebrow">QUIZ &amp; STUDY</div><h2 class="big-h">学習サイト</h2></div></div>
-      <div class="promo reveal">
-        <img src="assets/ppm-learn-cover.png" alt="卓球の学習サイトの表紙。クイズ1032問、戦術、回転理論、体幹トレーニング、練習メニュー" width="1200" height="675" loading="lazy">
-        <div class="in">
-          <p style="margin:0">クイズ全1032問、戦術、回転理論、体幹トレーニング、練習メニュー。<b>用語集（358語）はずっと無料</b>。各項目の最初の3つも無料でためせます。全部ひらくパスは、買い切り1,000円です。</p>
-          <div class="row"><a class="btn pri shine" href="item.html?id=ppm-learn">くわしく見る</a><a class="btn" id="learnOpen" href="#" target="_blank" rel="noopener" hidden>無料でためす</a></div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- ===== ストア ===== -->
   <section class="sec">
@@ -188,6 +205,7 @@
       <div class="grid" id="pick"></div>
     </div>
   </section>
+
 
   <!-- ===== お気に入り・シェア ===== -->
   <section class="sec share-sec" id="share">
@@ -229,8 +247,6 @@
   </section>
 </main>
 
-<!-- シェア用の浮きボタン -->
-<button class="fab-share" type="button" id="fabShare" aria-label="このサイトをシェアする"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span>シェア</span></button>
 
 <!-- ハイビスカス（使い回し用） -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -251,7 +267,7 @@
   </defs>
 </svg>
 
-<script src="fx.js?v=ryukyu-motion-20261205" defer></script>
+<script src="fx.js?v=ryukyu-motion-20261205c" defer></script>
 <script>
 (async()=>{
   const {esc,yen,products,CATS,S}=STORE;
@@ -263,7 +279,7 @@
   const show=list.slice(0,3);
   const soon=['document','video','app'].filter(c=>!list.some(p=>p.category===c)).slice(0,Math.max(0,3-show.length));
   document.getElementById('pick').innerHTML=show.map(p=>`<a class="card reveal tilt" href="item.html?id=${encodeURIComponent(p.id)}"><div class="img">${p.image?`<img src="${esc(p.image)}" alt="" loading="lazy">`:''}</div><div class="body"><span class="cat">${esc(CATS[p.category]||'')}</span><span class="t">${esc(p.title)}</span><span class="muted" style="font-size:13px">${esc(p.short||'')}</span><span class="p">${p.price?yen(p.price):'無料'}</span></div></a>`).concat(soon.map(c=>`<div class="card soon reveal"><div class="img">${esc(CATS[c])}</div><div class="body"><span class="t">準備中</span><span class="muted" style="font-size:13px">公開までもうしばらくお待ちください。</span></div></div>`)).join('');
-  if(S.learnUrl){const a=document.getElementById('learnOpen');a.href=S.learnUrl;a.hidden=false}
+  if(S.learnUrl){const a=document.getElementById('learnOpen');if(a){a.href=S.learnUrl;a.target='_blank';a.rel='noopener';a.textContent='学習サイトへ ↗'}}
   document.getElementById('videoBox').innerHTML=S.youtubeUrl?`<p class="muted" style="margin:0 0 12px">プレー動画や技の解説をYouTubeで公開しています。</p><a class="btn pri" href="${esc(S.youtubeUrl)}" target="_blank" rel="noopener">YouTubeで見る</a>`:'<p class="muted" style="margin:0">動画は準備中です。</p>';
   document.getElementById('news').innerHTML=(S.news||[]).map(n=>{const inner=`<time datetime="${esc(n.date)}">${esc(String(n.date).replace(/-/g,'.'))}</time><span>${esc(n.title)}</span>`;return n.url?`<a href="${esc(n.url)}">${inner}</a>`:`<div>${inner}</div>`}).join('')||'<p class="muted">お知らせはまだありません。</p>';
   document.getElementById('contact').textContent=S.email?('メール：'+S.email):'お問い合わせ先は準備中です。';

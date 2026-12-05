@@ -307,12 +307,59 @@
     if (qt && TYPES[qt]) result(qt, true);
   }
 
+
+  /* ---------- 今日のREALチャレンジ（日替わり・本物の台で） ---------- */
+  const GOAL = {
+    drive: 'フォアドライブを10本連続でコートに入れよう', power: '少し浮いたボールを5本、パワードライブで打ち抜こう', loop: '下回転のボールを5本連続でループドライブで持ち上げよう',
+    curve: 'カーブドライブで相手のバック側の外へ5本曲げよう', shoot: 'シュートドライブで相手のフォア側を5本突こう', smash: '高いボールを5本中3本、スマッシュで決めよう',
+    counter: 'ドライブを5本連続でカウンターで返そう', block: 'ドライブを10本連続でブロックしよう', chiquita: '短いサーブを5本連続でチキータで返そう',
+    tsutsuki: 'ツッツキのラリーを20往復続けよう', cut: '相手のドライブを10本連続でカットで返そう'
+  };
+  const dayKey = d => d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+  const dayNo = d => Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(2026, 0, 1)) / 864e5);
+  function renderReal(){
+    const card = $('#realCard'), techs = window.PPM_TECHS;
+    if (!card || !techs || !techs.length || card.dataset.done) return;
+    card.dataset.done = '1';
+    const now = new Date(), i = ((dayNo(now) % techs.length) + techs.length) % techs.length, t = techs[i];
+    const nx = techs[(i + 1) % techs.length];
+    const key = 'ppm-real-' + dayKey(now);
+    let st = {}; try { st = JSON.parse(localStorage.getItem(key) || '{}'); } catch (_) {}
+    const steps = ['ウォーミングアップ：素振りを20回', 'コツを意識：' + t.point, '本番：' + (GOAL[t.id] || '10本連続で成功させよう')];
+    const d = $('#realDate'); if (d) d.textContent = `${now.getMonth() + 1}月${now.getDate()}日のお題`;
+    card.innerHTML = `<div class="real-tech">${window.FX_TRAJ ? FX_TRAJ(t.id) : ''}<span class="k">${esc(t.en)}</span><b>${esc(t.name)}</b><p>${esc(t.what)}</p><a href="learn.html#${esc(t.id)}">この技をくわしく →</a></div>
+      <div class="real-do"><p class="real-goal"><span>GOAL</span>${esc(GOAL[t.id] || '10本連続で成功させよう')}</p>
+      <ol class="real-steps">${steps.map((x, n) => `<li><button type="button" data-step="${n}" aria-pressed="${st['s' + n] ? 'true' : 'false'}"><i aria-hidden="true"></i><span>${esc(x)}</span></button></li>`).join('')}</ol>
+      <div class="row"><button class="btn pri big shine" type="button" id="realClear">${st.clear ? 'クリアずみ！もう一度' : 'クリアした！'}</button><a class="btn big glass" href="game/">先にゲームで練習</a></div>
+      <div id="realShare"></div>
+      <p class="real-next">明日のお題は <b class="blur" title="明日のお楽しみ">${esc(nx.name)}</b> 。また明日きてね！</p></div>`;
+    const save = () => { try { localStorage.setItem(key, JSON.stringify(st)); } catch (_) {} };
+    card.addEventListener('click', e => {
+      const b = e.target.closest('[data-step]');
+      if (b) { const k = 's' + b.dataset.step, on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on)); st[k] = on; save(); return; }
+      if (e.target.closest('#realClear')) {
+        st.clear = true; steps.forEach((_, n) => st['s' + n] = true); save();
+        card.querySelectorAll('[data-step]').forEach(x => x.setAttribute('aria-pressed', 'true'));
+        $('#realClear').textContent = 'クリアずみ！もう一度';
+        const url = SITE + '#real', text = `今日のREALチャレンジ「${t.name}」をクリア！ ${GOAL[t.id] || ''} #REAL卓球 #PingPongMaster`;
+        const box = $('#realShare'); if (box && window.STORE) box.innerHTML = `<p class="real-yay">ナイス！仲間にも挑戦してもらおう</p>` + STORE.shareHtml(url, text);
+        if (!RM) burst(card);
+      }
+    });
+  }
+  function burst(host){
+    const box = document.createElement('div'); box.className = 'confetti'; box.setAttribute('aria-hidden', 'true');
+    const cols = ['#ffd25e', '#ff5fa2', '#4ff0e6', '#ff8a3d', '#fff'];
+    box.innerHTML = Array.from({ length: 40 }, () => `<i style="left:${Math.random() * 100}%;background:${cols[Math.floor(Math.random() * cols.length)]};animation-delay:${(Math.random() * .4).toFixed(2)}s"></i>`).join('');
+    host.appendChild(box); setTimeout(() => box.remove(), 3000);
+  }
+
   /* ---------- お気に入り・ホーム画面・シェア ---------- */
   const shareText = '卓球の技・ゲーム・クイズがまとまった沖縄発の卓球サイト「PingPongMaster」！卓球タイプ診断もおもしろいよ #PingPongMaster #卓球';
   function mountShare(){ const b = $('#shareBox'); if (b && window.STORE && !b.innerHTML) b.innerHTML = STORE.shareHtml(SITE, shareText); }
-  window.FX_READY = () => { mountShare(); scan(); };
+  window.FX_READY = () => { mountShare(); renderReal(); scan(); };
   document.addEventListener('DOMContentLoaded', () => { mountShare(); scan(); });
-  if (document.readyState !== 'loading') { mountShare(); scan(); }
+  if (document.readyState !== 'loading') { mountShare(); renderReal(); scan(); }
 
   const tip = $('#favTip');
   const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
