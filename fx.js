@@ -225,6 +225,23 @@
   });
   showWho('es');
 
+  /* 早見表（タブと同じデータから作る） */
+  const WHO_NAME = { es: '小学生', jh: '中学生', hs: '高校生', uni: '大学生', fan: '愛好家・指導者' };
+  const STEP = ['はじめに', 'つぎに', 'もっと'];
+  const mapIn = $('#whoMapIn');
+  if (mapIn) {
+    const link = ([u, , b, d]) => `<a href="${esc(u)}"${/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ''}><b>${esc(b)}</b><span>${esc(d)}</span></a>`;
+    mapIn.innerHTML = `<table class="who-table"><caption class="sr">学年ごとのおすすめ早見表</caption>
+      <thead><tr><th scope="col">学年</th>${STEP.map(x => `<th scope="col">${x}</th>`).join('')}</tr></thead>
+      <tbody>${Object.keys(WHO).map(k => `<tr><th scope="row"><button type="button" data-pick="${k}">${WHO_NAME[k]}</button><small>${esc(WHO[k].h)}</small></th>${WHO[k].links.map((l, i) => `<td data-step="${STEP[i]}">${link(l)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    mapIn.addEventListener('click', e => {
+      const b = e.target.closest('[data-pick]'); if (!b) return;
+      const t = tabs.find(x => x.dataset.who === b.dataset.pick); if (!t) return;
+      t.click(); $('#for-you').scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
+    });
+    if (matchMedia('(max-width:700px)').matches) $('#whoMap').open = false;
+  }
+
   /* ---------- 卓球タイプ診断 ---------- */
   const Q = [
     ['試合でいちばん気持ちいい瞬間は？', [['速いラリーで打ち勝ったとき', 'speed'], ['一発の強打で決めたとき', 'power'], ['えぐい回転で相手がミスしたとき', 'spin'], ['相手の意表をついたとき', 'touch'], ['粘りに粘って相手が先にミスしたとき', 'cut']]],

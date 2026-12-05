@@ -147,6 +147,42 @@
 .who-panel.swap>*:nth-child(2){animation-delay:.06s}
 @keyframes swapIn{from{opacity:0;transform:translateY(10px)}}
 
+
+/* 早見表 */
+.who-map{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.who-map summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:14px 18px;min-height:48px;font-weight:900}
+.who-map summary::-webkit-details-marker{display:none}
+.who-map summary span{white-space:nowrap;flex:none;font-family:var(--f-num);font-size:12px;letter-spacing:.14em;padding:3px 10px;border-radius:99px;background:var(--grad);color:#fff}
+.who-map summary::after{content:"";margin-left:auto;width:10px;height:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .3s var(--ease)}
+.who-map[open] summary::after{transform:rotate(-135deg)}
+.who-map summary:hover{color:var(--ao)}
+.who-map-in{padding:0 14px 6px;overflow-x:auto}
+.who-table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+.who-table .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.who-table thead th{font-family:var(--f-num);font-size:12px;letter-spacing:.12em;color:var(--muted);text-align:left;padding:8px 10px;border-bottom:2px solid var(--line)}
+.who-table tbody th,.who-table td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+.who-table tbody tr:last-child>*{border-bottom:0}
+.who-table tbody tr{transition:background-color .2s}
+.who-table tbody tr:hover{background:var(--tint)}
+.who-table tbody th{width:24%}
+.who-table tbody th button{font:inherit;font-weight:900;font-size:15px;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;text-align:left;min-height:32px}
+.who-table tbody th button:hover{color:var(--ao)}
+.who-table tbody th small{display:block;font-size:12px;color:var(--muted);font-weight:500;line-height:1.5}
+.who-table td a{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);padding:6px 8px;margin:-6px -8px;border-radius:10px;transition:background-color .2s}
+.who-table td a:hover{background:color-mix(in srgb,var(--ao) 14%,transparent)}
+.who-table td a b{color:var(--ao)}
+.who-table td a span{font-size:12.5px;color:var(--muted);line-height:1.5}
+.who-note{margin:0;padding:10px 18px 16px;font-size:13px;color:var(--muted)}
+@media (max-width:700px){
+  .who-table thead{display:none}
+  .who-table,.who-table tbody,.who-table tr,.who-table th,.who-table td{display:block;width:auto!important}
+  .who-table tbody tr{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px}
+  .who-table tbody th,.who-table td{border:0;padding:6px 0}
+  .who-table td{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:8px}
+  .who-table td::before{content:attr(data-step);font-size:12px;font-weight:700;color:var(--beni);padding-top:2px}
+  .who-table td a{margin:0;padding:0}
+}
+
 /* 診断 */
 .shindan-sec{position:relative}
 .shindan{position:relative;border-radius:28px;padding:clamp(20px,4vw,40px);overflow:hidden;color:#fff;background:
