@@ -52,11 +52,58 @@
             <p>正面から飛んでくる球を『上がり際』でとらえる、打点とタイミングの練習ゲーム。Lv1〜15、プロの速さまで。</p>
             <div class="row"><a class="btn pri" href="https://claude.ai/artifact/SnF9d6sAfFHovP2Es1aAFB" data-rising-game-link target="_blank" rel="noopener noreferrer">無料で遊ぶ ↗</a><a class="btn" href="rising-dojo-guide.html">説明・使い方</a></div></div>
         </article>
-        <article class="cab soon">
-          <div class="img">COMING SOON<span class="chip soon tag">準備中</span></div>
-          <div class="body"><span class="t">こすって回転をかける練習ゲーム</span>
-            <p>ラケットをこすって、回転をかける感覚を練習するゲームを作っています。</p></div>
+        <article class="cab rising-dojo-card kosuri-spin-card" id="kosuri-spin-card">
+          <a class="img rising-dojo-art kosuri-spin-art" href="https://claude.ai/artifact/VNzDjPDeZE11v3pzUVTajS" data-kosuri-game-link target="_blank" rel="noopener noreferrer" aria-label="こすって回転をかける練習を無料で遊ぶ（新しいタブで開く）"><img id="kosuri-spin-cover" src="assets/kosuri-spin-part1.jpg" alt="こすって回転をかける練習の表紙 PART 1" width="1200" height="675" loading="lazy" decoding="async"><span class="chip on tag">無料で遊べます</span></a>
+          <div class="body"><span class="t">こすって回転をかける練習</span>
+            <p>指でボールをこすって、上回転・下回転・横回転をかける練習ゲーム。スマッシュと、お題10球のチャレンジもあります。</p>
+            <div class="row"><a class="btn pri" href="https://claude.ai/artifact/VNzDjPDeZE11v3pzUVTajS" data-kosuri-game-link target="_blank" rel="noopener noreferrer">無料で遊ぶ ↗</a><a class="btn" href="kosuri-spin-guide.html">説明・使い方</a></div></div>
         </article>
+      </div>
+    </div>
+  </section>
+
+<style>
+/* ランキング入口：3つのゲームそれぞれの世界観で見せる */
+.rk-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:720px){.rk-tiles{grid-template-columns:1fr}}
+.rk-tile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;min-height:190px;padding:18px 16px 16px;overflow:hidden;text-decoration:none;color:#fff;isolation:isolate;transition:transform .15s,box-shadow .15s}
+.rk-tile:hover{transform:translateY(-3px)}
+.rk-tile:active{transform:translateY(1px)}
+.rk-tile:focus-visible{outline:3px solid #ffd25e;outline-offset:3px}
+.rk-tile small{font-family:var(--f-num);font-weight:700;font-size:11.5px;letter-spacing:.24em}
+.rk-tile b{display:block;font-family:var(--f-disp);font-weight:400;font-size:clamp(24px,6vw,31px);line-height:1.1}
+.rk-tile span.d{font-size:13.5px;font-weight:700;line-height:1.5;opacity:.92}
+.rk-tile .go{margin-top:6px;font-size:13.5px;font-weight:900;letter-spacing:.04em}
+.rk-tile::before{content:"";position:absolute;inset:0;z-index:-1}
+.rk-pp{background:#070b22;border:1px solid #2fd9cf;border-radius:18px 5px 18px 5px;box-shadow:0 0 22px rgba(47,217,207,.28)}
+.rk-pp::before{background:radial-gradient(60% 70% at 50% -10%,rgba(143,139,255,.55),transparent 70%),radial-gradient(40% 50% at 100% 100%,rgba(255,79,139,.4),transparent 70%)}
+.rk-pp small{color:#ffd25e}
+.rk-pp b{color:#eaffff;text-shadow:0 0 6px #2fd9cf,0 0 18px #2fd9cf}
+.rk-pp .go{color:#2fd9cf;text-shadow:0 0 10px #2fd9cf}
+.rk-pp:hover{box-shadow:0 0 34px rgba(47,217,207,.55)}
+.rk-ri{background:#062a30;border:2px solid #d9a21b;border-radius:4px 16px 4px 16px;box-shadow:0 8px 20px rgba(0,0,0,.35),inset 0 0 0 4px #062a30,inset 0 0 0 5px rgba(217,162,27,.55)}
+.rk-ri::before{background:radial-gradient(70% 60% at 50% 0,rgba(255,193,90,.28),transparent 70%),repeating-linear-gradient(90deg,transparent 0 22px,rgba(255,255,255,.035) 22px 23px)}
+.rk-ri small{color:#ffc15a}
+.rk-ri b{font-family:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:800;color:#f6ead0;letter-spacing:.06em;text-shadow:0 2px 0 #000}
+.rk-ri .seal{position:absolute;right:14px;top:14px;width:44px;height:44px;display:grid;place-items:center;border-radius:6px;background:#c8281e;color:#fff3dd;font-family:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:800;font-size:23px;transform:rotate(7deg);box-shadow:0 0 0 2px #7a120c inset}
+.rk-ri .go{color:#ffc15a}
+.rk-ri:hover{box-shadow:0 12px 26px rgba(0,0,0,.45),inset 0 0 0 4px #062a30,inset 0 0 0 5px rgba(217,162,27,.9)}
+.rk-ko{background:linear-gradient(160deg,#0a73f0,#00c4cc 60%,#ffd400);border:3px solid #fff;border-radius:22px 5px 22px 5px;box-shadow:0 8px 20px rgba(10,80,160,.3)}
+.rk-ko::before{background:repeating-linear-gradient(115deg,transparent 0 26px,rgba(255,255,255,.14) 26px 31px)}
+.rk-ko small{color:#fff6c2}
+.rk-ko b{font-style:italic;text-shadow:0 3px 0 #0b2a55,0 0 12px rgba(11,42,85,.4)}
+.rk-ko .go{color:#0b2a55;background:#fff;align-self:flex-start;padding:5px 12px;border-radius:12px 3px 12px 3px}
+.rk-ko:hover{box-shadow:0 12px 26px rgba(10,80,160,.4)}
+@media (prefers-reduced-motion:reduce){.rk-tile{transition:none}}
+</style>
+  <section class="block" id="ranking">
+    <div class="wrap">
+      <div class="sec-head"><div><div class="eyebrow">RANKING</div><h2>ランキング TOP10</h2></div></div>
+      <p style="margin-bottom:14px;color:var(--muted)">ゲームごとに、いちばんの人をのせています。名前だけ（本名は入れないでね）で参加できて、いつでも取り消せます。</p>
+      <div class="rk-tiles">
+        <a class="rk-tile rk-pp" href="ranking-pingpong.html"><small>PING PONG MASTER</small><b>WORLD<br>RANKING</b><span class="d">レーティングで決まる世界の頂点</span><span class="go">ランキングを見る →</span></a>
+        <a class="rk-tile rk-ri" href="ranking-rising.html"><span class="seal" aria-hidden="true">番</span><small>RISING DOJO</small><b>道場番付</b><span class="d">挑戦のスコアで決まる強さの番付</span><span class="go">番付を見る →</span></a>
+        <a class="rk-tile rk-ko" href="ranking-kosuri.html"><small>KOSURI SPIN</small><b>TIME<br>ATTACK</b><span class="d">15・30・60秒で回転の点を稼ごう</span><span class="go">ランキングを見る →</span></a>
       </div>
     </div>
   </section>
@@ -109,6 +156,25 @@
   const readIndex=()=>{try{const value=localStorage.getItem(coverKey);return value==='0'||value==='1'||value==='2'?Number(value):0}catch(e){return 0}};
   let index=readIndex();
   const showCover=()=>{image.src=covers[index];image.alt=`ライジング道場の表紙 PART ${index+1}`};
+  showCover();
+  gameLinks.forEach(link=>link.addEventListener('click',()=>{
+    index=(index+1)%covers.length;
+    try{localStorage.setItem(coverKey,String(index))}catch(e){}
+    showCover();
+  }));
+})();
+</script>
+<script>
+(()=>{
+  const coverKey='ppm-kosuri-cover';
+  const covers=['assets/kosuri-spin-part1.jpg','assets/kosuri-spin-part2.jpg','assets/kosuri-spin-part3.jpg'];
+  const card=document.getElementById('kosuri-spin-card');
+  const image=document.getElementById('kosuri-spin-cover');
+  if(!card||!image)return;
+  const gameLinks=card.querySelectorAll('[data-kosuri-game-link]');
+  const readIndex=()=>{try{const value=localStorage.getItem(coverKey);return value==='0'||value==='1'||value==='2'?Number(value):0}catch(e){return 0}};
+  let index=readIndex();
+  const showCover=()=>{image.src=covers[index];image.alt=`こすって回転をかける練習の表紙 PART ${index+1}`};
   showCover();
   gameLinks.forEach(link=>link.addEventListener('click',()=>{
     index=(index+1)%covers.length;

@@ -202,6 +202,90 @@ async function verifyWebhook(env, body, header) {
 }
 const SESSION_EXPAND = 'expand[]=line_items.data.price.product';
 
+/* ===== ゲームのランキング（TOP10）=====
+ * 保存先は STORE_KV。1つのランキング（ゲーム×種目）を、キー rk:<game>:<board> に最大50件ぶん入れておく。
+ *   GET  /api/rank?g=g3&b=t30            → TOP10 を返す
+ *   POST /api/rank {g,b,uid,name,score,x} → 記録する（同じ端末の記録は1件だけ。keep:'max' は高いほうを残す）
+ *   POST /api/rank {a:'delete',g,b,uid}   → 自分の記録を消す
+ *   POST /api/rank {a:'admin-delete'|'admin-clear',g,b,name} + x-admin-key → 管理者が消す
+ */
+const RANK_BOARDS = {
+  g1: { rating: { min: 100, max: 4000, keep: 'last' } },
+  g2: { challenge: { min: 1, max: 1000000, keep: 'max' } },
+  g3: { t15: { min: 1, max: 1500, keep: 'max' }, t30: { min: 1, max: 3000, keep: 'max' }, t60: { min: 1, max: 6000, keep: 'max' }, c10: { min: 1, max: 100, keep: 'max' } }
+};
+const RANK_EXTRA = { g1: { c: 's4', l: 'i', w: 'i', d: 'i', y: 's12' }, g2: { lv: 'i', st: 'i' }, g3: { n: 'i' } };
+const rankKey = (g, b) => 'rk:' + g + ':' + b;
+function rankName(v) {
+  const s = String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2066-\u2069\ufeff<>]/g, ' ').replace(/\s+/g, ' ').trim();
+  return Array.from(s).slice(0, 14).join('').trim();
+}
+function rankExtra(g, x) {
+  const out = {}; const spec = RANK_EXTRA[g] || {};
+  if (!x || typeof x !== 'object') return out;
+  for (const k of Object.keys(spec)) {
+    const v = x[k]; if (v == null) continue;
+    if (spec[k] === 'i') { const n = Math.round(Number(v)); if (Number.isFinite(n) && n >= 0 && n <= 99999) out[k] = n; }
+    else { const m = Number(spec[k].slice(1)); const t = String(v).replace(/[^A-Za-z0-9_-]/g, '').slice(0, m); if (t) out[k] = t; }
+  }
+  return out;
+}
+async function sha16(s) { const d = await crypto.subtle.digest('SHA-256', enc.encode(String(s))); return [...new Uint8Array(d)].slice(0, 8).map(b => b.toString(16).padStart(2, '0')).join(''); }
+const rankPublic = (list, me) => list.slice(0, 10).map(e => ({ n: e.n, s: e.s, x: e.x || {}, t: e.t, me: !!me && e.i === me }));
+async function rankApi(request, env) {
+  const url = new URL(request.url);
+  if (!env.STORE_KV) return json({ ok: false, reason: 'no_kv' }, request.method === 'GET' ? 200 : 503);
+  const uidOk = u => /^[A-Za-z0-9_-]{16,64}$/.test(String(u || ''));
+  if (request.method === 'GET') {
+    const g = url.searchParams.get('g') || '', b = url.searchParams.get('b') || '';
+    if (!(RANK_BOARDS[g] && RANK_BOARDS[g][b])) return json({ ok: false, reason: 'bad_board' }, 400);
+    const uid = request.headers.get('x-rank-uid') || '';
+    const rec = (await kvGet(env, rankKey(g, b))) || { e: [] };
+    return json({ ok: true, g, b, total: rec.e.length, entries: rankPublic(rec.e, uidOk(uid) ? await sha16(uid) : '') });
+  }
+  if (request.method !== 'POST') return json({ ok: false, reason: 'method' }, 405);
+  let body; try { body = await request.json(); } catch (e) { return json({ ok: false, reason: 'bad_json' }, 400); }
+  const g = String(body.g || ''), b = String(body.b || ''), a = String(body.a || 'submit');
+  if (!(RANK_BOARDS[g] && RANK_BOARDS[g][b])) return json({ ok: false, reason: 'bad_board' }, 400);
+  const cfg = RANK_BOARDS[g][b];
+  const rec = (await kvGet(env, rankKey(g, b))) || { e: [] };
+  if (a === 'admin-delete' || a === 'admin-clear') {
+    if (!adminKey(env) || !safeEqual(request.headers.get('x-admin-key') || '', adminKey(env))) return json({ ok: false, reason: 'auth' }, 401);
+    rec.e = a === 'admin-clear' ? [] : rec.e.filter(e => e.n !== String(body.name || ''));
+    await kvPut(env, rankKey(g, b), rec);
+    return json({ ok: true, entries: rankPublic(rec.e, '') });
+  }
+  if (!uidOk(body.uid)) return json({ ok: false, reason: 'bad_uid' }, 400);
+  const id = await sha16(body.uid);
+  if (a === 'delete') {
+    rec.e = rec.e.filter(e => e.i !== id);
+    await kvPut(env, rankKey(g, b), rec);
+    return json({ ok: true, entries: rankPublic(rec.e, id) });
+  }
+  if (a !== 'submit') return json({ ok: false, reason: 'bad_action' }, 400);
+  // 連続の書き込みを止める（同じ回線から10分で40回まで）
+  const ip = request.headers.get('cf-connecting-ip') || 'x', rl = 'rl:' + await sha16(ip);
+  const used = Number(await env.STORE_KV.get(rl)) || 0;
+  if (used >= 40) return json({ ok: false, reason: 'rate' }, 429);
+  try { await env.STORE_KV.put(rl, String(used + 1), { expirationTtl: 600 }); } catch (e) {}
+  const name = rankName(body.name);
+  if (!name) return json({ ok: false, reason: 'bad_name' }, 400);
+  const score = Math.round(Number(body.score));
+  if (!Number.isFinite(score) || score < cfg.min || score > cfg.max) return json({ ok: false, reason: 'bad_score' }, 400);
+  const x = rankExtra(g, body.x), now = Date.now();
+  const old = rec.e.find(e => e.i === id);
+  let improved = true;
+  if (old) {
+    if (cfg.keep === 'max' && old.s >= score) { improved = false; old.n = name; }
+    else { old.n = name; old.s = score; old.x = x; old.t = now; }
+  } else rec.e.push({ i: id, n: name, s: score, x, t: now });
+  rec.e.sort((p, q) => q.s - p.s || p.t - q.t);
+  rec.e = rec.e.slice(0, 50);
+  await kvPut(env, rankKey(g, b), rec);
+  const at = rec.e.findIndex(e => e.i === id);
+  return json({ ok: true, improved, rank: at < 0 ? null : at + 1, entries: rankPublic(rec.e, id) });
+}
+
 const handler = {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -212,6 +296,8 @@ const handler = {
       const k = String(stripeKey(env) || '');
       return json({ ok: true, stripe: !!k, stripeMode: k.includes('_live_') ? 'live' : k.includes('_test_') ? 'test' : 'none', license: !!env.LICENSE_SECRET, admin: !!adminKey(env), adminNew: !!env.ADMIN_KEY_NEW, kv: !!env.STORE_KV, mail: !!(env.RESEND_API_KEY && env.MAIL_FROM), webhook: !!env.STRIPE_WEBHOOK_SECRET });
     }
+    // ゲームのランキング（購入まわりの設定がなくても動く）
+    if (url.pathname === '/api/rank') return rankApi(request, env);
     if (!stripeKey(env) || !env.LICENSE_SECRET) return json({ ok: false, reason: 'not_configured' }, 503);
     const later = p => { if (ctx && ctx.waitUntil) ctx.waitUntil(p); else return p; };
     try {

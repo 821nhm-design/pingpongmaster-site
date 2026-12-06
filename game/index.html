@@ -249,7 +249,20 @@ const lvOf=xp=>Math.floor((Math.sqrt(1+8*xp/100)-1)/2)+1;
 const xpFor=lv=>100*(lv-1)*lv/2;
 function saveLocal(){try{localStorage.setItem(PKEY,JSON.stringify(PROF))}catch(e){}}
 let saveTimer=null;
-function saveProfile(){PROF.updatedAt=Date.now();saveLocal();clearTimeout(saveTimer);saveTimer=setTimeout(pushRemote,700)}
+function saveProfile(){PROF.updatedAt=Date.now();saveLocal();clearTimeout(saveTimer);saveTimer=setTimeout(pushRemote,700);wrSoon()}
+/* 世界ランキング（このサイトのランキングページ）。参加は本人が押したときだけ。参加中は試合のあと自動で更新 */
+const WR={key:'ppm-rank-join',uidKey:'ppm-rank-uid',sig:'',timer:null};
+function wrUid(){try{let u=localStorage.getItem(WR.uidKey);if(!/^[A-Za-z0-9_-]{16,64}$/.test(u||'')){const a=new Uint8Array(24),c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';crypto.getRandomValues(a);u=Array.from(a,x=>c[x%c.length]).join('');localStorage.setItem(WR.uidKey,u)}return u}catch(e){return''}}
+function wrJoined(){try{return localStorage.getItem(WR.key)==='1'}catch(e){return false}}
+function wrSetJoined(v){try{localStorage.setItem(WR.key,v?'1':'0')}catch(e){}}
+async function wrPost(body){try{const r=await fetch('/api/rank',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});return await r.json()}catch(e){return{ok:false,reason:'offline'}}}
+async function wrPush(force){
+  const uid=wrUid();if(!wrJoined()||!PROF.created||!uid)return{ok:false,reason:'skip'};
+  const c=PROF.char,score=Math.round(PROF.rating),x={c:c.country,l:lvOf(PROF.xp),w:PROF.wins,d:PROF.losses,y:c.style};
+  const sig=[c.name,score,x.c,x.l,x.w,x.d,x.y].join('|');if(!force&&sig===WR.sig)return{ok:true,same:true};
+  const r=await wrPost({g:'g1',b:'rating',uid,name:c.name,score,x});if(r&&r.ok)WR.sig=sig;return r||{ok:false}}
+function wrSoon(){clearTimeout(WR.timer);if(wrJoined())WR.timer=setTimeout(()=>{wrPush()},1500)}
+async function wrLeave(){const uid=wrUid();wrSetJoined(false);WR.sig='';if(!uid)return{ok:true};return wrPost({a:'delete',g:'g1',b:'rating',uid})}
 async function pushRemote(){
   if(!NET_.db||!NET_.uid)return;
   if(NET_.saving){NET_.pending=true;return}
@@ -1056,12 +1069,24 @@ function showLeague(){
 function showOnline(){
   show('online',`<button class="btn sm back" data-act="title">← メニュー</button>
   <div class="card"><h2>オンライン・ランキング</h2><p class="hint" id="netNote"></p></div>
+  <div class="card" id="wrCard"></div>
   <div class="card"><h3>世界ランキング</h3><div class="tblwrap" id="rankBox"></div></div>`);
-  renderRanking();
+  renderRanking();wrRender();
+}
+function wrRender(msg){
+  const box=$('#wrCard');if(!box)return;
+  const on=wrJoined(),ok=PROF.created;
+  box.innerHTML=`<h3>🌐 世界ランキングに参加する</h3>
+  <p class="hint">参加すると、あなたの選手の<b>名前・国・レベル・レーティング・勝敗</b>が、ランキングページに公開されます。試合のあと、自動で更新されます。いつでも外れられます。</p>
+  ${ok?'':'<p class="hint" style="color:var(--gold)">まず、メニューの「選手」で自分の選手を作ってください。</p>'}
+  ${on?`<p class="hint" style="color:var(--ok)">✔ 参加中：${esc(PROF.char.name)}（レーティング ${Math.round(PROF.rating)}）</p>`:''}
+  ${msg?`<p class="hint" id="wrMsg" role="status">${esc(msg)}</p>`:''}
+  <div class="row">${on?'<button class="btn" data-act="wrleave" style="min-height:44px">参加をやめる</button>':`<button class="btn pri" data-act="wrjoin" style="min-height:44px" ${ok?'':'disabled'}>世界ランキングに参加する</button>`}
+  <a class="btn" href="../ranking-pingpong.html" target="_blank" rel="noopener" style="min-height:44px;display:inline-flex;align-items:center;text-decoration:none;color:inherit">ランキングを見る ↗</a></div>`;
 }
 function renderRanking(){
   const note=$('#netNote');if(!note)return;
-  note.textContent=window.PPM_STANDALONE&&!NET_.db?'オンラインランキングは今後のアップデートで対応予定です。いまはCPU選手とあなたのランキングを表示しています。成績はこの端末に保存されます。':NET_.db?'あなたの成績はClaudeアカウントに保存され、スマホ・iPad・パソコンのどれから開いても同じデータで遊べます。試合に勝ってレーティングを上げると順位が上がります。オンラインの選手に「挑戦」すると、その選手のデータで動くCPUと対戦します。':'オンライン機能は、Claudeにサインインした状態でこのゲームを開くと使えます。いまはこの端末だけに保存しています。下はCPU選手を含むランキングです。';
+  note.textContent=window.PPM_STANDALONE&&!NET_.db?'下の「世界ランキングに参加する」を押すと、あなたの記録がランキングページに載ります。この下の表は、CPU選手とあなたのランキングです。成績はこの端末に保存されます。':NET_.db?'あなたの成績はClaudeアカウントに保存され、スマホ・iPad・パソコンのどれから開いても同じデータで遊べます。試合に勝ってレーティングを上げると順位が上がります。オンラインの選手に「挑戦」すると、その選手のデータで動くCPUと対戦します。':'オンライン機能は、Claudeにサインインした状態でこのゲームを開くと使えます。いまはこの端末だけに保存しています。下はCPU選手を含むランキングです。';
   const online=NET_.ranking.filter(r=>r&&r.name).map(r=>({id:'on:'+r.id,name:r.name,country:r.country,rating:Math.round(r.rating||1000),style:r.style||'all',look:r.look||randLook(1),level:r.level,cpu:false,self:r.id===NET_.uid}));
   const meIn=online.some(o=>o.self);
   const rows=[...online,...ROSTER,...(meIn||!PROF.created?[]:[Object.assign(meEntrant(),{self:true,level:lvOf(PROF.xp)})])].sort((a,b)=>b.rating-a.rating);
@@ -1156,6 +1181,8 @@ $('#sheet').addEventListener('click',e=>{
     case'leaguenew':newLeague();break;
     case'leagueplay':leaguePlay();break;
     case'online':showOnline();break;
+    case'wrjoin':{if(!PROF.created){wrRender('先に選手を作ってください。');break}wrSetJoined(true);wrRender('登録しています…');wrPush(true).then(r=>{const ok=r&&r.ok;if(!ok)wrSetJoined(false);wrRender(ok?'登録しました！ ランキングページで順位を見られます。':r&&r.reason==='no_kv'?'この確認用ページでは保存できません（本番で保存されます）。':r&&r.reason==='rate'?'短い間に送りすぎました。少し待ってからもう一度どうぞ。':'うまく登録できませんでした。通信を確かめて、もう一度どうぞ。')});break}
+    case'wrleave':{wrLeave().then(()=>wrRender('ランキングから外れました。'));break}
     case'challenge':{const o=RANK_ROWS.find(x=>x.id===a.dataset.id);if(o){LAST_OPP=o;LAST_OPTS={venue:'arena',label:o.cpu?'RANKING':'ONLINE CHALLENGE',buttons:()=>[['ランキングへ','online'],['もう一度','rematch']]};startMatch(o,LAST_OPTS)}break}
     case'editor':showEditor();break;
     case'edsave':{ED.name=($('#edName').value||'').trim().slice(0,14)||'プレイヤー';ED.country=$('#edCountry').value;PROF.char=ED;PROF.created=true;saveProfile();showTitle();break}
