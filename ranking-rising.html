@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ライジング道場 番付TOP10｜PingPongMaster</title>
+<meta name="description" content="「ライジング道場」の挑戦モード番付TOP10。上がり際をとらえるスコアと到達Lvで、道場の頂点をめざそう。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ライジング道場 番付TOP10">
+<meta property="og:description" content="挑戦モードのスコアで決まる、道場の番付。あなたは何位？">
+<meta property="og:image" content="https://pingpongmaster-site.pages.dev/assets/rising-dojo-part1.jpg">
+<meta name="theme-color" content="#04262b">
+<link rel="icon" href="game/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Dela+Gothic+One&family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+/* IDEA: 夜の道場。深い青緑の床、橙に光る球、木の梁から下がる「番付」の掛け軸。ライジング＝上がり際の一瞬の光
+   LAYOUT: もどる → 看板(見出し) → 梁と掛け軸(1位は金の札・2〜3位・4〜10位) → 挑戦ボタン */
+:root{--bg0:#031c20;--bg1:#06353c;--teal:#0e5b63;--hot:#ff8a1e;--hot2:#ffc15a;--paper:#f6ead0;--paper2:#ecd9b0;--ink:#1c1712;--red:#c8281e;--gold:#d9a21b;
+  --wood1:#a26a36;--wood2:#74461f;--wood3:#4a2a10;
+  --f-disp:"Dela Gothic One","Zen Kaku Gothic New","Hiragino Sans",sans-serif;
+  --f-min:"Shippori Mincho B1","Hiragino Mincho ProN","Noto Serif JP","Noto Serif CJK JP",serif;
+  --f-body:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
+  --f-num:"Chakra Petch","Zen Kaku Gothic New",ui-monospace,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--bg0)}
+body{min-height:100vh;color:#eaf6f6;font-family:var(--f-body);font-size:15px;line-height:1.6;overflow-x:hidden;
+  background:radial-gradient(120% 70% at 50% -10%,#0f6670 0%,transparent 60%),linear-gradient(180deg,var(--bg1),var(--bg0) 75%);
+  padding-bottom:calc(44px + env(safe-area-inset-bottom,0px))}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--hot2);outline-offset:2px}
+.wrap{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:0 max(14px,env(safe-area-inset-left,0px)) 0 max(14px,env(safe-area-inset-right,0px))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* 床の線と火の粉 */
+.floor{position:fixed;left:-20%;right:-20%;bottom:-8%;height:62%;z-index:0;pointer-events:none;transform:perspective(520px) rotateX(62deg);transform-origin:50% 100%;
+  background:repeating-linear-gradient(90deg,rgba(150,235,230,.13) 0 2px,transparent 2px 90px),repeating-linear-gradient(0deg,rgba(150,235,230,.10) 0 2px,transparent 2px 70px);
+  -webkit-mask:linear-gradient(0deg,#000,transparent 92%);mask:linear-gradient(0deg,#000,transparent 92%)}
+.embers{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.embers i{position:absolute;bottom:-16px;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,#fff2c8 0,#ffb347 45%,rgba(255,138,30,0) 70%);opacity:0;animation:ember var(--t) linear var(--d) infinite}
+@keyframes ember{0%{transform:translate(0,0) scale(.6);opacity:0}12%{opacity:.9}100%{transform:translate(var(--x),-105vh) scale(1.1);opacity:0}}
+
+/* 上の帯 */
+.bar{display:flex;align-items:center;gap:8px;padding:12px 0 2px;flex-wrap:wrap}
+.chip,.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;font-weight:900;font-size:13px;text-decoration:none;border-radius:10px;
+  background:linear-gradient(180deg,#8a5629,#5d3818);border:2px solid #3a200b;box-shadow:inset 0 1px 0 rgba(255,220,170,.4),0 3px 0 #2a1607;color:#ffe9c8;text-shadow:0 1px 0 rgba(0,0,0,.5)}
+.switch{margin-left:auto;display:flex;gap:6px}
+.switch a{min-height:44px;display:inline-flex;align-items:center;padding:0 12px;font-size:12.5px;font-weight:900;text-decoration:none;border-radius:10px;color:#a9d9d6;background:rgba(255,255,255,.06);border:2px solid rgba(160,230,225,.22)}
+.switch a[aria-current]{background:linear-gradient(180deg,#ffa23a,#e86a10);border-color:#ffd9a0;color:#2a1000;box-shadow:0 0 18px rgba(255,138,30,.45)}
+
+/* 看板 */
+.hero{position:relative;padding:22px 0 12px;text-align:center}
+.kicker{font-family:var(--f-num);font-weight:700;font-size:12px;letter-spacing:.42em;color:var(--hot2);padding-left:.42em}
+h1{margin:4px 0 0;font-family:var(--f-disp);font-weight:400;font-size:clamp(38px,12vw,68px);line-height:1.1;font-style:italic;color:var(--hot);transform:skewX(-6deg);
+  text-shadow:0 2px 0 #7a2c00,0 4px 0 #5a1f00,0 6px 0 #3d1500,0 10px 24px rgba(255,138,30,.55);-webkit-text-stroke:1px #ffd9a0;letter-spacing:.02em}
+.sub{display:inline-flex;align-items:center;gap:12px;margin-top:14px;font-family:var(--f-min);font-weight:800;font-size:clamp(17px,4.6vw,24px);letter-spacing:.3em;padding-left:.3em;color:var(--paper)}
+.sub::before,.sub::after{content:"";width:clamp(24px,9vw,64px);height:2px;background:linear-gradient(90deg,transparent,var(--hot2))}
+.sub::after{transform:scaleX(-1)}
+.lead{max-width:34em;margin:12px auto 0;font-size:13.5px;font-weight:700;color:#bfe3e0}
+/* 上がり際で光る球 */
+.rise{position:relative;height:74px;margin:2px auto 0;max-width:420px;pointer-events:none}
+.rise::before{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;background:linear-gradient(90deg,transparent,rgba(190,245,240,.7),transparent)}
+.rise b{position:absolute;left:0;bottom:6px;width:20px;height:20px;animation:ballx 3.4s linear infinite}
+.rise b i{display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7d8,#ffb02e 50%,#e85d00);box-shadow:0 0 18px 4px rgba(255,150,40,.7);animation:bally 1.7s infinite}
+.rise b::after{content:"";position:absolute;right:50%;top:50%;width:90px;height:4px;margin-top:-2px;background:linear-gradient(270deg,rgba(255,170,60,.9),transparent);border-radius:4px;filter:blur(1.5px)}
+@keyframes ballx{from{transform:translateX(-24px)}to{transform:translateX(calc(min(100vw - 28px,420px) - 0px))}}
+@keyframes bally{0%{transform:translateY(0);animation-timing-function:cubic-bezier(.2,.7,.4,1)}50%{transform:translateY(-52px);animation-timing-function:cubic-bezier(.6,0,.8,.4)}100%{transform:translateY(0)}}
+
+/* 梁と掛け軸 */
+.beam{position:relative;z-index:3;height:28px;margin:8px -6px 0;border-radius:6px;
+  background:repeating-linear-gradient(90deg,rgba(0,0,0,.0) 0 22px,rgba(0,0,0,.10) 22px 24px,rgba(255,220,170,.06) 24px 40px),linear-gradient(180deg,#b07840,var(--wood1) 20%,var(--wood2) 70%,var(--wood3));
+  box-shadow:0 8px 18px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,225,180,.5)}
+.beam::before,.beam::after{content:"";position:absolute;top:9px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d8d8d8,#555 70%);box-shadow:0 1px 1px #000}
+.beam::before{left:18px}.beam::after{right:18px}
+.cords{position:relative;z-index:2;display:flex;justify-content:space-between;padding:0 clamp(26px,9%,70px);height:18px;margin-bottom:-2px}
+.cords i{width:5px;height:100%;background:repeating-linear-gradient(180deg,#c9a46a 0 4px,#8a6a3a 4px 8px);box-shadow:1px 0 0 rgba(0,0,0,.4)}
+.scroll{position:relative}
+.roll{position:relative;height:22px;border-radius:11px;z-index:3;margin:0 -8px;background:linear-gradient(180deg,#6d4120,#a2682f 35%,#5a3414);box-shadow:0 6px 12px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,225,180,.45)}
+.roll::before,.roll::after{content:"";position:absolute;top:-3px;bottom:-3px;width:16px;border-radius:8px;background:linear-gradient(90deg,#fbe08a,var(--gold) 60%,#8a6208);box-shadow:0 2px 4px rgba(0,0,0,.5)}
+.roll::before{left:-8px}.roll::after{right:-8px}
+.paper-wrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows 1.15s cubic-bezier(.25,.8,.2,1)}
+.open .paper-wrap{grid-template-rows:1fr}
+.paper-wrap>div{overflow:hidden;min-height:0}
+.paper{margin:0 4px;padding:18px 10px 22px;color:var(--ink);
+  background:radial-gradient(120% 60% at 50% 0,rgba(255,255,255,.45),transparent 60%),repeating-linear-gradient(0deg,rgba(120,80,20,.035) 0 2px,transparent 2px 5px),linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:inset 0 0 0 2px rgba(120,80,30,.35),inset 0 0 0 6px var(--paper),inset 0 0 0 7px rgba(120,80,30,.35),inset 0 0 40px rgba(130,80,20,.25)}
+.paper h2{font-family:var(--f-min);font-weight:800;font-size:15px;letter-spacing:.5em;text-align:center;color:#6b3d12;padding-left:.5em;margin-bottom:6px}
+.paper h2::after{content:"";display:block;height:1px;margin:8px auto 0;width:70%;background:linear-gradient(90deg,transparent,#a27a3b,transparent)}
+
+/* 札 */
+.list{list-style:none}
+.pl{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"seal who score" "seal belt score" ". bar bar";align-items:center;gap:2px 12px;padding:12px 8px 10px 4px;border-bottom:1px dashed rgba(100,60,20,.4);animation:drop .7s cubic-bezier(.2,.9,.3,1.25) both;animation-delay:calc(var(--i)*110ms + 500ms);transform-origin:50% 0}
+.pl:last-child{border-bottom:0}
+@keyframes drop{from{opacity:0;transform:translateY(-16px) rotate(-1.4deg)}to{opacity:1;transform:none}}
+.seal{grid-area:seal;position:relative;width:52px;height:52px;display:grid;place-items:center;align-content:center;border-radius:50%;color:#fff;transform:rotate(-5deg);
+  background:radial-gradient(circle at 35% 28%,#f0563c,var(--red) 55%,#8f150e);box-shadow:inset 0 0 0 3px rgba(255,255,255,.25),inset 0 0 0 5px rgba(120,10,5,.5),0 3px 6px rgba(80,20,0,.4)}
+.seal b{display:block;font-family:var(--f-min);font-weight:800;font-size:25px;line-height:1}
+.seal small{display:block;font-family:var(--f-min);font-weight:800;font-size:10px;line-height:1;margin-top:1px;opacity:.9}
+.seal.long b{font-size:20px;letter-spacing:-.05em}
+.who{grid-area:who;min-width:0;font-family:var(--f-min);font-weight:800;font-size:20px;line-height:1.25;word-break:break-all}
+.who .you{display:inline-block;margin-left:8px;padding:0 8px;font-family:var(--f-body);font-size:11px;font-weight:900;color:#fff;background:var(--red);border-radius:4px;vertical-align:3px;letter-spacing:.1em}
+.belt{grid-area:belt;display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;font-size:12px;font-weight:900;color:#5a4025;min-width:0}
+.sash{position:relative;display:inline-flex;align-items:center;height:20px;padding:0 10px 0 8px;font-family:var(--f-num);font-weight:700;font-size:12px;color:var(--fg,#1c1712);background:var(--b);border-radius:3px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),0 1px 0 rgba(0,0,0,.25)}
+.sash::before{content:"";width:14px;height:4px;margin-right:6px;border-radius:2px;background:rgba(0,0,0,.28)}
+.sc{grid-area:score;text-align:right;line-height:1}
+.sc b{display:block;font-family:var(--f-num);font-weight:700;font-size:28px;font-variant-numeric:tabular-nums;color:#2a1608}
+.sc small{font-size:12px;font-weight:900;color:#7a5028;margin-left:2px}
+.meta{font-size:11.5px;font-weight:700;color:#7a6446}
+.brush{grid-area:bar;height:9px;margin:6px 4px 0 0;width:0;background:linear-gradient(90deg,#ff7a1a,#ffb347);clip-path:polygon(0 38%,2% 0,6% 30%,100% 12%,97% 70%,100% 100%,3% 88%);transition:width 1.2s cubic-bezier(.2,.8,.2,1) .9s}
+.del{margin-top:2px;padding:0;border:0;background:none;font-size:11.5px;font-weight:700;color:#7a5028;text-decoration:underline;min-height:28px;text-align:left}
+
+/* 1〜3位は大きな札 */
+.pl.t1,.pl.t2,.pl.t3{padding:16px 12px 14px 8px;margin:6px 0;border:0;border-radius:6px;box-shadow:inset 0 0 0 2px var(--rim),0 4px 10px rgba(80,40,0,.25)}
+.pl.t1{--rim:#d9a21b;background:linear-gradient(100deg,rgba(255,214,102,.75),rgba(255,236,170,.35) 60%,rgba(255,214,102,.5));animation-name:drop,aura;animation-duration:.7s,2.6s;animation-iteration-count:1,infinite;animation-delay:500ms,1.4s}
+.pl.t2{--rim:#9fb1c0;background:linear-gradient(100deg,rgba(215,226,236,.8),rgba(255,255,255,.3))}
+.pl.t3{--rim:#c0803f;background:linear-gradient(100deg,rgba(236,190,140,.75),rgba(255,236,210,.3))}
+@keyframes aura{0%,100%{box-shadow:inset 0 0 0 2px #d9a21b,0 4px 10px rgba(80,40,0,.25),0 0 0 rgba(255,170,30,0)}50%{box-shadow:inset 0 0 0 2px #d9a21b,0 4px 10px rgba(80,40,0,.25),0 0 26px rgba(255,170,30,.75)}}
+.t1 .seal{width:68px;height:68px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.3),inset 0 0 0 5px rgba(120,10,5,.5),0 0 0 4px #d9a21b,0 0 0 6px #7a5200,0 5px 10px rgba(80,20,0,.45)}
+.t1 .seal b{font-size:34px}.t1 .seal small{font-size:12px}
+.t2 .seal{width:60px;height:60px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.28),inset 0 0 0 5px rgba(120,10,5,.5),0 0 0 4px #b9c6d2,0 0 0 6px #5c6b78,0 4px 8px rgba(80,20,0,.4)}
+.t3 .seal{width:58px;height:58px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.28),inset 0 0 0 5px rgba(120,10,5,.5),0 0 0 4px #d49a5a,0 0 0 6px #7a4210,0 4px 8px rgba(80,20,0,.4)}
+.t2 .seal b,.t3 .seal b{font-size:29px}
+.t1 .who{font-size:clamp(24px,7vw,32px)}
+.t1 .sc b{font-size:clamp(34px,10vw,46px);color:#b32d00;text-shadow:0 2px 0 rgba(255,255,255,.7)}
+.t2 .sc b,.t3 .sc b{font-size:clamp(30px,8.5vw,38px)}
+.t1 .brush{height:11px}
+.crest{position:absolute;right:8px;top:-12px;font-family:var(--f-min);font-weight:800;font-size:12px;letter-spacing:.3em;padding:3px 10px 3px 13px;color:#fff;background:linear-gradient(180deg,#e0431f,#a31a0c);border-radius:3px;box-shadow:0 3px 6px rgba(80,20,0,.4)}
+.crest::before{content:"";position:absolute;left:-7px;top:0;bottom:0;width:7px;background:#7a0f06;clip-path:polygon(100% 0,0 50%,100% 100%)}
+
+/* 状態 */
+.ribbon{margin:0 0 12px;padding:9px 14px;font-size:12.5px;font-weight:900;border-radius:6px;background:#3a2a0b;border-left:6px solid var(--hot);color:#ffe0a8}
+.ribbon.off{background:#06292e;border-left-color:#5fd0c8;color:#bfe3e0}
+.empty{text-align:center;padding:30px 12px 24px;font-family:var(--f-min)}
+.empty .ball{width:46px;height:46px;margin:0 auto 12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7d8,#ffb02e 50%,#e85d00);box-shadow:0 0 22px 6px rgba(255,150,40,.55);animation:bounce 1.5s cubic-bezier(.3,0,.6,1) infinite}
+@keyframes bounce{0%,100%{transform:translateY(-20px)}50%{transform:translateY(8px)}}
+.empty b{display:block;font-size:22px;font-weight:800}
+.empty p{font-family:var(--f-body);font-size:13px;font-weight:700;color:#6b4a22;margin-top:4px}
+.skel{height:70px;margin:8px 0;border-radius:6px;background:linear-gradient(100deg,rgba(120,80,20,.08) 30%,rgba(255,255,255,.5) 50%,rgba(120,80,20,.08) 70%);background-size:220% 100%;animation:sk 1.2s linear infinite}
+@keyframes sk{to{background-position:-120% 0}}
+
+/* 挑戦ボタン */
+.cta{margin-top:26px;display:grid;gap:10px;justify-items:center;text-align:center}
+.go{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:62px;width:min(100%,420px);padding:0 24px;font-family:var(--f-disp);font-size:21px;text-decoration:none;color:#2a1000;background:linear-gradient(180deg,#ffc15a,#ff8a1e 55%,#e86a10);border:3px solid #ffe3b0;border-radius:12px;box-shadow:0 0 0 3px #4a2a10,0 10px 26px rgba(255,138,30,.5);overflow:hidden;transition:transform .12s}
+.go::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:shine 3.6s ease-in-out 1s infinite}
+@keyframes shine{0%,55%{left:-40%}100%{left:130%}}
+.go:active{transform:translateY(3px)}
+.cta small{font-size:12px;font-weight:700;color:#9cc9c6;max-width:34em}
+.cta small a{font-weight:900;color:#ffd9a0}
+
+/* 登録ダイアログ */
+dialog{border:0;padding:0;background:none;color:var(--ink);max-width:min(92vw,420px);width:100%;margin:auto}
+dialog::backdrop{background:rgba(2,16,18,.72);backdrop-filter:blur(3px)}
+.sheet{padding:22px 18px 18px;border-radius:6px;background:linear-gradient(180deg,var(--paper),var(--paper2));box-shadow:inset 0 0 0 2px rgba(120,80,30,.4),inset 0 0 0 6px var(--paper),inset 0 0 0 7px rgba(120,80,30,.4),0 0 0 5px #5d3818,0 24px 50px rgba(0,0,0,.55);animation:drop .45s cubic-bezier(.2,.9,.3,1.25) both}
+.sheet h2{font-family:var(--f-min);font-weight:800;font-size:20px;letter-spacing:.2em;text-align:center;color:#6b3d12}
+.mine{display:flex;align-items:baseline;justify-content:center;gap:8px;margin:8px 0 2px;font-weight:900;color:#7a5028;font-size:13px}
+.mine b{font-family:var(--f-num);font-size:50px;line-height:1;color:#b32d00}
+.mine em{font-style:normal;font-family:var(--f-num);font-weight:700;color:#5a4025}
+.sheet label{display:block;font-weight:900;font-size:13px;margin:12px 0 4px;color:#4a2f14}
+.sheet input{width:100%;min-height:52px;padding:0 14px;font:inherit;font-family:var(--f-min);font-size:20px;font-weight:800;color:var(--ink);background:#fffaf0;border:3px solid #a27a3b;border-radius:6px}
+.sheet input:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 4px rgba(200,40,30,.2)}
+.sheet .hint{font-size:11.5px;font-weight:700;color:#7a5028;margin-top:6px}
+.sheet .err{min-height:1.4em;font-size:13px;font-weight:900;color:var(--red);margin-top:6px}
+.sheet .btns{display:grid;grid-template-columns:1fr 1.6fr;gap:10px;margin-top:8px}
+.sheet .btns button{min-height:54px;font-weight:900;font-size:16px;border-radius:8px;border:2px solid #a27a3b;background:#fffaf0;color:#4a2f14;box-shadow:0 3px 0 #a27a3b}
+.sheet .btns .ok{color:#fff;border-color:#7a0f06;background:linear-gradient(180deg,#e0431f,#a31a0c);box-shadow:0 3px 0 #5a0a03}
+.sheet .btns button:disabled{opacity:.6}
+
+/* お祝い */
+.toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));z-index:50;transform:translate(-50%,-140%);padding:12px 22px;font-family:var(--f-min);font-weight:800;font-size:19px;letter-spacing:.08em;color:#fff;background:linear-gradient(180deg,#e0431f,#a31a0c);border:2px solid #ffd9a0;border-radius:8px;box-shadow:0 10px 24px rgba(0,0,0,.5),0 0 28px rgba(255,138,30,.6);transition:transform .45s cubic-bezier(.3,1.4,.5,1);white-space:nowrap}
+.toast.on{transform:translate(-50%,0)}
+.fire{position:fixed;z-index:40;pointer-events:none;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle,#fff,#ffb347 55%,transparent 72%);animation:burst var(--t) cubic-bezier(.1,.7,.3,1) forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
+@media (max-width:420px){.pl.t1{grid-template-areas:"seal who" "seal belt" "seal score" ". bar";grid-template-columns:auto minmax(0,1fr)}.t1 .sc{text-align:left;margin-top:2px}.seal{width:46px;height:46px}.seal b{font-size:22px}.who{font-size:17px}.sc b{font-size:23px}.pl{gap:2px 9px}.switch a{padding:0 9px;font-size:12px}.t1 .seal{width:60px;height:60px}.t2 .seal,.t3 .seal{width:52px;height:52px}}
+</style>
+</head>
+<body>
+<div class="floor" aria-hidden="true"></div>
+<div class="embers" id="embers" aria-hidden="true"></div>
+
+<div class="wrap">
+  <div class="bar">
+    <a class="back" href="gamecenter.html#rising-dojo-card">← ゲームセンター</a>
+    <nav class="switch" aria-label="ほかのゲームのランキング">
+      <a href="ranking-pingpong.html">ピンポン</a><a href="ranking-rising.html" aria-current="page">道場</a><a href="ranking-kosuri.html">スピン</a>
+    </nav>
+  </div>
+
+  <header class="hero">
+    <div class="kicker">RISING DOJO</div>
+    <h1>ライジング道場</h1>
+    <div class="sub">番付 TOP10</div>
+    <p class="lead">「挑戦」モード（3ミスで終了）のスコア順。上がり際を、どこまで速い球でとらえられる？</p>
+    <div class="rise" aria-hidden="true"><b><i></i></b></div>
+  </header>
+
+  <div class="beam" aria-hidden="true"></div>
+  <div class="cords" aria-hidden="true"><i></i><i></i></div>
+  <div class="scroll" id="scroll">
+    <div class="paper-wrap"><div><section class="paper" aria-live="polite"><h2>挑戦番付</h2><div id="board"></div></section></div></div>
+    <div class="roll" aria-hidden="true"></div>
+  </div>
+
+  <section class="cta">
+    <a class="go" href="https://claude.ai/artifact/SnF9d6sAfFHovP2Es1aAFB" target="_blank" rel="noopener noreferrer">道場で挑戦する ↗</a>
+    <small>「挑戦」が終わると出る「ランキングに登録」を押すと、このページが開きます。名前は誰でも見られます。本名は入れないでね。記録はプレイヤー本人の申告です。　<a href="rising-dojo-guide.html">説明・使い方</a></small>
+  </section>
+</div>
+
+<dialog id="reg" aria-labelledby="regTitle">
+  <form class="sheet" id="regForm" method="dialog">
+    <h2 id="regTitle">番付に名前をのせる</h2>
+    <div class="mine"><span>スコア</span><b id="regScore">0</b><em id="regLv"></em></div>
+    <label for="regName">ニックネーム（14文字まで）</label>
+    <input id="regName" maxlength="14" autocomplete="nickname" enterkeyhint="done" placeholder="例：ライジング太郎">
+    <p class="hint">名前は番付に表示されます。本名や連絡先は入れないでください。</p>
+    <p class="err" id="regErr" role="alert"></p>
+    <div class="btns"><button type="button" id="regCancel">やめる</button><button type="submit" class="ok" id="regOk">登録する</button></div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="rank.js"></script>
+<script>
+(function(){
+  var G='g2', B='challenge', R=window.PPMRank, E=R.el, token=0, reg;
+  var $=function(id){return document.getElementById(id)};
+  var KAN=['一','二','三','四','五','六','七','八','九','十'];
+  var TIERS=[[3,'ラリー入門','#f1efe8','#1c1712'],[6,'部活レギュラー','#ffd24a','#3a2a00'],[9,'県大会の常連','#3fae5a','#fff'],[12,'全国の壁','#2f7be0','#fff'],[14,'世界ランカー級','#8a5a2b','#fff'],[15,'ライジングの鬼','#16130f','#ffd24a']];
+  function tier(lv){ for(var i=0;i<TIERS.length;i++){ if(lv<=TIERS[i][0]) return TIERS[i]; } return TIERS[TIERS.length-1]; }
+  var pend=R.pending(G);
+
+  // 火の粉
+  (function(){ var box=$('embers'); for(var i=0;i<22;i++){ var d=document.createElement('i'); d.style.left=(Math.random()*100)+'%'; d.style.setProperty('--s',(3+Math.random()*7)+'px'); d.style.setProperty('--t',(7+Math.random()*9)+'s'); d.style.setProperty('--d',(-Math.random()*14)+'s'); d.style.setProperty('--x',((Math.random()-.5)*120)+'px'); box.appendChild(d); } })();
+
+  function delBtn(e){ if(!e.me) return null; var b=E('button','del','この記録を消す'); b.type='button'; b.addEventListener('click',function(){ if(!confirm('この記録を番付から消しますか？')) return; R.remove(G,B).then(function(){ draw(); }); }); return b; }
+  function paint(res){
+    var box=$('board'); box.textContent='';
+    if(res.state==='demo') box.appendChild(E('p','ribbon','サンプル表示です。この確認用ページでは本物の記録は保存されません。本番のページで、みんなの記録が番付に並びます。'));
+    if(res.state==='off') box.appendChild(E('p','ribbon off','番付は準備中です。もう少しお待ちください。'));
+    var list=res.entries;
+    if(!list.length){ var em=E('div','empty'); em.appendChild(E('div','ball')); em.appendChild(E('b',null,'まだ番付は空です')); em.appendChild(E('p',null,'最初の「首位」をねらおう！ 道場で「挑戦」を終えると、登録できます。')); box.appendChild(em); open(); return; }
+    var top=Math.max(1,list[0].s), ol=E('ol','list');
+    list.slice(0,10).forEach(function(e,i){
+      var lv=(e.x&&e.x.lv)||1, t=tier(lv);
+      var li=E('li','pl'+(i<3?' t'+(i+1):'')+(e.me?' me':'')); li.style.setProperty('--i',String(i));
+      var seal=E('div','seal'+(i===9?' long':'')); seal.appendChild(E('b',null,KAN[i])); seal.appendChild(E('small',null,'位')); li.appendChild(seal);
+      var who=E('div','who',e.n); if(e.me) who.appendChild(E('span','you','あなた')); if(i===0) li.appendChild(E('span','crest','首位')); li.appendChild(who);
+      var belt=E('div','belt'); var sash=E('span','sash','Lv '+lv); sash.style.setProperty('--b',t[2]); sash.style.setProperty('--fg',t[3]); belt.appendChild(sash); belt.appendChild(E('span',null,t[1]));
+      var m=[]; if(e.x&&e.x.st) m.push('Lv'+e.x.st+'から挑戦'); m.push(R.ago(e.t)); belt.appendChild(E('span','meta',m.join(' ・ '))); var d=delBtn(e); if(d) belt.appendChild(d); li.appendChild(belt);
+      var sc=E('div','sc'); var n=E('b',null,'0'); sc.appendChild(n); sc.appendChild(E('small',null,'点')); li.appendChild(sc); setTimeout(function(){ R.countUp(n,e.s,1000); },700+i*110);
+      var br=E('div','brush'); li.appendChild(br); (function(w){ setTimeout(function(){ br.style.width=w+'%'; },60); })(Math.max(6,e.s/top*100));
+      ol.appendChild(li);
+    });
+    box.appendChild(ol); open();
+  }
+  function open(){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ $('scroll').classList.add('open'); }); }); }
+  function draw(res){
+    var my=++token;
+    if(res){ paint(res); return; }
+    $('board').textContent=''; $('board').appendChild(E('div','skel')); $('board').appendChild(E('div','skel')); $('board').appendChild(E('div','skel')); open();
+    R.load(G,B).then(function(r){ if(my===token) paint(r); });
+  }
+  function cheer(rank){
+    var t=$('toast'); t.textContent=rank&&rank<=10?(rank===1?'首位！ おめでとう！':KAN[rank-1]+'位に入りました！'):'登録しました！（いま'+(rank||'圏外')+'位）';
+    t.classList.add('on'); setTimeout(function(){ t.classList.remove('on'); },3200);
+    if(R.calm||!rank||rank>10) return;
+    var n=rank===1?46:26;
+    for(var i=0;i<n;i++){ (function(){ var f=E('div','fire'); var a=Math.random()*6.283, r=90+Math.random()*190; f.style.left='50%'; f.style.top='38%'; f.style.setProperty('--x',(Math.cos(a)*r)+'px'); f.style.setProperty('--y',(Math.sin(a)*r)+'px'); f.style.setProperty('--t',(.8+Math.random()*.9)+'s'); document.body.appendChild(f); setTimeout(function(){ f.remove(); },1800); })(); }
+  }
+  reg=R.bindRegister({g:G,dialog:$('reg'),form:$('regForm'),input:$('regName'),error:$('regErr'),button:$('regOk'),cancel:[$('regCancel')],
+    onOpen:function(p){ $('regScore').textContent=R.fmt(p.score); $('regLv').textContent=p.x&&p.x.lv?('Lv '+p.x.lv+' 到達'):''; },
+    onDone:function(r){ draw({state:'ok',entries:r.entries}); cheer(r.rank); }});
+  draw();
+  if(pend) setTimeout(function(){ reg.open(pend); },500);
+})();
+</script>
+</body>
+</html>
