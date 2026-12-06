@@ -52,10 +52,11 @@
             <p>正面から飛んでくる球を『上がり際』でとらえる、打点とタイミングの練習ゲーム。Lv1〜15、プロの速さまで。</p>
             <div class="row"><a class="btn pri" href="https://claude.ai/artifact/SnF9d6sAfFHovP2Es1aAFB" data-rising-game-link target="_blank" rel="noopener noreferrer">無料で遊ぶ ↗</a><a class="btn" href="rising-dojo-guide.html">説明・使い方</a></div></div>
         </article>
-        <article class="cab soon">
-          <div class="img">COMING SOON<span class="chip soon tag">準備中</span></div>
-          <div class="body"><span class="t">こすって回転をかける練習ゲーム</span>
-            <p>ラケットをこすって、回転をかける感覚を練習するゲームを作っています。</p></div>
+        <article class="cab rising-dojo-card kosuri-spin-card" id="kosuri-spin-card">
+          <a class="img rising-dojo-art kosuri-spin-art" href="https://claude.ai/artifact/VNzDjPDeZE11v3pzUVTajS" data-kosuri-game-link target="_blank" rel="noopener noreferrer" aria-label="こすって回転をかける練習を無料で遊ぶ（新しいタブで開く）"><img id="kosuri-spin-cover" src="assets/kosuri-spin-part1.jpg" alt="こすって回転をかける練習の表紙 PART 1" width="1200" height="675" loading="lazy" decoding="async"><span class="chip on tag">無料で遊べます</span></a>
+          <div class="body"><span class="t">こすって回転をかける練習</span>
+            <p>指でボールをこすって、上回転・下回転・横回転をかける練習ゲーム。スマッシュと、お題10球のチャレンジもあります。</p>
+            <div class="row"><a class="btn pri" href="https://claude.ai/artifact/VNzDjPDeZE11v3pzUVTajS" data-kosuri-game-link target="_blank" rel="noopener noreferrer">無料で遊ぶ ↗</a><a class="btn" href="kosuri-spin-guide.html">説明・使い方</a></div></div>
         </article>
       </div>
     </div>
@@ -109,6 +110,25 @@
   const readIndex=()=>{try{const value=localStorage.getItem(coverKey);return value==='0'||value==='1'||value==='2'?Number(value):0}catch(e){return 0}};
   let index=readIndex();
   const showCover=()=>{image.src=covers[index];image.alt=`ライジング道場の表紙 PART ${index+1}`};
+  showCover();
+  gameLinks.forEach(link=>link.addEventListener('click',()=>{
+    index=(index+1)%covers.length;
+    try{localStorage.setItem(coverKey,String(index))}catch(e){}
+    showCover();
+  }));
+})();
+</script>
+<script>
+(()=>{
+  const coverKey='ppm-kosuri-cover';
+  const covers=['assets/kosuri-spin-part1.jpg','assets/kosuri-spin-part2.jpg','assets/kosuri-spin-part3.jpg'];
+  const card=document.getElementById('kosuri-spin-card');
+  const image=document.getElementById('kosuri-spin-cover');
+  if(!card||!image)return;
+  const gameLinks=card.querySelectorAll('[data-kosuri-game-link]');
+  const readIndex=()=>{try{const value=localStorage.getItem(coverKey);return value==='0'||value==='1'||value==='2'?Number(value):0}catch(e){return 0}};
+  let index=readIndex();
+  const showCover=()=>{image.src=covers[index];image.alt=`こすって回転をかける練習の表紙 PART ${index+1}`};
   showCover();
   gameLinks.forEach(link=>link.addEventListener('click',()=>{
     index=(index+1)%covers.length;
