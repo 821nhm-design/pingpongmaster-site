@@ -66,6 +66,19 @@
 .ppm-racket:hover{filter:brightness(1.12)}
 .ppm-racket:active{transform:scale(.94)}
 .ppm-racket:focus-visible{outline:3px solid #ffd25e;outline-offset:3px}
+/* 画面の左下にいつも出る「PPM（HOMEへ）」ボタン：ラケットの画像のラバー面にPPMの文字（琉球の PING PONG MASTER＝学習サイトへ） */
+.ppm-home{position:fixed;left:12px;bottom:calc(94px + env(safe-area-inset-bottom,0px));z-index:38;display:flex;flex-direction:column;align-items:center;gap:0;width:76px;text-decoration:none;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55))}
+@media (min-width:760px){.ppm-home{left:20px;bottom:20px}}
+.ppm-home-racket{position:relative;display:block;width:58px;transform:rotate(-18deg);transform-origin:50% 62%;transition:transform .15s}
+.ppm-home-racket img{display:block;width:100%;height:auto}
+.ppm-home-racket b{position:absolute;left:-6%;right:-6%;top:33.6%;transform:translateY(-50%);text-align:center;font-family:var(--f-num);font-weight:700;font-size:19px;letter-spacing:.02em;line-height:1;color:#ffe85c;text-shadow:-1.5px 0 #4a0010,1.5px 0 #4a0010,0 -1.5px #4a0010,0 1.5px #4a0010,-1.2px -1.2px #4a0010,1.2px 1.2px #4a0010,-1.2px 1.2px #4a0010,1.2px -1.2px #4a0010,0 0 10px rgba(255,232,92,.9)}
+.ppm-home-cap{position:relative;margin-top:-4px;padding:4px 10px;border-radius:999px;white-space:nowrap;font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;font-size:13px;font-weight:900;line-height:1;color:#06142c;background:linear-gradient(180deg,#fff3b8,#ffd25e);border:2px solid #06142c;box-shadow:0 0 12px rgba(255,210,94,.75)}
+.ppm-home:active .ppm-home-racket{transform:rotate(-18deg) scale(.92)}
+.ppm-home:focus-visible{outline:3px solid #ffd25e;outline-offset:4px;border-radius:14px}
+@media (prefers-reduced-motion:no-preference){
+  .ppm-home-racket{animation:ppmHomeSwing 2.2s ease-in-out infinite}
+  @keyframes ppmHomeSwing{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(-6deg)}}
+}
 @media (prefers-reduced-motion:no-preference){
   .ppm-racket{animation:ppmRacketDrift 16s ease-in-out infinite alternate}
   @keyframes ppmRacketDrift{from{translate:0 0}to{translate:1.5cqw 1.8cqw}}
@@ -217,10 +230,11 @@
     </div>
   </section>
 <script>
-/* ラケットの「PPMへ」ボタンの行き先を、config.js の学習サイトのアドレスにそろえる */
-(function(){var a=document.getElementById('ppmRacket'),u=(window.SHOP&&window.SHOP.learnUrl)||'';if(a&&/^https:\/\//.test(u))a.href=u})();
+/* ラケットの「PPMへ」ボタン（2つ）の行き先を、config.js の学習サイトのアドレスにそろえる */
+(function(){var u=(window.SHOP&&window.SHOP.learnUrl)||'';if(!/^https:\/\//.test(u))return;['ppmRacket','ppmHome'].forEach(function(id){var a=document.getElementById(id);if(a)a.href=u})})();
 </script>
 </main>
+<a class="ppm-home" id="ppmHome" href="https://pingpongai-fy83ekxm.manus.space/" target="_blank" rel="noopener" aria-label="琉球の PING PONG MASTER（学習サイト）のホームへ移動（新しいタブで開く）" title="琉球の PING PONG MASTER（学習サイト）のホームへ"><span class="ppm-home-racket" aria-hidden="true"><img src="assets/ppm-racket.png" alt="" width="240" height="350" decoding="async"><b>PPM</b></span><span class="ppm-home-cap" aria-hidden="true">HOMEへ</span></a>
 <script>
 (()=>{
   const coverKey='ppm-rising-cover';
