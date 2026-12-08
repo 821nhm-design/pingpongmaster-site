@@ -56,6 +56,22 @@
 .ppm-ball{position:absolute;top:0;left:8%;width:16px;height:16px;z-index:2;pointer-events:none}
 .ppm-ball::after{content:"";position:absolute;left:0;top:-8px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffe9a8 50%,#ffb02e);box-shadow:0 0 14px 4px rgba(255,220,120,.7)}
 .ppm-game-cover:hover .ppm-game-cover-play{filter:brightness(1.1)}
+/* ラケットの面を「PPMへ」ボタンにする（琉球の PING PONG MASTER＝学習サイトへ。画像のラケットの位置：横68.8%・縦90%） */
+.cab.ppm-game-card{position:relative}
+.ppm-racket{--s:clamp(48px,14cqw,64px);position:absolute;z-index:3;left:calc(68.8cqw - var(--s)/2);top:calc(50.7cqw - var(--s)/2);width:var(--s);height:var(--s);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:50%;text-decoration:none;color:#fff;font-family:var(--f-num);-webkit-tap-highlight-color:transparent;background:radial-gradient(circle at 35% 28%,#7db4ff,#2f6bff 52%,#1637b4);border:3px solid #0a1030;box-shadow:0 0 0 2px rgba(255,255,255,.85),0 0 18px 4px rgba(79,170,255,.75),0 6px 14px rgba(0,0,0,.5)}
+.ppm-racket b{display:block;font-size:clamp(14px,4.2cqw,19px);font-weight:700;letter-spacing:.04em;line-height:1;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.ppm-racket i{display:block;font-style:normal;font-size:clamp(10px,2.8cqw,12px);font-weight:900;line-height:1;opacity:.95}
+.ppm-racket-label{position:absolute;right:calc(100% + 8px);top:50%;transform:translateY(-50%);white-space:nowrap;padding:5px 10px;border-radius:999px;font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;font-size:clamp(11px,3.3cqw,13px);font-weight:900;color:#06142c;background:linear-gradient(180deg,#fff3b8,#ffd25e);box-shadow:0 0 12px rgba(255,210,94,.7),0 3px 8px rgba(0,0,0,.45)}
+.ppm-racket-label::after{content:"";position:absolute;left:100%;top:50%;margin-top:-5px;border:5px solid transparent;border-left-color:#ffd25e}
+.ppm-racket:hover{filter:brightness(1.12)}
+.ppm-racket:active{transform:scale(.94)}
+.ppm-racket:focus-visible{outline:3px solid #ffd25e;outline-offset:3px}
+@media (prefers-reduced-motion:no-preference){
+  .ppm-racket{animation:ppmRacketDrift 16s ease-in-out infinite alternate}
+  @keyframes ppmRacketDrift{from{translate:0 0}to{translate:1.5cqw 1.8cqw}}
+  .ppm-racket::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(125,180,255,.9);animation:ppmRacketRing 1.8s ease-out infinite;pointer-events:none}
+  @keyframes ppmRacketRing{from{transform:scale(.9);opacity:.95}to{transform:scale(1.55);opacity:0}}
+}
 @media (prefers-reduced-motion:no-preference){
   .cab.ppm-game-card{animation:ppmGlow 3s ease-in-out infinite alternate}
   @keyframes ppmGlow{from{box-shadow:0 0 0 rgba(47,217,207,0)}to{box-shadow:0 0 26px rgba(47,217,207,.5)}}
@@ -100,6 +116,7 @@
               <span class="ppm-game-cover-play" aria-hidden="true">遊ぶ ↗</span>
             </span>
           </a>
+          <a class="ppm-racket" id="ppmRacket" href="https://pingpongai-fy83ekxm.manus.space/" target="_blank" rel="noopener" aria-label="琉球の PING PONG MASTER（学習サイト）へ移動（新しいタブで開く）" title="琉球の PING PONG MASTER（学習サイト）へ"><span class="ppm-racket-label" aria-hidden="true">琉球のサイトへ</span><b aria-hidden="true">PPM</b><i aria-hidden="true">↗</i></a>
         </article>
         <article class="cab rising-dojo-card" id="rising-dojo-card">
           <a class="img rising-dojo-art" href="https://claude.ai/artifact/SnF9d6sAfFHovP2Es1aAFB" data-rising-game-link target="_blank" rel="noopener noreferrer" aria-label="ライジング道場を無料で遊ぶ（新しいタブで開く）"><img id="rising-dojo-cover" src="assets/rising-dojo-part1.jpg" alt="ライジング道場の表紙 PART 1" width="1200" height="675" loading="lazy" decoding="async"><span class="chip on tag">無料で遊べます</span></a>
@@ -199,6 +216,10 @@
       </div>
     </div>
   </section>
+<script>
+/* ラケットの「PPMへ」ボタンの行き先を、config.js の学習サイトのアドレスにそろえる */
+(function(){var a=document.getElementById('ppmRacket'),u=(window.SHOP&&window.SHOP.learnUrl)||'';if(a&&/^https:\/\//.test(u))a.href=u})();
+</script>
 </main>
 <script>
 (()=>{
