@@ -29,7 +29,8 @@
         <div class="gc-price"><span class="chip on">発売記念価格</span><span class="price" id="price">¥500<small>税込・買い切りで遊び放題</small></span></div>
         <div class="row" id="cta"><a class="btn pri big" href="game/">無料で遊ぶ（2回まで）</a><span id="buyHere"></span></div>
         <div class="gc-banner" id="owned" hidden style="margin-top:14px">購入ずみです。この端末では、遊び放題です。</div>
-        <p class="muted" style="font-size:13px;margin:12px 0 0">ログインは不要です。無料の2回が終わったら、500円で続きが遊べます。</p>
+        <div class="gc-banner" id="soloUp" hidden style="margin-top:14px"></div>
+        <p class="muted" style="font-size:13px;margin:12px 0 0">ログインは不要です。PING PONG MASTERは、無料の2回が終わったら、500円のパスで続きが遊べます。パスで、下の3本が遊び放題になります。</p>
       </div>
     </section>
   </div>
@@ -132,16 +133,16 @@
           <a class="ppm-racket" id="ppmRacket" href="https://pingpongai-fy83ekxm.manus.space/" target="_blank" rel="noopener" aria-label="琉球の PING PONG MASTER（学習サイト）へ移動（新しいタブで開く）" title="琉球の PING PONG MASTER（学習サイト）へ"><span class="ppm-racket-label" aria-hidden="true">琉球のサイトへ</span><b aria-hidden="true">PPM</b><i aria-hidden="true">↗</i></a>
         </article>
         <article class="cab rising-dojo-card" id="rising-dojo-card">
-          <a class="img rising-dojo-art" href="https://claude.ai/artifact/SnF9d6sAfFHovP2Es1aAFB" data-rising-game-link target="_blank" rel="noopener noreferrer" aria-label="ライジング道場を無料で遊ぶ（新しいタブで開く）"><img id="rising-dojo-cover" src="assets/rising-dojo-part1.jpg" alt="ライジング道場の表紙 PART 1" width="1200" height="675" loading="lazy" decoding="async"><span class="chip on tag">無料で遊べます</span></a>
+          <a class="img rising-dojo-art" href="play/rising/" data-rising-game-link aria-label="ライジング道場を遊ぶ"><img id="rising-dojo-cover" src="assets/rising-dojo-part1.jpg" alt="ライジング道場の表紙 PART 1" width="1200" height="675" loading="lazy" decoding="async"><span class="chip on tag">パスで遊べます</span></a>
           <div class="body"><span class="t">ライジング道場</span>
             <p>正面から飛んでくる球を『上がり際』でとらえる、打点とタイミングの練習ゲーム。Lv1〜15、プロの速さまで。</p>
-            <div class="row"><a class="btn pri" href="https://claude.ai/artifact/SnF9d6sAfFHovP2Es1aAFB" data-rising-game-link target="_blank" rel="noopener noreferrer">無料で遊ぶ ↗</a><a class="btn" href="rising-dojo-guide.html">説明・使い方</a></div></div>
+            <div class="row"><a class="btn pri" href="play/rising/" data-rising-game-link>遊ぶ</a><a class="btn" href="rising-dojo-guide.html">説明・使い方</a></div></div>
         </article>
         <article class="cab rising-dojo-card kosuri-spin-card" id="kosuri-spin-card">
-          <a class="img rising-dojo-art kosuri-spin-art" href="https://claude.ai/artifact/VNzDjPDeZE11v3pzUVTajS" data-kosuri-game-link target="_blank" rel="noopener noreferrer" aria-label="こすって回転をかける練習を無料で遊ぶ（新しいタブで開く）"><img id="kosuri-spin-cover" src="assets/kosuri-spin-part1.jpg" alt="こすって回転をかける練習の表紙 PART 1" width="1200" height="675" loading="lazy" decoding="async"><span class="chip on tag">無料で遊べます</span></a>
+          <a class="img rising-dojo-art kosuri-spin-art" href="play/kosuri/" data-kosuri-game-link aria-label="こすって回転をかける練習を遊ぶ"><img id="kosuri-spin-cover" src="assets/kosuri-spin-part1.jpg" alt="こすって回転をかける練習の表紙 PART 1" width="1200" height="675" loading="lazy" decoding="async"><span class="chip on tag">パスで遊べます</span></a>
           <div class="body"><span class="t">こすって回転をかける練習</span>
             <p>指でボールをこすって、上回転・下回転・横回転をかける練習ゲーム。スマッシュと、お題10球のチャレンジもあります。</p>
-            <div class="row"><a class="btn pri" href="https://claude.ai/artifact/VNzDjPDeZE11v3pzUVTajS" data-kosuri-game-link target="_blank" rel="noopener noreferrer">無料で遊ぶ ↗</a><a class="btn" href="kosuri-spin-guide.html">説明・使い方</a></div></div>
+            <div class="row"><a class="btn pri" href="play/kosuri/" data-kosuri-game-link>遊ぶ</a><a class="btn" href="kosuri-spin-guide.html">説明・使い方</a></div></div>
         </article>
       </div>
     </div>
@@ -199,7 +200,7 @@
       <h2>料金・購入について</h2>
       <div class="steps">
         <div><b>1</b><h3>まず無料で2回</h3><p class="muted" style="margin:6px 0 0">登録もログインもなしで、すぐ遊べます。</p></div>
-        <div><b>2</b><h3>500円で遊び放題</h3><p class="muted" style="margin:6px 0 0">カード決済（Stripe）。買い切りで、追加の料金はありません。</p></div>
+        <div><b>2</b><h3>500円で3本あそび放題</h3><p class="muted" style="margin:6px 0 0">PING PONG MASTER・ライジング道場・こすって回転をかける練習。今後ふえるゲームも、同じ購入コードで遊べます。カード決済（Stripe）。買い切りで、追加の料金はありません。</p></div>
         <div><b>3</b><h3>1台で使えます</h3><p class="muted" style="margin:6px 0 0">1つの購入コードで遊べるのは1台。機種変更のときは、1回だけ新しい端末に移せます。</p></div>
       </div>
       <div class="notice" style="margin-top:14px;max-width:46em"><b>ご購入前にご確認ください</b><br>
@@ -276,12 +277,12 @@
 <script>
 (async()=>{
   const {esc,yen,products,buyUrl,S,shareHtml}=STORE;
-  const list=await products();
+  const list=await products({all:true});
   const g=list.find(p=>p.id==='ppm-game');
   const buy=g?buyUrl(g):'';
   if(g&&g.price)document.getElementById('price').innerHTML=yen(g.price)+'<small>税込・買い切りで遊び放題</small>';
   document.getElementById('buyHere').innerHTML=buy?`<a class="btn big" href="${esc(buy)}">購入する（カード決済）</a>`:'<button class="btn big" disabled>購入は準備中です</button>';
-  try{const l=JSON.parse(localStorage.getItem('ppm-license')||'null');if(l&&l.pid==='ppm-game'){document.getElementById('owned').hidden=false;document.getElementById('buyHere').innerHTML=''}}catch(e){}
+  try{const l=JSON.parse(localStorage.getItem('ppm-license')||'null');if(l&&l.pid==='ppm-game'){document.getElementById('owned').hidden=false;document.getElementById('buyHere').innerHTML=''}else if(l&&l.pid==='ppm-solo'){const up=STORE.upgradeUrl(list);const b=document.getElementById('soloUp');b.hidden=false;document.getElementById('buyHere').innerHTML='';b.innerHTML='ゲーム単体（300円）をお持ちです。あと200円で、ゲームセンターのパスと同じ内容になり、ライジング道場・こすって回転をかける練習も遊べます。'+(up?` <a class="btn" href="${esc(up)}">あと200円で全部ひらく</a>`:'')}}catch(e){}
   const base=location.origin+location.pathname.replace(/[^/]*$/,'');
   document.getElementById('share').innerHTML=shareHtml(base+'gamecenter.html','ネオンの卓球ゲームが遊べる「ゲームセンター」！無料で2回遊べるよ🏓');
   if(S.learnUrl){const a=document.getElementById('learnOpen');a.href=S.learnUrl;a.hidden=false}

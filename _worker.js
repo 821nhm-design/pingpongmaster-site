@@ -121,6 +121,15 @@ async function activate(env, code, email, device, confirmMove) {
   return { ok: true, pid, moved: true, movesLeft: Math.max(0, MAX_MOVES - lic.moves) };
 }
 
+/* 追加分（ゲーム単体300円 → ゲームセンターのパス500円と同じ内容にする200円）。
+   購入リンクの client_reference_id に、ゲーム単体の購入コード（. を _ に変えたもの）が付いていて、本物のコードのときだけ、パスの購入コードを渡す */
+async function upgradeFrom(env, ref) {
+  const m = /^ppm-solo_([A-Za-z0-9]{1,16})_([a-f0-9]{20})$/.exec(String(ref || ''));
+  if (!m) return '';
+  const code = 'ppm-solo.' + m[1] + '.' + m[2];
+  return (await checkCode(env, code)) === 'ppm-solo' ? code : '';
+}
+
 /* 支払い済みの注文から、渡すものを作り、注文を記録する */
 async function deliverables(env, origin, session) {
   const paid = session.payment_status === 'paid' || session.payment_status === 'no_payment_required';
@@ -135,15 +144,22 @@ async function deliverables(env, origin, session) {
   if (!ids.length && session.client_reference_id) ids.push({ pid: session.client_reference_id, name: '', amount: session.amount_total });
   const items = [];
   for (const it of ids) {
-    const p = products.find(x => x.id === it.pid) || {};
-    const code = await makeCode(env, it.pid, session.id);
-    const out = { pid: it.pid, name: p.title || it.name, type: p.type || 'download', code };
+    let pid = it.pid, from = '';
+    if (pid === 'ppm-upgrade') {
+      from = await upgradeFrom(env, session.client_reference_id);
+      // ゲーム単体の購入コードが確認できない追加分は、渡さない（購入者には、お問い合わせの案内を出す）
+      if (!from) return { ok: false, reason: 'upgrade_needs_solo', session: session.id, email, seller: seller(env) };
+      pid = 'ppm-game'; // 追加分を払うと、ゲームセンターのパス（500円）と同じ購入コードになる
+    }
+    const p = products.find(x => x.id === pid) || {};
+    const code = await makeCode(env, pid, session.id);
+    const out = { pid, name: p.title || it.name, type: p.type || 'download', code };
     if (out.type === 'game' || out.type === 'license') out.url = /^https:\/\//.test(p.playUrl || '') ? p.playUrl : origin + '/' + (p.playUrl || '');
-    else if (files[it.pid]) { out.url = origin + '/api/download?t=' + encodeURIComponent(code); delete out.code; }
+    else if (files[pid]) { out.url = origin + '/api/download?t=' + encodeURIComponent(code); delete out.code; }
     else { out.note = 'ダウンロード先の準備ができていません。お手数ですが、お問い合わせください。'; delete out.code; }
     items.push(out);
     if (env.STORE_KV && !(await kvGet(env, 'o:' + code))) {
-      await kvPut(env, 'o:' + code, { code, pid: it.pid, name: out.name, type: out.type, email, amount: it.amount || 0, session: session.id, at: new Date().toISOString(), received: false });
+      await kvPut(env, 'o:' + code, { code, pid, name: out.name, type: out.type, email, amount: it.amount || 0, session: session.id, at: new Date().toISOString(), received: false, ...(from ? { upgradeFrom: from } : {}) });
     }
   }
   return { ok: true, email, items, seller: seller(env), mail: !!(env.RESEND_API_KEY && env.MAIL_FROM), shop: shopName(env) };
@@ -393,6 +409,8 @@ const handler = {
           const s = await stripe(env, `checkout/sessions/${ev.data.object.id}?${SESSION_EXPAND}`);
           const d = await deliverables(env, origin, s);
           if (d.ok) await mailOrder(env, origin, d, s);
+          else if (d.reason === 'upgrade_needs_solo' && env.SELLER_EMAIL) await sendMail(env, env.SELLER_EMAIL, `【${shopName(env)}】要確認：追加分（200円）のお支払いがありましたが、ゲーム単体の購入コードが確認できません`,
+            `<p>追加分（200円）のお支払いがありましたが、ゲーム単体（300円）の購入コードが確認できなかったため、何も渡していません。</p><p>購入者：${h(d.email)}<br>注文ID：${h(s.id)}<br>お手数ですが、購入者に連絡のうえ、必要なら Stripe で返金してください。</p>`);
         }
         return json({ ok: true });
       }

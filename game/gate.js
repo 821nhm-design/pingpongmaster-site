@@ -2,12 +2,17 @@
 (function(){
   var FREE = 2, KEY = 'ppm-free-plays', LKEY = 'ppm-license', DKEY = 'ppm-device', PID = 'ppm-game';
   var SITE = location.origin + '/';
-  var product = null, installEvt = null;
-  fetch('../products.json', { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(l){ product = l.find(function(p){ return p.id === PID; }) || null; if (typeof SCREEN !== 'undefined' && SCREEN === 'title' && window.PPM_AFTER_TITLE) window.PPM_AFTER_TITLE(); }).catch(function(){});
+  var product = null, upg = null, installEvt = null;
+  fetch('../products.json', { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(l){ product = l.find(function(p){ return p.id === PID; }) || null; upg = l.find(function(p){ return p.id === 'ppm-upgrade'; }) || null; if (typeof SCREEN !== 'undefined' && SCREEN === 'title' && window.PPM_AFTER_TITLE) window.PPM_AFTER_TITLE(); }).catch(function(){});
   function lic(){ try { return JSON.parse(localStorage.getItem(LKEY) || 'null'); } catch(e){ return null; } }
   function used(){ try { return +(localStorage.getItem(KEY) || 0); } catch(e){ return 0; } }
   function price(){ return product && product.price ? '¥' + Number(product.price).toLocaleString('ja-JP') : '¥500'; }
   function buyHref(){ if (!product || !product.paymentLink) return ''; var u = new URL(product.paymentLink); u.searchParams.set('client_reference_id', PID); return u.toString(); }
+  /* ゲーム単体（300円）をお持ちの方が、あと200円でゲームセンターのパスと同じ内容にする購入リンク。購入コードを client_reference_id に付ける（. は使えないので _ に変える） */
+  function upgradeHref(){
+    var L = lic(); if (!upg || !upg.paymentLink || !L || L.pid !== 'ppm-solo' || !L.code) return '';
+    var u = new URL(upg.paymentLink); u.searchParams.set('client_reference_id', String(L.code).replace(/\./g, '_')); return u.toString();
+  }
   function e(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function device(){
     try {
@@ -35,7 +40,7 @@
     var href = buyHref();
     show('paywall', '<button class="btn sm back" data-act="title">← メニュー</button>' +
       '<div class="card"><h2>' + (msg ? e(msg) : '無料プレイは終わりました') + '</h2>' +
-      '<p class="hint">フル版にすると、練習・試合・大会・リーグ戦・ランキング挑戦がすべて、回数の制限なしで遊べます。買い切りなので、追加の料金はかかりません。</p>' +
+      '<p class="hint">フル版（ゲームセンターのパス）にすると、練習・試合・大会・リーグ戦・ランキング挑戦がすべて、回数の制限なしで遊べます。ライジング道場・こすって回転をかける練習も、同じ購入コードで遊べます。買い切りなので、追加の料金はかかりません。</p>' +
       '<div style="text-align:center"><span class="chip on">発売記念価格</span></div>' +
       '<div class="big" style="color:var(--gold)">' + price() + '</div>' +
       (href ? '<a class="btn pri" style="text-align:center;text-decoration:none" href="' + e(href) + '" target="_top">購入する（カード決済）</a>' : '<button class="btn pri" disabled>準備中（まだ購入できません）</button>') +
@@ -73,8 +78,9 @@
   }
 
   document.addEventListener('click', function(ev){
-    var b = ev.target.closest && ev.target.closest('#ppmVerify, [data-act="paywall"], [data-act="cert"]');
+    var b = ev.target.closest && ev.target.closest('#ppmVerify, [data-act="paywall"], [data-act="cert"], [data-act="upgrade"]');
     if (!b) return;
+    if (b.dataset.act === 'upgrade') { showUpgrade(); return; }
     if (b.dataset.act === 'paywall') { showPaywall('フル版にする'); return; }
     if (b.dataset.act === 'cert') { showCert(); return; }
     var code = (document.getElementById('ppmCode').value || '').trim(), mail = (document.getElementById('ppmMail').value || '').trim(), st = document.getElementById('ppmSt');
@@ -85,11 +91,23 @@
       .catch(function(){ st.textContent = '通信できませんでした。ネットにつないでもう一度お試しください。'; });
   });
 
+  /* ゲーム単体（300円）の方に、あと200円でゲームセンターのパスと同じ内容になることを案内する画面 */
+  function showUpgrade(){
+    var href = upgradeHref();
+    show('upgrade', '<button class="btn sm back" data-act="title">← メニュー</button>' +
+      '<div class="card"><h2>あと200円で、全部ひらく</h2>' +
+      '<p class="hint">いまは「ゲーム単体（300円）」で、PING PONG MASTER を遊べます。あと200円（合計500円）で、ゲームセンターのパスと同じ内容になります。ライジング道場・こすって回転をかける練習のほか、今後ふえるゲームも遊べます。</p>' +
+      '<div class="big" style="color:var(--gold)">＋¥200</div>' +
+      (href ? '<a class="btn pri" style="text-align:center;text-decoration:none" href="' + e(href) + '" target="_top">あと200円で全部ひらく（カード決済）</a>' : '<button class="btn pri" disabled>準備中（まだ購入できません）</button>') +
+      '<p class="hint">お支払いが終わると、購入完了ページで新しい購入コードが出て、この端末がゲームセンターのパスになります。デジタル商品のため、購入後の返品・キャンセルはできません（不具合で遊べない場合は返金します）。<a href="../legal/tokushoho.html" target="_top" style="color:var(--ao)">特定商取引法に基づく表記</a>・<a href="../legal/terms.html" target="_top" style="color:var(--ao)">利用規約</a></p></div>');
+  }
+
   window.PPM_AFTER_TITLE = function(){
     var brand = document.querySelector('#sheet .brand'); if (!brand || brand.querySelector('.ppm-chip')) return;
     var d = document.createElement('div'); d.className = 'ppm-chip'; d.style.cssText = 'margin-top:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center';
     var back = '<a class="btn sm" href="../index.html" target="_top" style="text-decoration:none">サイトへ戻る</a>';
-    if (lic()) d.innerHTML = '<span class="chip on">フル版</span>' + back;
+    if (lic() && lic().pid === 'ppm-solo') d.innerHTML = '<span class="chip on">ゲーム単体</span><button class="btn sm pri" data-act="upgrade">あと200円で全部ひらく</button>' + back;
+    else if (lic()) d.innerHTML = '<span class="chip on">フル版</span>' + back;
     else d.innerHTML = '<span class="chip">無料プレイ のこり' + Math.max(0, FREE - used()) + '回</span><button class="btn sm pri" data-act="paywall">フル版にする ' + price() + '</button>' + back;
     brand.appendChild(d);
   };

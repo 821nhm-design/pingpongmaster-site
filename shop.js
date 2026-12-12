@@ -5,9 +5,19 @@
   const CATS = { game:'ゲーム', app:'アプリ', document:'資料・PDF', slides:'プレゼン資料', video:'動画', image:'画像・素材', technique:'卓球の技術', gear:'卓球用具', care:'介護', music:'音楽', other:'その他' };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const yen = n => '¥' + Number(n || 0).toLocaleString('ja-JP');
-  async function products(){
-    try { const r = await fetch(root + 'products.json', { cache:'no-store' }); const all = await r.json(); return all.filter(p => p.status !== 'draft'); }
+  /* 商品の一覧。status が draft（下書き）のものは出さない。unlisted（一覧には出さない：ゲーム単体300円・追加分200円）は、{ all: true } のときだけ含める */
+  async function products(opts){
+    try { const r = await fetch(root + 'products.json', { cache:'no-store' }); const all = await r.json(); return all.filter(p => p.status !== 'draft' && (p.status !== 'unlisted' || (opts && opts.all))); }
     catch(e){ return []; }
+  }
+  /* ゲーム単体（300円）をお持ちの方が、あと200円でゲームセンターのパスと同じ内容にするための購入リンク。
+     購入コードを client_reference_id に付ける（. は使えないので _ に変える。裏側で元に戻して、本物のコードか確かめる） */
+  function upgradeUrl(list){
+    try {
+      const u = (list || []).find(p => p.id === 'ppm-upgrade'); const l = JSON.parse(localStorage.getItem('ppm-license') || 'null');
+      if (!u || !u.paymentLink || !l || l.pid !== 'ppm-solo' || !l.code) return '';
+      const x = new URL(u.paymentLink); x.searchParams.set('client_reference_id', String(l.code).replace(/\./g, '_')); return x.toString();
+    } catch(e){ return ''; }
   }
   function buyUrl(p){
     if (!p.paymentLink) return '';
@@ -67,7 +77,7 @@
     if (c) { const b = c; (navigator.clipboard ? navigator.clipboard.writeText(box.dataset.url) : Promise.reject()).then(() => { b.textContent = 'コピーしました'; setTimeout(() => { b.textContent = 'リンクをコピー'; }, 2500); }, () => { window.prompt('このリンクをコピーして、送ってください', box.dataset.url); }); }
     if (n) { navigator.share({ title: S.name || '', text: box.dataset.text, url: box.dataset.url }).catch(() => {}); }
   });
-  window.STORE = { S, CATS, esc, yen, products, buyUrl, root, shareHtml };
+  window.STORE = { S, CATS, esc, yen, products, buyUrl, upgradeUrl, root, shareHtml };
   /* 全ページ共通のワールドドック */
   (function(){ const sc = document.createElement('script'); sc.src = root + 'dock.js?v=ryukyu-motion-20261205c'; sc.defer = true; document.head.appendChild(sc); })();
   document.addEventListener('DOMContentLoaded', () => { header(); footer(); document.title = document.title.replace('{shop}', S.name || 'PingPongMaster'); });

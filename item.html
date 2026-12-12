@@ -20,9 +20,9 @@
 (async()=>{
   const {esc,yen,products,CATS,S,buyUrl,shareHtml}=STORE;
   const id=new URLSearchParams(location.search).get('id');
-  const all=await products();const p=all.find(x=>x.id===id);
+  const all=await products({all:true});const p=all.find(x=>x.id===id);
   const box=document.getElementById('item');
-  if(!p){box.innerHTML='<div class="panel"><h1>商品が見つかりません</h1><p>リンクが古い可能性があります。<a href="store.html#items">ストアへ</a></p></div>';return}
+  if(!p||p.type==='upgrade'){box.innerHTML='<div class="panel"><h1>商品が見つかりません</h1><p>リンクが古い可能性があります。<a href="store.html#items">ストアへ</a></p></div>';return}
   document.title=p.title+' | '+(S.name||'STORE');
   const buy=buyUrl(p);
   const isGame=p.type==='game',isLic=p.type==='license',codeType=isGame||isLic;

@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>こすって回転をかける練習</title>
+<style>
+/* IDEA: 晴れた沖縄の空の下の卓球。流線形の枠、打った瞬間の光、速い残像
+   LAYOUT: 見出し → 切り替え → お題 → 球と台(主役) → 結果 */
+:root{color-scheme:light;--sky:#e6f7ff;--ink:#0b2a55;--sub:#47658f;--blue:#0a73f0;--aqua:#00c4cc;--yellow:#ffd400;--orange:#ff8a00;--red:#f5304e;--card:#fff;--font:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{color:var(--ink);font-family:var(--font);display:flex;flex-direction:column;gap:8px;max-width:900px;margin:0 auto;padding:10px 14px 12px;background:repeating-linear-gradient(115deg,transparent 0 46px,rgba(10,115,240,.06) 46px 52px,transparent 52px 70px,rgba(255,138,0,.07) 70px 73px),linear-gradient(180deg,#d4f1ff,#fff8df);background-color:var(--sky);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html{background:#e6f7ff}
+button{font:inherit;font-weight:800;color:var(--ink);background:var(--card);border:2px solid #a9d6f5;border-radius:16px 5px 16px 5px;padding:9px 6px;cursor:pointer;touch-action:manipulation;box-shadow:0 3px 0 rgba(10,60,120,.14)}
+button:active{transform:translateY(2px);box-shadow:none}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script src="../pass.js"></script></head>
+<body>
+<style>
+header{display:flex;align-items:center;gap:8px}
+h1{flex:1;min-width:0;font-size:clamp(17px,5vw,30px);font-weight:900;font-style:italic;line-height:1.2;background:linear-gradient(95deg,#0a4fd6,#0a73f0 45%,#f5304e);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:6px}
+h1::after{content:"";display:block;height:5px;margin-top:2px;width:92%;transform:skewX(-45deg);background:linear-gradient(90deg,var(--orange),var(--yellow) 55%,transparent)}
+header button{font-size:12px;padding:7px 8px;white-space:nowrap}
+</style>
+<header>
+  <h1>こすって回転練習</h1>
+  <button id="helpBtn" aria-expanded="false">遊び方</button>
+  <button id="soundBtn">音：あり</button>
+</header>
+<style>
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+nav button{font-size:12.5px;white-space:nowrap;padding:9px 2px}
+nav button[aria-pressed="true"]{background:linear-gradient(100deg,#ff9a00,#f5304e);border-color:#fff;color:#fff;box-shadow:0 3px 10px rgba(245,48,78,.4)}
+#mission{background:linear-gradient(100deg,#ffe45c,#fff3a8);border-radius:16px 4px 16px 4px;padding:8px 14px;font-size:13.5px;font-weight:800;display:flex;justify-content:space-between;gap:10px}
+#mission span:last-child{color:#b3132f;white-space:nowrap;font-variant-numeric:tabular-nums}
+</style>
+<nav aria-label="練習の種類">
+  <button data-mode="v" aria-pressed="true">上・下回転</button>
+  <button data-mode="h" aria-pressed="false">横回転</button>
+  <button data-mode="s" aria-pressed="false">スマッシュ</button>
+  <button data-mode="c" aria-pressed="false">お題10球</button>
+</nav>
+<style>
+#timer{display:grid;grid-template-columns:repeat(3,minmax(0,.62fr)) minmax(0,2fr);gap:6px}
+#timer[hidden],#tHint[hidden]{display:none}
+#timer .len{font-size:14px;padding:0;min-height:48px}
+#timer .len[aria-pressed="true"]{background:linear-gradient(100deg,#0a73f0,#00b8d0);border-color:#fff;color:#fff;box-shadow:0 3px 10px rgba(10,115,240,.35)}
+#timer .len:disabled{opacity:.45;cursor:default}
+#tBtn{position:relative;overflow:hidden;min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 8px;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+#tBtn::before{content:"";position:absolute;inset:0;width:calc(var(--f,1)*100%);background:linear-gradient(100deg,rgba(0,196,204,.30),rgba(255,212,0,.34))}
+#tBtn::after{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(245,48,78,.42)}
+#tBtn.hold::after{animation:hold .65s linear forwards}
+@keyframes hold{to{width:100%}}
+#tBtn>*{position:relative;z-index:1}
+#tLab{font-size:13px;white-space:nowrap}
+#tNum{font-size:25px;font-style:italic;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+#tNum::after{content:"秒";font-size:12px;font-style:normal;margin-left:2px}
+#tBtn.hot{border-color:var(--red)}
+#tBtn.hot #tNum{color:var(--red)}
+@media (prefers-reduced-motion:no-preference){#tBtn.hot{animation:hotp .5s ease-in-out infinite alternate}@keyframes hotp{to{background:#ffe3e8}}}
+#tHint{font-size:12px;font-weight:700;color:var(--sub);text-align:center;line-height:1.4;margin-top:-2px}
+</style>
+<div id="timer" role="group" aria-label="タイマー">
+  <button class="len" data-len="15" aria-pressed="false">15秒</button>
+  <button class="len" data-len="30" aria-pressed="true">30秒</button>
+  <button class="len" data-len="60" aria-pressed="false">60秒</button>
+  <button id="tBtn" aria-describedby="tHint"><span id="tLab">▶ スタート</span><b id="tNum">30</b></button>
+</div>
+<p id="tHint">押すとスタート・もう一度で一時停止・長押しでリセット</p>
+<p id="mission"><span id="mText">球の左半分をこすろう</span><span id="mScore"></span></p>
+<style>
+main{position:relative;flex:1;min-height:180px;border:5px solid transparent;border-radius:30px 10px 30px 10px;overflow:hidden;background:linear-gradient(180deg,#bfeaff,#fff 62%,#fff1c9) padding-box,linear-gradient(120deg,#0a73f0,#00c4cc 28%,#ffd400 55%,#ff8a00 76%,#f5304e) border-box;box-shadow:0 8px 20px rgba(10,80,160,.22)}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#help{position:absolute;inset:0;background:rgba(255,255,255,.97);padding:16px;overflow:auto;font-size:14px;line-height:1.8}
+#help[hidden]{display:none}
+#help h2{font-size:16px;color:var(--blue);margin-bottom:6px}
+#help li{margin-left:1.3em;margin-bottom:6px}
+#help p{color:var(--sub);font-size:12px;margin:8px 0 12px}
+</style>
+<main>
+  <canvas id="cv" aria-label="球を指でこする場所"></canvas>
+  <div id="help" hidden>
+    <h2>遊び方</h2>
+    <ol>
+      <li>大きな球の<b>外から指を動かし始めて</b>、シュッと通りぬけます。</li>
+      <li>球の<b>はしを通る</b>と回転が増えます。真ん中を通ると回転は少なく、速くなります。</li>
+      <li>「上・下回転」は台を<b>横から</b>見た図です。相手は右。左半分を下から上で上回転、上から下で下回転。</li>
+      <li>「横回転」は台を<b>上から</b>見た図です。相手は上。下半分を左から右で左へ曲がり、右から左で右へ曲がります。</li>
+      <li>「スマッシュ」は、球の<b>真ん中を左から右へ速く</b>通します。浮いた球を打ちおろす場面を想定しています。</li>
+      <li><b>タイマー</b>：15・30・60秒を選び、大きなボタンでスタート。もう一度押すと一時停止、長押しでリセット。時間内に台へ入った球の点数（回転の強さ。スマッシュは速さ）が合計されます。</li>
+    </ol>
+    <p>飛び方は練習用の簡単な計算です。本物の球と同じではありません。この画面から情報を送ることはありません。「ランキングに登録」を押したときだけ、点数を持ってPingPongMasterのページが開きます。</p>
+    <a class="lnk" style="margin-bottom:10px" target="_blank" rel="noopener noreferrer" href="https://pingpongmaster-site.pages.dev/ranking-kosuri.html">🏆 ランキングを見る ↗</a>
+    <button id="helpClose">とじる</button>
+  </div>
+</main>
+<style>
+#result{background:var(--card);border-radius:8px 26px 8px 26px;border-left:7px solid var(--orange);padding:10px 12px;min-height:200px;display:flex;flex-direction:column;gap:6px;box-shadow:0 6px 16px rgba(10,80,160,.14)}
+#headline{font-size:18px;font-weight:900;font-style:italic;line-height:1.35}
+.good{color:var(--blue)}.bad{color:var(--red)}
+.gauge{display:grid;grid-template-columns:5.6em 1fr 2.4em;align-items:center;gap:8px;font-size:12px;color:var(--sub);font-weight:700}
+.gauge i{display:block;height:11px;transform:skewX(-30deg);background:#e3effa;overflow:hidden}
+.gauge i b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--aqua),var(--yellow),var(--red));transition:width .25s ease-out}
+.gauge em{font-style:italic;font-weight:900;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+#tip{font-size:13px;line-height:1.6;flex:1}
+#tup{display:flex;gap:8px;flex-wrap:wrap}
+#tup[hidden]{display:none}
+.lnk{flex:1 1 150px;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px 10px;font-weight:900;font-size:13.5px;line-height:1.3;color:var(--ink);text-decoration:none;background:var(--card);border:2px solid #a9d6f5;border-radius:16px 5px 16px 5px;box-shadow:0 3px 0 rgba(10,60,120,.14)}
+.lnk.pri{background:linear-gradient(100deg,#ff9a00,#f5304e);border-color:#fff;color:#fff;box-shadow:0 3px 10px rgba(245,48,78,.4)}
+.lnk[hidden]{display:none}
+a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#actions{display:flex;gap:8px}
+#actions[hidden]{display:flex;visibility:hidden}
+#actions button{flex:1}
+#nextBtn{background:linear-gradient(100deg,#0a73f0,#00b8d0);border-color:#fff;color:#fff}
+</style>
+<section id="result" aria-live="polite">
+  <p id="headline">指でシュッとこすってね</p>
+  <div class="gauge"><span>回転の強さ</span><i><b id="spinBar"></b></i><em id="spinNum">-</em></div>
+  <div class="gauge"><span>球の速さ</span><i><b id="speedBar"></b></i><em id="speedNum">-</em></div>
+  <p id="tip">球の外から指を動かし始めて、はしをかすめるように通りぬけると回転がかかります。</p>
+  <div id="tup" hidden><a id="regLink" class="lnk pri" target="_blank" rel="noopener noreferrer" href="#">🏆 ランキングに登録 ↗</a><a id="listLink" class="lnk" target="_blank" rel="noopener noreferrer" href="https://pingpongmaster-site.pages.dev/ranking-kosuri.html">ランキングを見る ↗</a></div>
+  <div id="actions" hidden><button id="replayBtn">スローで見る</button><button id="nextBtn">次の球へ</button></div>
+</section>
+<script>
+// LOGIC-START
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+// 指の軌跡を、球の半径を1とした座標(上がプラス)にして回転を判定する
+function analyzeSwipe(pts,ball,view){
+  if(pts.length<2) return {ok:false,reason:'short'};
+  const q=pts.map(p=>({x:(p.x-ball.x)/ball.r,y:(ball.y-p.y)/ball.r,t:p.t}));
+  const dist=(a,b)=>Math.hypot(b.x-a.x,b.y-a.y);
+  let len=0; for(let i=1;i<q.length;i++) len+=dist(q[i-1],q[i]);
+  if(len<0.5) return {ok:false,reason:'short'};
+  let best=Infinity,bi=1,bp=null;
+  for(let i=1;i<q.length;i++){
+    const a=q[i-1],b=q[i],dx=b.x-a.x,dy=b.y-a.y,L=dx*dx+dy*dy;
+    const u=L?clamp(-(a.x*dx+a.y*dy)/L,0,1):0, x=a.x+dx*u, y=a.y+dy*u, d=Math.hypot(x,y);
+    if(d<best){best=d;bi=i;bp={x,y};}
+  }
+  if(best>1.18) return {ok:false,reason:'miss'};
+  const walk=(i,step)=>{let acc=0;while(i+step>=0&&i+step<q.length&&acc<0.8){acc+=dist(q[i],q[i+step]);i+=step;}return i;};
+  const ia=walk(bi-1,-1), ib=walk(bi,1), a=q[ia], b=q[ib];
+  let dx=b.x-a.x,dy=b.y-a.y; const n=Math.hypot(dx,dy)||1; dx/=n; dy/=n;
+  if((view==='v'?dx:dy)<-0.35) return {ok:false,reason:'backward'};
+  if((view==='v'?bp.x:bp.y)>0.35) return {ok:false,reason:'front'};
+  let arc=0; for(let i=ia+1;i<=ib;i++) arc+=dist(q[i-1],q[i]);
+  const rate=arc/Math.max(b.t-a.t,16)*1000;
+  const power=clamp((rate-2)/16,0,1);
+  const cross=bp.x*dy-bp.y*dx;           // マイナス=時計回り、プラス=反時計回り
+  const lever=Math.min(Math.abs(cross),1.18), thin=Math.min(lever,1);
+  const spin=Math.round(100*thin*(0.4+0.6*power));
+  const speed=(0.2+0.8*power)*(1-0.5*thin)*(best>1?0.6:1);
+  const smash=view==='v'&&lever<0.35&&power>=0.55&&dx>=0.5;   // 真ん中を前へ速く
+  let type='none';
+  if(!smash&&lever>=0.2) type=view==='v'?(cross<0?'top':'back'):(cross>0?'left':'right');
+  const thickness=lever<0.35?'厚い当たり':lever<0.7?'中くらいの当たり':'薄い当たり';
+  return {ok:true,view,type,spin,speed:smash?0.75+0.25*power:speed,power,lever,dx,smash,thickness,sign:cross<0?1:-1,hit:{x:bp.x,y:bp.y}};
+}
+// 横から見た飛び方(単位はメートル。台の長さ2.74、ネットの高さ0.1525)
+function flySide(s){
+  const k=s.smash?0:s.sign*s.spin/100;   // プラス=上回転
+  const back=k<-0.2;                     // 下の数字は遊びやすいように調整した値
+  const v0=s.smash?10.8+s.power*2.4:back?4.5+s.speed*3.9:6+s.speed*5.55;
+  const deg=s.smash?-4:back?13.9+2.2*(1-s.speed):6.4+7.7*Math.max(0,k);
+  let x=-0.15,y=s.smash?0.43:0.22,vx=v0*Math.cos(deg*Math.PI/180),vy=v0*Math.sin(deg*Math.PI/180);
+  const dt=1/240,path=[{x,y}]; let result=null,bounces=0,land=-1,km=k>0?0.7:0.4,spinNow=k;
+  for(let i=0;i<1200;i++){
+    const v=Math.hypot(vx,vy),px=x;
+    const ax=-0.11*v*vx+km*spinNow*vy, ay=-9.8-0.11*v*vy-km*spinNow*vx;
+    vx+=ax*dt; vy+=ay*dt; x+=vx*dt; y+=vy*dt;
+    if(!bounces&&px<1.37&&x>=1.37&&y<0.17){result='net';path.push({x:1.35,y});
+      for(let h=y;h>0.02;h-=0.012) path.push({x:1.33,y:h});break;}
+    if(y<=0&&vy<0&&x>=0&&x<=2.74){
+      bounces++;
+      if(bounces===1){
+        if(x<1.37){result='short';path.push({x,y:0});break;}
+        result='in'; land=path.length; vx=Math.max(0.2,vx+1.8*spinNow); spinNow*=0.5;
+      } else {path.push({x,y:0});break;}
+      y=0; vy=-vy*0.86;
+    }
+    path.push({x,y});
+    if(y<-0.5||x>3.5||x<-0.5) break;
+  }
+  return {result:result||'over',path,dt,land};
+}
+// 上から見た飛び方(横幅1.525)
+function flyTop(s){
+  const L=1.15+s.speed*2.6;              // 手前の端から落ちる所まで
+  const c=(s.type==='left'?-1:s.type==='right'?1:(s.sign>0?1:-1))*s.spin/100*0.98;
+  const path=[]; const T=clamp(0.75-0.35*s.speed,0.35,0.75),dt=1/240,n=Math.round(T/dt);
+  const end=L<1.5?1.34:L;
+  for(let i=0;i<=n;i++){const u=i/n,y=-0.15+(end+0.15)*u; path.push({x:c*Math.pow((y+0.15)/(L+0.15),2),y});}
+  const lx=path[path.length-1].x;
+  const result=L<1.5?'net':Math.abs(lx)>0.7625?'wide':L>2.74?'over':'in';
+  const land=result==='in'?path.length-1:-1;
+  if(result!=='net'){const a=path[path.length-2],b=path[path.length-1];
+    for(let i=1;i<=50;i++) path.push({x:b.x+(b.x-a.x)*i,y:b.y+(b.y-a.y)*i});}
+  return {result,path,dt,land};
+}
+const MISSIONS=[
+  {view:'v',type:'top',text:'上回転をかけて入れよう'},
+  {view:'v',type:'top',min:60,text:'上回転たっぷり(60以上)で入れよう'},
+  {view:'v',type:'back',text:'下回転をかけて入れよう'},
+  {view:'v',type:'back',min:60,text:'下回転たっぷり(60以上)で入れよう'},
+  {view:'v',type:null,max:30,text:'回転ひかえめ(30以下)で入れよう'},
+  {view:'v',type:null,smash:true,text:'スマッシュを決めよう(真ん中を速く)'},
+  {view:'h',type:'left',text:'左へ曲げて入れよう'},
+  {view:'h',type:'right',text:'右へ曲げて入れよう'},
+  {view:'h',type:'left',min:50,text:'左へ大きく(回転50以上)曲げて入れよう'},
+  {view:'h',type:'right',min:50,text:'右へ大きく(回転50以上)曲げて入れよう'}
+];
+function scoreShot(m,s,result){
+  const dirOk=m.smash?s.smash:m.type===null?s.spin<=m.max:s.type===m.type;
+  const amountOk=dirOk&&(!m.min||s.spin>=m.min);
+  return (dirOk?4:0)+(amountOk?3:0)+(result==='in'?3:0);
+}
+// LOGIC-END
+
+const $=id=>document.getElementById(id);
+const SITE='https://pingpongmaster-site.pages.dev/';
+const cv=$('cv'),g=cv.getContext('2d');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0,mode='v',view='v',phase='ready',pts=[],shot=null,flight=null,t0=0,rate=0.65,list=[],round=0,total=0,sound=true,best=0,roundOver=false,impact=null,landAt=0;
+try{best=+localStorage.getItem('kosuri-best2')||0;sound=localStorage.getItem('kosuri-sound')!=='off';}catch(e){}
+const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+
+let ac=null,noise=null;
+function tone(f,when,dur,type,vol,to){
+  if(!sound||!ac) return;
+  const o=ac.createOscillator(),a=ac.createGain(),t=ac.currentTime+when;
+  o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+dur);
+  a.gain.setValueAtTime(vol,t);a.gain.exponentialRampToValueAtTime(0.001,t+dur);
+  o.connect(a);a.connect(ac.destination);o.start(t);o.stop(t+dur);
+}
+function hiss(when,dur,vol,from,to){
+  if(!sound||!ac) return;
+  if(!noise){noise=ac.createBuffer(1,ac.sampleRate*0.5,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;}
+  const s=ac.createBufferSource(),f=ac.createBiquadFilter(),a=ac.createGain(),t=ac.currentTime+when;
+  s.buffer=noise;f.type='bandpass';f.frequency.setValueAtTime(from,t);f.frequency.exponentialRampToValueAtTime(to,t+dur);
+  a.gain.setValueAtTime(vol,t);a.gain.exponentialRampToValueAtTime(0.001,t+dur);
+  s.connect(f);f.connect(a);a.connect(ac.destination);s.start(t);s.stop(t+dur);
+}
+function wake(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();}catch(e){}}
+function hitSound(smash){
+  if(smash){hiss(0,0.09,0.7,3200,1400);tone(160,0,0.18,'sine',0.5,55);tone(1900,0.01,0.12,'triangle',0.2);hiss(0.07,0.28,0.35,900,5000);}
+  else{tone(1250,0,0.06,'triangle',0.28);hiss(0.04,0.18,0.18,1200,4200);}
+}
+
+/* ---- タイマー（上・下回転／横回転／スマッシュ用）---- */
+const T={len:30,state:'idle',left:30000,end:0,score:0,shots:0,ins:0,beep:4,sig:''};
+try{const l=+localStorage.getItem('kosuri-tlen');if(l===15||l===30||l===60){T.len=l;T.left=l*1000;}}catch(e){}
+const tBest=len=>{try{return +localStorage.getItem('kosuri-tbest-'+len)||0}catch(e){return 0}};
+const timerOn=()=>mode!=='c';
+function timerShow(){
+  const on=timerOn();$('timer').hidden=!on;$('tHint').hidden=!on;
+  if(!on) return;
+  const busy=T.state==='run'||T.state==='pause'||T.state==='ending';
+  document.querySelectorAll('#timer .len').forEach(b=>{b.setAttribute('aria-pressed',String(+b.dataset.len===T.len));b.disabled=busy;});
+  const sec=Math.max(0,T.left)/1000,live=T.state==='run'||T.state==='pause';
+  const lab={idle:'▶ スタート',run:'■ 止める',pause:'▶ つづける',ending:'最後の球…',done:'↻ もう一度'}[T.state];
+  const num=live?(sec<10?sec.toFixed(1):String(Math.ceil(sec))):T.state==='ending'?'0.0':String(T.len);
+  const sig=lab+'|'+num;
+  if(sig!==T.sig){T.sig=sig;$('tLab').textContent=lab;$('tNum').textContent=num;}
+  $('tBtn').style.setProperty('--f',live?String(clamp(T.left/(T.len*1000),0,1)):T.state==='ending'?'0':'1');
+  $('tBtn').classList.toggle('hot',T.state==='run'&&sec<=3);
+}
+function setReg(b,score,n){
+  const row=$('tup'),reg=$('regLink');
+  row.hidden=false;reg.hidden=score<1;
+  if(score>=1){reg.href=`${SITE}ranking-kosuri.html?b=${b}&s=${score}&n=${n||0}`;reg.textContent=`🏆 ${score}点をランキングに登録 ↗`;}
+}
+function tStart(){
+  wake();T.score=0;T.shots=0;T.ins=0;T.left=T.len*1000;T.end=performance.now()+T.left;T.beep=4;T.state='run';
+  $('tup').hidden=true;
+  if(phase==='done') ready();
+  if(phase==='ready'){$('headline').textContent='スタート！ シュッとこすろう';$('headline').className='good';}
+  showMission();timerShow();
+}
+function tPause(){if(T.state!=='run')return;T.left=Math.max(0,T.end-performance.now());T.state='pause';if(phase==='ready'){$('headline').textContent='一時停止中';$('headline').className='';}timerShow();}
+function tResume(){if(T.state!=='pause')return;wake();T.end=performance.now()+T.left;T.state='run';if(phase==='ready'){$('headline').textContent='さいかい！';$('headline').className='good';}timerShow();}
+function tToggle(){
+  wake();
+  if(T.state==='idle'||T.state==='done') tStart();
+  else if(T.state==='run') tPause();
+  else if(T.state==='pause') tResume();
+}
+function tReset(quiet){
+  T.state='idle';T.left=T.len*1000;T.score=0;T.shots=0;T.ins=0;T.beep=4;$('tup').hidden=true;
+  if(!quiet){try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}
+    if(phase==='ready'||phase==='done'){$('headline').textContent='タイマーをリセットしました';$('headline').className='';}
+    tone(520,0,0.12,'triangle',0.15);showMission();}
+  timerShow();
+}
+function tEnd(){
+  T.state='done';
+  const len=T.len,prev=tBest(len),isNew=T.score>prev;
+  if(isNew) save('kosuri-tbest-'+len,T.score);
+  $('headline').textContent=`タイムアップ！　${T.score}点`;$('headline').className='good';
+  $('tip').textContent=`${len}秒で${T.shots}球うって、${T.ins}球が台に入りました。`+(T.shots===0?'次は時間内に1球うってみよう。':isNew?'この秒数の自己ベストを更新！':`この秒数の自己ベストは${prev}点です。`);
+  $('actions').hidden=true;
+  setReg('t'+len,T.score,T.ins);
+  tone(1046.5,0.05,0.14,'triangle',0.2);tone(1318.5,0.19,0.34,'triangle',0.2);
+  showMission();timerShow();
+}
+function tTick(now){
+  if(T.state!=='run') return;
+  T.left=T.end-now;
+  const s=Math.ceil(T.left/1000);
+  if(s>=1&&s<=3&&s<T.beep){T.beep=s;tone(880,0,0.09,'square',0.1);}
+  if(T.left<=0){
+    T.left=0;down=false;pts=[];                      // 時間切れの瞬間のこすりは数えない
+    if(phase==='impact'||phase==='fly'){T.state='ending';tone(1320,0,0.22,'square',0.12);}
+    else tEnd();
+  }
+  timerShow();
+}
+
+const ball=()=>view==='v'?{x:W*0.56,y:H*0.5,r:Math.min(W*0.2,H*0.28)}:{x:W*0.5,y:H*0.45,r:Math.min(W*0.2,H*0.25)};
+const mission=()=>mode==='c'?list[round]:null;
+const TEXT={v:'球の左半分をこすろう(相手は右)',h:'球の下半分をこすろう(相手は上)',s:'真ん中を右へ速く打ちぬこう(相手は右)'};
+const HINT={v:'下から上へで上回転、上から下へで下回転。はしを通るほど回転が増えます。',h:'左から右へで左に曲がり、右から左へで右に曲がります。',s:'球の真ん中を、左から右へ「パッ」と速く通りぬけるとスマッシュです。'};
+
+function showMission(){
+  const m=mission();
+  $('mText').textContent=m?m.text:TEXT[mode];
+  $('mScore').textContent=mode==='c'?`${round+1}/10球 ${total}点`:T.state==='done'?`${T.len}秒 ${T.score}点`:T.state!=='idle'?`いま ${T.score}点(${T.shots}球)`:best?`お題の最高 ${best}点`:'';
+}
+function gauges(sp,v){
+  $('spinBar').style.width=(sp||0)+'%';$('speedBar').style.width=(v||0)+'%';
+  $('spinNum').textContent=sp===null?'-':sp;$('speedNum').textContent=v===null?'-':v;
+}
+function ready(){
+  phase='ready';pts=[];shot=null;flight=null;impact=null;landAt=0;
+  if(mode==='c') view=list[round].view;
+  $('actions').hidden=true;
+  $('headline').textContent='指でシュッとこすってね';$('headline').className='';
+  gauges(null,null);
+  const k=mode==='c'?(list[round].smash?'s':view):mode;
+  $('tip').textContent=HINT[k];
+  showMission();
+}
+function setMode(m){
+  mode=m;roundOver=false;tReset(true);
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===m)));
+  if(m==='c'){
+    list=[...MISSIONS];
+    for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]];}
+    round=0;total=0;
+  } else view=m==='h'?'h':'v';
+  ready();timerShow();
+}
+const NG={short:'指をもっと長く動かしてね',miss:'空振り。球にふれるように通そう',backward:'うしろ向きに振っています。相手の方へ振ろう'};
+function judge(){
+  const b=ball(),s=analyzeSwipe(pts,b,view);
+  if(!s.ok){
+    $('headline').textContent=s.reason==='front'?(view==='v'?'そこは球の前側です。左半分をこすろう':'そこは球の向こう側です。下半分をこすろう'):NG[s.reason];
+    $('headline').className='bad';return;
+  }
+  shot=s;shot.timed=T.state==='run'&&timerOn();flight=view==='v'?flySide(s):flyTop(s);
+  phase='impact';t0=performance.now();landAt=0;
+  impact={x:b.x+s.hit.x*b.r,y:b.y-s.hit.y*b.r,dur:calm?60:s.smash?420:260,trail:pts.slice()};
+  hitSound(s.smash);
+  $('headline').textContent=s.smash?'スマッシュ！！':'シュッ！';$('headline').className=s.smash?'bad':'good';
+  gauges(s.spin,Math.round(s.speed*100));
+  $('tip').textContent=s.thickness;
+}
+const NAME={top:'上回転',back:'下回転',left:'左へ曲がる横回転',right:'右へ曲がる横回転',none:'回転ほぼなし',smash:'スマッシュ'};
+const AFTER={top:'バウンドの後は前へのび、相手がまっすぐ当てると上へ浮きやすい回転です。',back:'バウンドの後はのびにくく、相手がまっすぐ当てると下へ落ちやすい回転です。',left:'相手がまっすぐ当てると、曲がったのと反対の方へはね返りやすい回転です。',right:'相手がまっすぐ当てると、曲がったのと反対の方へはね返りやすい回転です。',none:'球の真ん中に当たりました。はしを通すと回転が増えます。',smash:'球の真ん中を速くたたいた、回転の少ない速い球です。'};
+const RES={in:'入った！',net:'ネット',short:'自分の台に落ちた',over:'オーバー',wide:'横に出た'};
+const FIX={net:'もう少し厚く当てるか、速く振ってみよう。',short:'もう少し厚く当てるか、速く振ってみよう。',over:'もっと薄くこするか、少しゆっくり振ってみよう。',wide:'曲がりすぎ。少し厚く当てるか、ゆっくり振ろう。'};
+function finish(){
+  phase='done';
+  const r=flight.result,s=shot,m=mission(),key=s.smash?'smash':s.type;
+  let head=s.smash&&r==='in'?'スマッシュ決まった！':`${RES[r]}　${NAME[key]}`;
+  let tip=`${s.thickness}。`+(r==='in'?AFTER[key]:FIX[r]);
+  if(mode==='s'&&!s.smash) tip=s.lever>=0.35?'スマッシュは球の真ん中を通します。':s.dx<0.5?'スマッシュは左から右へ、相手に向かって振ります。':'もっと速く振るとスマッシュになります。';
+  if(m){
+    const p=scoreShot(m,s,r);total+=p;head+=`　+${p}点`;
+    if(m.smash&&!s.smash) tip='球の真ん中を、右へもっと速く打ちぬこう。';
+    else if(m.min&&s.type===m.type&&s.spin<m.min) tip=`回転が${m.min}に届きません。はしを通して、もっと速く。`;
+    else if(m.type!==null&&s.type!==m.type) tip='お題と回転の向きがちがいます。矢印の向きになぞろう。';
+    else if(m.type===null&&!m.smash&&s.spin>m.max) tip='回転がかかりすぎ。球の真ん中の近くを通そう。';
+    if(round===9){
+      roundOver=true;
+      if(total>best){best=total;save('kosuri-best2',best);}
+      head=`10球終了　${total}点 / 100点`;
+      tip=`最後の球は${RES[r]}(${NAME[key]}、+${p}点)。`+(total>=80?'回転を使い分けられています。':total>=50?'向きは合ってきました。次は台に入れる力かげんを。':'まず向きを合わせることから。矢印をなぞってみよう。');
+    }
+  }
+  if(!m&&s.timed&&T.state!=='idle'){
+    const p=r!=='in'?0:mode==='s'?(s.smash?Math.round(s.speed*100):0):s.spin;
+    T.score+=p;T.shots++;if(r==='in')T.ins++;head+=`　+${p}点`;
+  }
+  $('headline').textContent=head;$('headline').className=r==='in'?'good':'bad';
+  $('tip').textContent=tip;$('actions').hidden=false;
+  $('nextBtn').textContent=m&&roundOver?'もう一度10球':'次の球へ';
+  showMission();if(m)$('mScore').textContent=`${round+1}/10球 ${total}点`;
+  if(m&&roundOver) setReg('c10',total,0);
+  if(T.state==='ending') tEnd();
+  if(r==='in'){tone(659.25,0,0.22,'triangle',0.18);tone(783.99,0.09,0.22,'triangle',0.18);tone(1046.5,0.18,0.4,'triangle',0.18);}
+  else tone(180,0,0.2,'sine',0.2);
+}
+
+function label(t,x,y,color,align='center',size=13){
+  g.font=`900 ${size}px sans-serif`;g.textAlign=align;g.textBaseline='middle';
+  g.lineWidth=4;g.lineJoin='round';g.strokeStyle='rgba(255,255,255,.95)';g.strokeText(t,x,y);g.fillStyle=color;g.fillText(t,x,y);
+}
+function drawBall(x,y,r,angle,alpha=1){
+  g.save();g.globalAlpha=alpha;g.translate(x,y);
+  const f=g.createRadialGradient(-r*0.35,-r*0.4,r*0.1,0,0,r);
+  f.addColorStop(0,'#fff0c2');f.addColorStop(0.45,'#ffa51f');f.addColorStop(1,'#f26200');
+  g.fillStyle=f;g.beginPath();g.arc(0,0,r,0,7);g.fill();
+  g.rotate(angle);g.strokeStyle='#fff';g.lineWidth=Math.max(1.5,r*0.11);
+  g.beginPath();g.moveTo(-r*0.92,0);g.quadraticCurveTo(0,r*0.45,r*0.92,0);g.stroke();
+  g.fillStyle='#0b2a55';g.beginPath();g.arc(0,-r*0.55,r*0.13,0,7);g.fill();
+  g.restore();
+}
+function swoosh(){                       // 背景の流線形
+  [[0.2,'rgba(10,115,240,.13)',22],[0.34,'rgba(255,138,0,.14)',9],[0.78,'rgba(0,196,204,.16)',16]].forEach(([y,c,w])=>{
+    g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.beginPath();g.moveTo(-30,H*(y+0.14));g.bezierCurveTo(W*0.3,H*(y-0.1),W*0.65,H*(y+0.08),W+30,H*(y-0.14));g.stroke();
+  });
+}
+function sparkle(x,y,r,alpha){           // 4本角のキラッ
+  if(alpha<=0) return;
+  g.save();g.translate(x,y);g.globalAlpha=Math.min(1,alpha);
+  const f=g.createRadialGradient(0,0,0,0,0,r);
+  f.addColorStop(0,'rgba(255,255,255,1)');f.addColorStop(0.35,'rgba(255,224,60,.75)');f.addColorStop(1,'rgba(255,224,60,0)');
+  g.fillStyle=f;g.beginPath();g.arc(0,0,r,0,7);g.fill();
+  g.fillStyle='#fff';g.strokeStyle='#ffb300';g.lineWidth=1.5;
+  const L=r*1.5,w=r*0.13;g.beginPath();g.moveTo(0,-L);g.quadraticCurveTo(w,-w,L,0);g.quadraticCurveTo(w,w,0,L);g.quadraticCurveTo(-w,w,-L,0);g.quadraticCurveTo(-w,-w,0,-L);g.fill();g.stroke();
+  g.restore();
+}
+function comet(points,width){            // 先が太く後ろが細い光の尾
+  g.lineCap='round';
+  for(let i=1;i<points.length;i++){
+    const u=i/(points.length-1);
+    g.strokeStyle=`rgba(255,${Math.round(210-110*u)},0,${0.15+0.8*u})`;g.lineWidth=Math.max(1,width*u);
+    g.beginPath();g.moveTo(points[i-1][0],points[i-1][1]);g.lineTo(points[i][0],points[i][1]);g.stroke();
+  }
+}
+function arrow(x1,y1,x2,y2,color,dash){
+  const a=Math.atan2(y2-y1,x2-x1);
+  const line=(c,w)=>{g.strokeStyle=c;g.lineWidth=w;g.setLineDash(dash?[9,6]:[]);g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.setLineDash([]);};
+  g.lineCap='butt';line('#fff',7);line(color,4);
+  g.fillStyle=color;g.beginPath();g.moveTo(x2+3*Math.cos(a),y2+3*Math.sin(a));g.lineTo(x2-13*Math.cos(a-.48),y2-13*Math.sin(a-.48));g.lineTo(x2-13*Math.cos(a+.48),y2-13*Math.sin(a+.48));g.fill();
+}
+const GUIDE={top:[[-1.15,-.9],[-.6,1],'上回転','#0a73f0'],back:[[-1.15,.6],[-.3,-1.15],'下回転','#f5304e'],left:[[-1.1,-.85],[1.1,-.85],'左へ曲がる','#0a73f0'],right:[[1.1,-.85],[-1.1,-.85],'右へ曲がる','#f5304e'],flat:[[-1.45,-.15],[.2,.05],'厚く当てる','#c96a00'],smash:[[-1.65,.22],[1.35,-.2],'速く打ちぬく','#f5304e']};
+function drawReady(showGuide){
+  const b=ball(),P=(x,y)=>[b.x+x*b.r,b.y-y*b.r];
+  swoosh();
+  const m=mission(),smashing=m?m.smash:mode==='s';
+  g.lineCap='butt';g.strokeStyle='rgba(0,196,204,.34)';g.lineWidth=b.r*0.36;g.beginPath();
+  if(view==='v') g.arc(b.x,b.y,b.r*0.92,Math.PI*0.5,Math.PI*1.5); else g.arc(b.x,b.y,b.r*0.92,0,Math.PI);
+  g.stroke();
+  drawBall(b.x,b.y,b.r*0.86,0);
+  g.strokeStyle='#0a73f0';g.lineWidth=2;g.beginPath();g.arc(b.x,b.y,b.r,0,7);g.stroke();
+  if(showGuide){
+    const keys=smashing?['smash']:m?[m.type||'flat']:view==='v'?['top','back']:['left','right'];
+    keys.forEach(k=>{
+      const [a,c,name,col]=GUIDE[k];
+      const off=!m&&k==='right'?-.42:0;    // 横回転の2本は上下にずらす
+      const A=P(a[0],a[1]+off),C=P(c[0],c[1]+off);
+      arrow(A[0],A[1],C[0],C[1],col,true);
+      let at=[C[0],C[1]+(k==='back'?18:-16)];
+      if(view==='h') at=[b.x,P(0,a[1]+off)[1]+(k==='right'&&!m?-14:18)];
+      if(k==='smash') at=[b.x,b.y-b.r-16];
+      label(name,at[0],at[1],col);
+    });
+  }
+  if(view==='v'){label('横から見た図',12,18,'#47658f','left',12);label('相手 →',W-12,b.y+(smashing?34:0),'#c96a00','right');label('自分',12,b.y+(smashing?34:0),'#47658f','left');}
+  else{label('上から見た図',12,18,'#47658f','left',12);label('↑ 相手',b.x,18,'#c96a00');label('↓ 自分',b.x,H-14,'#47658f');}
+  if(phase==='ready'&&pts.length>1) comet(pts.slice(-24).map(p=>[p.x,p.y]),16);
+}
+function drawImpact(u){                  // u: 0→1
+  const b=ball(),I=impact,s=shot;
+  g.save();
+  if(s.smash&&!calm){const k=(1-u)*7;g.translate((Math.random()-.5)*k,(Math.random()-.5)*k);}
+  drawReady(false);
+  if(I.trail.length>1) comet(I.trail.slice(-24).map(p=>[p.x,p.y]),18);
+  // 集中線
+  const n=36,R=Math.hypot(W,H);
+  g.fillStyle=s.smash?'rgba(245,48,78,.30)':'rgba(10,115,240,.22)';
+  for(let i=0;i<n;i++){
+    const a=i/n*6.283+(i%3)*0.05,inner=b.r*(1.35+((i*7)%5)*0.16)+u*b.r*0.4;
+    g.beginPath();g.moveTo(I.x+Math.cos(a)*inner,I.y+Math.sin(a)*inner);
+    g.lineTo(I.x+Math.cos(a-0.022)*R,I.y+Math.sin(a-0.022)*R);g.lineTo(I.x+Math.cos(a+0.022)*R,I.y+Math.sin(a+0.022)*R);g.fill();
+  }
+  g.restore();
+  if(!calm&&u<0.45){g.fillStyle=`rgba(255,255,255,${(s.smash?0.85:0.55)*(1-u/0.45)})`;g.fillRect(0,0,W,H);}   // 1回だけ光る
+  sparkle(I.x,I.y,b.r*(s.smash?0.75:0.5)*(0.6+Math.sin(Math.PI*Math.min(1,u*1.2))*0.6),1-u*0.5);
+  if(!calm) [[1.1,-.7],[-.9,.9],[.5,1.1]].forEach(([x,y],i)=>sparkle(I.x+x*b.r*(0.6+u*0.5),I.y+y*b.r*(0.6+u*0.5),b.r*0.14,u>i*0.12?1-u:0));
+  const word=s.smash?'スマッシュ！！':'シュッ！';
+  const size=Math.min(W/(s.smash?8:6),58);
+  g.save();g.translate(W/2,H*0.17+size*0.3);const pop=1+0.45*Math.max(0,1-u*4);g.scale(pop,pop);g.transform(1,0,-0.2,1,0,0);
+  g.font=`900 ${size}px sans-serif`;g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
+  g.lineWidth=size*0.28;g.strokeStyle='#0b2a55';g.strokeText(word,0,0);g.lineWidth=size*0.15;g.strokeStyle='#fff';g.strokeText(word,0,0);
+  const f=g.createLinearGradient(0,-size/2,0,size/2);f.addColorStop(0,'#ffd400');f.addColorStop(1,'#f5304e');g.fillStyle=f;g.fillText(word,0,0);
+  g.restore();
+}
+function drawFlight(idx,now){
+  let P;
+  swoosh();
+  if(view==='v'){
+    const k=Math.min(W/3.9,H/1.55),ox=(W-3.9*k)/2+0.45*k,oy=H*0.68;
+    P=p=>[ox+p.x*k,oy-p.y*k];
+    g.fillStyle='#ffe3a6';g.fillRect(0,oy+0.5*k,W,H);
+    g.lineCap='butt';g.strokeStyle='#0b2a55';g.lineWidth=4;[0.25,2.49].forEach(x=>{g.beginPath();g.moveTo(...P({x,y:-.02}));g.lineTo(...P({x,y:-.5}));g.stroke();});
+    const [tx,ty]=P({x:0,y:0});g.fillStyle='#1466d6';g.fillRect(tx,ty,2.74*k,Math.max(8,0.06*k));g.fillStyle='#fff';g.fillRect(tx,ty,2.74*k,2.5);
+    g.strokeStyle='#0b2a55';g.lineWidth=4;g.beginPath();g.moveTo(...P({x:1.37,y:0}));g.lineTo(...P({x:1.37,y:.1525}));g.stroke();
+    const [nx,ny]=P({x:1.37,y:.1525});g.fillStyle='#f5304e';g.fillRect(nx-4,ny-2,8,4);
+    label('自分',...P({x:0,y:-.62}),'#47658f');label('相手',...P({x:2.74,y:-.62}),'#c96a00');label('ネット',...P({x:1.37,y:-.18}),'#0b2a55','center',11);
+  } else {
+    const k=Math.min(W/2.1,(H-16)/3.4),ox=W/2,oy=H-8-0.3*k;
+    P=p=>[ox+p.x*k,oy-p.y*k];
+    const [lx,ty]=P({x:-.7625,y:2.74});
+    g.fillStyle='#1466d6';g.fillRect(lx,ty,1.525*k,2.74*k);
+    g.strokeStyle='#fff';g.lineWidth=3;g.strokeRect(lx+1.5,ty+1.5,1.525*k-3,2.74*k-3);
+    g.lineWidth=1.5;g.beginPath();g.moveTo(...P({x:0,y:0}));g.lineTo(...P({x:0,y:2.74}));g.stroke();
+    g.lineCap='butt';g.strokeStyle='#0b2a55';g.lineWidth=6;g.beginPath();g.moveTo(...P({x:-.85,y:1.37}));g.lineTo(...P({x:.85,y:1.37}));g.stroke();
+    g.strokeStyle='#fff';g.lineWidth=2.5;g.beginPath();g.moveTo(...P({x:-.85,y:1.37}));g.lineTo(...P({x:.85,y:1.37}));g.stroke();
+  }
+  const path=flight.path,moving=phase==='fly'||t0>0;
+  g.setLineDash([3,7]);g.lineCap='round';g.strokeStyle=view==='v'?'rgba(11,42,85,.45)':'rgba(255,255,255,.7)';g.lineWidth=2;g.beginPath();
+  for(let i=0;i<=idx;i++){const [x,y]=P(path[i]);i?g.lineTo(x,y):g.moveTo(x,y);}
+  g.stroke();g.setLineDash([]);
+  const tail=[];for(let i=Math.max(0,idx-(shot.smash?44:30));i<=idx;i+=2) tail.push(P(path[i]));
+  if(tail.length>1) comet(tail,shot.smash?19:13);
+  const turn=shot.sign>0?1:-1;           // 画面の時計回りがプラス
+  const ang=turn*(idx*flight.dt)*shot.spin*0.22;
+  const [bx,by]=P(path[idx]);
+  if(moving&&idx>6&&!calm){
+    const [px,py]=P(path[idx-6]),dx=bx-px,dy=by-py,d=Math.hypot(dx,dy);
+    if(d>1){
+      const ux=dx/d,uy=dy/d,len=24+shot.speed*(shot.smash?80:42);
+      g.lineCap='round';g.strokeStyle=view==='v'?(shot.smash?'#f5304e':'#0a73f0'):'#fff';
+      [-13,0,13].forEach((o,i)=>{g.globalAlpha=0.65;g.lineWidth=i===1?2:3;const sx=bx-ux*(18+(i===1?14:0))-uy*o,sy=by-uy*(18+(i===1?14:0))+ux*o;g.beginPath();g.moveTo(sx,sy);g.lineTo(sx-ux*len,sy-uy*len);g.stroke();});
+      g.globalAlpha=1;
+      [15,10,5].forEach((back,i)=>{if(idx>back)drawBall(...P(path[idx-back]),9,ang,0.16+i*0.12);});
+    }
+  }
+  if(phase==='done'&&!t0&&flight.land>=0){const q=P(path[flight.land]);sparkle(q[0],q[1],11,1);}   // 入った場所の目印
+  drawBall(bx,by,10,ang);
+  if(moving&&idx<22) sparkle(...P(path[0]),26,1-idx/22);               // 打ち出しの光
+  if(flight.land>=0&&idx>=flight.land){
+    if(!landAt) landAt=now;
+    const u=(now-landAt)/420;
+    if(u<1){const q=P(path[flight.land]);sparkle(q[0],q[1],12+u*22,1-u);g.strokeStyle=`rgba(255,212,0,${1-u})`;g.lineWidth=4;g.beginPath();g.ellipse(q[0],q[1],10+u*38,4+u*13,0,0,7);g.stroke();}
+  }
+  const r=Math.min(30,W*0.08),cx=W-r-18,cy=r+20;
+  drawBall(cx,cy,r,ang);
+  if(shot.type!=='none'){
+    g.strokeStyle=g.fillStyle='#f5304e';g.lineWidth=3.5;g.lineCap='round';
+    const a1=turn>0?-2.4:-0.7,a2=turn>0?-0.7:-2.4,R=r+9;
+    g.beginPath();g.arc(cx,cy,R,a1,a2,turn<0);g.stroke();
+    const hx=cx+R*Math.cos(a2),hy=cy+R*Math.sin(a2),d=a2+turn*Math.PI/2;
+    g.beginPath();g.moveTo(hx+9*Math.cos(d),hy+9*Math.sin(d));g.lineTo(hx+7*Math.cos(d+2.2),hy+7*Math.sin(d+2.2));g.lineTo(hx+7*Math.cos(d-2.2),hy+7*Math.sin(d-2.2));g.fill();
+  }
+  label('回転の向き',cx,cy+r+22,'#47658f','center',11);
+  label(view==='v'?'横から見た図':'上から見た図',12,18,'#47658f','left',12);
+}
+function frame(now){
+  tTick(performance.now());
+  g.clearRect(0,0,W,H);
+  if(phase==='ready') drawReady(true);
+  else if(phase==='impact'){
+    const u=(now-t0)/impact.dur;
+    if(u<1) drawImpact(Math.max(0,u));
+    else{phase='fly';t0=now;rate=shot.smash?0.6:0.7;drawFlight(0,now);$('headline').textContent=shot.smash?'スマッシュ！！':'飛んでいます…';}
+  } else {
+    const last=flight.path.length-1;
+    const idx=phase==='done'&&!t0?last:clamp(Math.floor((now-t0)/1000*rate/flight.dt),0,last);
+    drawFlight(idx,now);
+    if(idx>=last&&(!landAt||now-landAt>420||flight.land<0)){t0=0;if(phase==='fly')finish();}
+  }
+  requestAnimationFrame(frame);
+}
+function resize(){
+  const r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);
+  W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);
+}
+new ResizeObserver(resize).observe(cv);
+
+let down=false;
+const pos=e=>{const r=cv.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top,t:e.timeStamp};};
+cv.addEventListener('pointerdown',e=>{
+  wake();
+  if(timerOn()&&T.state==='pause') return;          // 一時停止中はこすれない
+  if(phase==='done'&&mode!=='c') ready();
+  if(phase!=='ready'||!e.isPrimary) return;
+  down=true;pts=[pos(e)];
+  try{cv.setPointerCapture(e.pointerId)}catch(x){}
+});
+cv.addEventListener('pointermove',e=>{
+  if(!down||!e.isPrimary) return;
+  const many=e.getCoalescedEvents?e.getCoalescedEvents():[];
+  (many.length?many:[e]).forEach(c=>pts.push(pos(c)));
+});
+cv.addEventListener('pointerup',e=>{
+  if(!down||!e.isPrimary) return;
+  down=false;pts.push(pos(e));judge();
+  if(phase==='ready') pts=[];
+});
+cv.addEventListener('pointercancel',()=>{down=false;pts=[];});
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+$('nextBtn').addEventListener('click',()=>{
+  if(mode==='c'){if(roundOver){$('tup').hidden=true;setMode('c');return;}round++;}
+  ready();
+});
+$('replayBtn').addEventListener('click',()=>{if(phase==='done'){rate=0.25;landAt=0;t0=performance.now();}});
+const help=open=>{$('help').hidden=!open;$('helpBtn').setAttribute('aria-expanded',String(open));};
+$('helpBtn').addEventListener('click',()=>help($('help').hidden));
+$('helpClose').addEventListener('click',()=>help(false));
+const soundLabel=()=>$('soundBtn').textContent=sound?'音：あり':'音：なし';
+$('soundBtn').addEventListener('click',()=>{sound=!sound;save('kosuri-sound',sound?'on':'off');soundLabel();wake();});
+document.querySelectorAll('#timer .len').forEach(b=>b.addEventListener('click',()=>{
+  if(T.state==='run'||T.state==='pause'||T.state==='ending') return;
+  T.len=+b.dataset.len;save('kosuri-tlen',T.len);tReset(true);showMission();timerShow();
+}));
+const tb=$('tBtn');let holdT=0,held=false,tdown=false;
+const holdOff=()=>{clearTimeout(holdT);tb.classList.remove('hold');};
+tb.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button>0) return;
+  wake();tdown=true;held=false;tb.classList.add('hold');
+  holdT=setTimeout(()=>{held=true;tb.classList.remove('hold');tReset();},650);
+});
+tb.addEventListener('pointerup',e=>{if(!tdown) return;tdown=false;const was=held;holdOff();if(!was) tToggle();});
+tb.addEventListener('pointerleave',()=>{if(tdown){tdown=false;holdOff();}});
+tb.addEventListener('pointercancel',()=>{tdown=false;holdOff();});
+tb.addEventListener('contextmenu',e=>e.preventDefault());
+tb.addEventListener('keydown',e=>{
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat) tToggle();}
+  else if(e.key==='r'||e.key==='R') tReset();
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden) tPause();});
+soundLabel();resize();ready();timerShow();requestAnimationFrame(frame);
+</script>
+</body>
+</html>
