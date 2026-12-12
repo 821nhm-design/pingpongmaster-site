@@ -2,9 +2,9 @@
 window.SHOP = {
   name: 'PingPongMaster',
   tagline: '沖縄から発信する卓球の総合サイト。学ぶ・遊ぶ・手に入れる。',
-  seller: '',        // 販売事業者名（個人なら氏名）
-  manager: '',       // 運営統括責任者（個人なら氏名）
-  email: '',         // お問い合わせ用メールアドレス
+  seller: 'PingPongMaster（東恩納 伸也）',        // 販売事業者名（個人なら氏名）
+  manager: '東恩納 伸也',       // 運営統括責任者（個人なら氏名）
+  email: '821nhm@gmail.com',         // お問い合わせ用メールアドレス
   learnUrl: 'https://pingpongai-fy83ekxm.manus.space/',   // 学習サイト（Manus）のアドレス
   lineUrl: '',       // LINE公式アカウントの友だち追加URL（https://lin.ee/...）
   youtubeUrl: '',    // YouTubeチャンネルのURL
