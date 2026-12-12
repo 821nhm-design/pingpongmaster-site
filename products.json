@@ -24,7 +24,8 @@
     "badge": "発売記念価格",
     "freeUrl": "game/",
     "freeLabel": "まずは無料で遊ぶ（2回まで）",
-    "related": "ppm-learn"
+    "related": "ppm-learn",
+    "stripeProduct": "prod_VjTQ4DJFY73srB"
   },
   {
     "id": "ppm-learn",
@@ -49,6 +50,7 @@
     "freeLabel": "学習サイトを無料でためす",
     "related": "ppm-game",
     "paymentLink": "https://buy.stripe.com/6oU5kDcuMh2J64M7m93ZK05",
-    "badge": "発売記念価格"
+    "badge": "発売記念価格",
+    "stripeProduct": "prod_VjTHAPeSIuT0J6"
   }
 ]

@@ -129,7 +129,9 @@ async function deliverables(env, origin, session) {
   const files = paidFiles(env);
   const email = (session.customer_details && session.customer_details.email) || '';
   const lines = (session.line_items && session.line_items.data) || [];
-  const ids = lines.map(li => { const prod = li.price && li.price.product; return { pid: (prod && prod.metadata && prod.metadata.site_id) || session.client_reference_id || '', name: li.description || (prod && prod.name) || '', amount: li.amount_total }; });
+  // SNSに貼った決済リンクから直接買われたとき（client_reference_id なし）も、Stripeの商品IDで商品を特定する
+  const byStripe = prod => { const sid = prod && (typeof prod === 'string' ? prod : prod.id); const hit = sid && products.find(x => x.stripeProduct === sid); return hit ? hit.id : ''; };
+  const ids = lines.map(li => { const prod = li.price && li.price.product; return { pid: (prod && prod.metadata && prod.metadata.site_id) || byStripe(prod) || session.client_reference_id || '', name: li.description || (prod && prod.name) || '', amount: li.amount_total }; });
   if (!ids.length && session.client_reference_id) ids.push({ pid: session.client_reference_id, name: '', amount: session.amount_total });
   const items = [];
   for (const it of ids) {
