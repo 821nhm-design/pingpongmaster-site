@@ -44,7 +44,7 @@
   const sel=document.getElementById('seller');sel.hidden=false;
   sel.innerHTML=`<h2 style="font-size:17px">販売事業者の情報</h2><table class="tbl"><tr><th>販売事業者</th><td>${esc(s.name||S.seller||'')}</td></tr><tr><th>所在地</th><td>${esc(s.address||'')}</td></tr><tr><th>電話番号</th><td>${esc(s.phone||'')}</td></tr><tr><th>お問い合わせ</th><td>${esc(s.email||S.email||'')}</td></tr></table><p class="note" style="margin:0">ご購入者様にのみお知らせしています。お問い合わせはメールでお願いします。</p>`;
   const first=d.items[0]||{};const name=first.name||'';
-  const shareLink=location.origin+'/'+(first.pid==='ppm-learn'?'item.html?id=ppm-learn':first.pid==='ppm-game'?'gamecenter.html':'');
+  const shareLink=location.origin+'/'+(first.pid==='ppm-learn'?'item.html?id=ppm-learn':first.pid==='ppm-game'?'gamecenter.html':first.pid==='ppm-solo'?'item.html?id=ppm-solo':'');
   const shareText=`${S.name||''}で「${name}」を手に入れました！`;
   const others=(await products()).filter(p=>!d.items.some(i=>i.pid===p.id)).slice(0,3);
   const sh=document.getElementById('share');sh.hidden=false;

@@ -28,6 +28,30 @@
     "stripeProduct": "prod_VjTQ4DJFY73srB"
   },
   {
+    "id": "ppm-solo",
+    "type": "game",
+    "category": "game",
+    "status": "public",
+    "title": "PING PONG MASTER（ゲーム単体）",
+    "price": 300,
+    "short": "ネオンの卓球ゲーム「PING PONG MASTER」だけを買える単体版。無料で2回試して、気に入ったら300円で遊び放題。",
+    "bullets": [
+      "ネオンの卓球台で、琉球ビーチの練習・世界の選手との試合・大会",
+      "11種類の技・10級から1級までの多球練習・段位認定証（X・LINEでシェア）",
+      "CPU試合、8人トーナメント「RYUKYU OPEN」、6人リーグ戦",
+      "スマホ・iPad・パソコンで遊べる。ホーム画面に追加してアプリのように起動"
+    ],
+    "description": "ネオンの卓球ゲーム「PING PONG MASTER」の単体版です。練習は、窓の外に青い海とハイビスカスが見える琉球ビーチ練習場。試合では15か国の選手と11点ゲームで対戦し、大会では賞金をかけて勝ち上がります。\n\n無料で2回まで遊べます。気に入ったら300円（買い切り）で、このゲームを回数制限なく遊べます。",
+    "requirements": "iPhone・iPad（Safari）、Android（Chrome）、パソコン（Chrome・Edge・Safari）の最新版。1つの購入コードで遊べるのは1台です（機種変更のときは1回だけ移せます）。インターネットに接続して購入コードを確認します。",
+    "image": "assets/ppm-cover.png",
+    "playUrl": "game/",
+    "freePlays": 2,
+    "paymentLink": "",
+    "freeUrl": "game/",
+    "freeLabel": "まずは無料で遊ぶ（2回まで）",
+    "stripeProduct": ""
+  },
+  {
     "id": "ppm-learn",
     "type": "license",
     "category": "technique",

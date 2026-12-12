@@ -48,13 +48,14 @@
       '<p class="hint"><a href="../restore.html" target="_top" style="color:var(--ao)">購入コードを忘れた方（再表示）</a></p></div>');
   };
 
-  function saveLic(code){ try { localStorage.setItem(LKEY, JSON.stringify({ code: code, pid: PID, at: Date.now() })); } catch(err){} }
+  var OK_PIDS = [PID, 'ppm-solo']; /* ゲームセンターのパスと、ゲーム単体のどちらでも遊べる */
+  function saveLic(code, pid){ try { localStorage.setItem(LKEY, JSON.stringify({ code: code, pid: pid || PID, at: Date.now() })); } catch(err){} }
   function activate(code, mail, confirmMove){
     return fetch('../api/activate', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code: code, email: mail, device: device(), confirmMove: !!confirmMove }) }).then(function(r){ return r.json(); });
   }
   function handle(d, code, mail, st){
-    if (d && d.ok && d.pid === PID) {
-      saveLic(code);
+    if (d && d.ok && OK_PIDS.indexOf(d.pid) !== -1) {
+      saveLic(code, d.pid);
       st.innerHTML = d.owner ? 'オーナー用コードです。この端末で、何回でも遊べます！' : d.moved ? 'この端末に引っ越しました。前の端末では遊べなくなりました。<br>引っ越しは、これで使い終わりました。' : 'この端末がフル版になりました！';
       setTimeout(showTitle, d.moved ? 2600 : 900);
       return;
