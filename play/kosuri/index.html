@@ -26,6 +26,7 @@ h1::after{content:"";display:block;height:5px;margin-top:2px;width:92%;transform
 header button{font-size:12px;padding:7px 8px;white-space:nowrap}
 </style>
 <header>
+  <button id="ppmBackBtn" type="button" aria-label="ひとつ前のページへもどる">✕ もどる</button>
   <h1>こすって回転練習</h1>
   <button id="helpBtn" aria-expanded="false">遊び方</button>
   <button id="soundBtn">音：あり</button>
@@ -638,5 +639,6 @@ tb.addEventListener('keydown',e=>{
 document.addEventListener('visibilitychange',()=>{if(document.hidden) tPause();});
 soundLabel();resize();ready();timerShow();requestAnimationFrame(frame);
 </script>
+<script src="../back.js"></script>
 </body>
 </html>
