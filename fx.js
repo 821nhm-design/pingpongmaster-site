@@ -66,7 +66,7 @@
     const trail = [], sparks = [], rings = [];
     const ball = { p: 0, dir: 1, dur: 1.15 };
     function size(){
-      dpr = Math.min(2, window.devicePixelRatio || 1);
+      dpr = Math.min(innerWidth < 820 ? 1.5 : 2, window.devicePixelRatio || 1);
       const r = cv.getBoundingClientRect(); W = r.width; H = r.height;
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
@@ -143,7 +143,10 @@
       ctx.restore();
     }
 
+    // スマホ・非力な端末は30コマ/秒にして、ボタンの反応を優先する
+    const LITE = innerWidth < 820 || (navigator.hardwareConcurrency || 8) <= 4;
     function frame(now){
+      if (LITE && now - last < 30) { if (running && !RM) requestAnimationFrame(frame); return; }
       const dt = Math.min(.05, (now - last) / 1000); last = now;
       if (!RM) t += dt;
       mx += (tmx - mx) * .05; my += (tmy - my) * .05;
