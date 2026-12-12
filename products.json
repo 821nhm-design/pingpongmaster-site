@@ -46,10 +46,10 @@
     "image": "assets/ppm-cover.png",
     "playUrl": "game/",
     "freePlays": 2,
-    "paymentLink": "",
+    "paymentLink": "https://buy.stripe.com/14A7sLcuM5k1fFmcGt3ZK09",
     "freeUrl": "game/",
     "freeLabel": "まずは無料で遊ぶ（2回まで）",
-    "stripeProduct": ""
+    "stripeProduct": "prod_VnO4waL1ZkWf0X"
   },
   {
     "id": "ppm-learn",
