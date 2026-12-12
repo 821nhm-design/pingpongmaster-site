@@ -48,10 +48,10 @@
     "image": "assets/ppm-cover.png",
     "playUrl": "game/",
     "freePlays": 2,
-    "paymentLink": "",
+    "paymentLink": "https://buy.stripe.com/14AcN51Q83bT78Q49X3ZK07",
     "freeUrl": "game/",
     "freeLabel": "まずは無料で遊ぶ（2回まで）",
-    "stripeProduct": ""
+    "stripeProduct": "prod_VnNrGpi9I3qToh"
   },
   {
     "id": "ppm-upgrade",
@@ -62,8 +62,8 @@
     "price": 200,
     "short": "ゲーム単体（300円）をお持ちの方が、あと200円で、ゲームセンターのパス（500円）と同じ内容にする追加分です。",
     "description": "ゲーム単体（300円）の購入コードをお持ちの方だけが、ゲームの中から購入できます。お支払いのあと、ゲームセンターのパス（500円）と同じ購入コードが出ます。",
-    "paymentLink": "",
-    "stripeProduct": ""
+    "paymentLink": "https://buy.stripe.com/dRm8wP0M427PeBigWJ3ZK08",
+    "stripeProduct": "prod_VnNrTU5LP8BHfE"
   },
   {
     "id": "ppm-learn",
