@@ -68,7 +68,7 @@
       h = '<h1>あと200円で、このゲームも遊べます</h1>' +
         '<div class="card"><p>いまは「ゲーム単体（300円）」です。あと200円（合計500円）で、ゲームセンターのパスと同じ内容になり、このゲームや、今後ふえるゲームも遊べます。</p><div class="price">＋¥200</div>' +
         (up ? '<a class="btn" href="' + esc(up) + '">あと200円で全部ひらく（カード決済）</a>' : '<button class="btn" disabled>準備中（まだ購入できません）</button>') +
-        '<p class="hint">お支払いが終わると、購入完了ページで新しい購入コードが出て、この端末がゲームセンターのパスになります。デジタル商品のため、購入後の返品・キャンセルはできません（不具合で遊べない場合は返金します）。</p></div>';
+        '<p class="hint">お支払いが終わると、購入完了ページで新しい購入コードが出て、この端末がゲームセンターのパスになります。デジタル商品のため、購入後の返品・キャンセルはできません（不具合で遊べない場合は、ご購入日から7日以内にお問い合わせください。確認のうえ返金します）。</p></div>';
     } else if (mode === 'other') {
       h = '<h1>この購入コードは、ほかの端末に引っ越しました</h1><div class="card"><p>この端末で遊ぶには、下の「購入コードをお持ちの方」から、もう一度入力してください（引っ越しは1回までです）。</p></div>' + form();
     } else {
@@ -76,7 +76,7 @@
       h = '<h1>ゲームセンターのパスで遊べます</h1>' +
         '<div class="card"><p>このゲームは、ゲームセンターのパス（買い切り）をお持ちの方が遊べます。PING PONG MASTER（無料で2回あり）と、ほかのゲームが遊び放題になります。今後ふえるゲームも、同じ購入コードで遊べます。</p><div class="price">¥500</div>' +
         (pp ? '<a class="btn" href="' + esc(pp) + '">購入する（カード決済）</a>' : '<button class="btn" disabled>準備中（まだ購入できません）</button>') +
-        '<p class="hint">1つの購入コードで遊べるのは1台です。機種変更のときは、1回だけ新しい端末に移せます。デジタル商品のため、購入後の返品・キャンセルはできません（不具合で遊べない場合は返金します）。<a href="' + root + 'legal/tokushoho.html" style="color:#8fe9ff">特定商取引法に基づく表記</a>・<a href="' + root + 'legal/terms.html" style="color:#8fe9ff">利用規約</a></p></div>' + form();
+        '<p class="hint">1つの購入コードで遊べるのは1台です。機種変更のときは、1回だけ新しい端末に移せます。デジタル商品のため、購入後の返品・キャンセルはできません（不具合で遊べない場合は、ご購入日から7日以内にお問い合わせください。確認のうえ返金します）。<a href="' + root + 'legal/tokushoho.html" style="color:#8fe9ff">特定商取引法に基づく表記</a>・<a href="' + root + 'legal/terms.html" style="color:#8fe9ff">利用規約</a></p></div>' + form();
     }
     h += '<a class="btn sub" href="' + root + 'gamecenter.html">← ゲームセンターへ戻る</a>';
     var box = o.querySelector('.box'); if (!box) { box = document.createElement('div'); box.className = 'box'; o.appendChild(box); }
