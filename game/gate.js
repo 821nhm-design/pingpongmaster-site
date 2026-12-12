@@ -45,7 +45,7 @@
       '<div class="big" style="color:var(--gold)">' + price() + '</div>' +
       (href ? '<a class="btn pri" style="text-align:center;text-decoration:none" href="' + e(href) + '" target="_top">購入する（カード決済）</a>' : '<button class="btn pri" disabled>準備中（まだ購入できません）</button>') +
       '<p class="hint">' + RULES + '</p>' +
-      '<p class="hint">お支払いが終わると、購入完了ページで自動的にこの端末がフル版になります。デジタル商品のため、購入後の返品・キャンセルはできません（不具合で遊べない場合は返金します）。<a href="../legal/tokushoho.html" target="_top" style="color:var(--ao)">特定商取引法に基づく表記</a>・<a href="../legal/terms.html" target="_top" style="color:var(--ao)">利用規約</a></p></div>' +
+      '<p class="hint">お支払いが終わると、購入完了ページで自動的にこの端末がフル版になります。デジタル商品のため、購入後の返品・キャンセルはできません（不具合で遊べない場合は、ご購入日から7日以内にお問い合わせください。確認のうえ返金します）。<a href="../legal/tokushoho.html" target="_top" style="color:var(--ao)">特定商取引法に基づく表記</a>・<a href="../legal/terms.html" target="_top" style="color:var(--ao)">利用規約</a></p></div>' +
       '<div class="card"><h3>購入コードをお持ちの方（機種変更など）</h3><p class="hint">購入したときのメールアドレスと、購入コードを入れてください。</p>' +
       '<input type="text" inputmode="email" id="ppmMail" placeholder="購入時のメールアドレス" autocomplete="email" autocapitalize="off">' +
       '<input type="text" id="ppmCode" placeholder="購入コード（ppm-game.から始まる文字）" autocomplete="off">' +
@@ -99,7 +99,7 @@
       '<p class="hint">いまは「ゲーム単体（300円）」で、PING PONG MASTER を遊べます。あと200円（合計500円）で、ゲームセンターのパスと同じ内容になります。ライジング道場・こすって回転をかける練習のほか、今後ふえるゲームも遊べます。</p>' +
       '<div class="big" style="color:var(--gold)">＋¥200</div>' +
       (href ? '<a class="btn pri" style="text-align:center;text-decoration:none" href="' + e(href) + '" target="_top">あと200円で全部ひらく（カード決済）</a>' : '<button class="btn pri" disabled>準備中（まだ購入できません）</button>') +
-      '<p class="hint">お支払いが終わると、購入完了ページで新しい購入コードが出て、この端末がゲームセンターのパスになります。デジタル商品のため、購入後の返品・キャンセルはできません（不具合で遊べない場合は返金します）。<a href="../legal/tokushoho.html" target="_top" style="color:var(--ao)">特定商取引法に基づく表記</a>・<a href="../legal/terms.html" target="_top" style="color:var(--ao)">利用規約</a></p></div>');
+      '<p class="hint">お支払いが終わると、購入完了ページで新しい購入コードが出て、この端末がゲームセンターのパスになります。デジタル商品のため、購入後の返品・キャンセルはできません（不具合で遊べない場合は、ご購入日から7日以内にお問い合わせください。確認のうえ返金します）。<a href="../legal/tokushoho.html" target="_top" style="color:var(--ao)">特定商取引法に基づく表記</a>・<a href="../legal/terms.html" target="_top" style="color:var(--ao)">利用規約</a></p></div>');
   }
 
   window.PPM_AFTER_TITLE = function(){
