@@ -37,7 +37,7 @@
     const a=act[it.code];const here=a&&a.ok;
     return `<div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:12px"><h2 style="font-size:20px">${esc(it.name)}</h2>
       ${it.type==='license'&&it.code?`<p style="margin:0">下の「学習サイトを開く」ボタンを押すと、学習サイトが開いて、この端末で全部ひらきます。</p><p class="note" style="margin:0">1つの購入コードで使えるのは<b>1台</b>です。機種変更のときは、新しい端末で学習サイトを開き、「購入済みの方」の欄に、メールアドレス（${esc(d.email||'')}）と購入コードを入れると<b>引っ越し</b>できます（<b>1回まで</b>。前の端末では使えなくなります）。購入コードは人に教えないでください。</p><div class="code">${esc(it.code)}</div><div class="row"><a class="btn pri big" href="${esc(it.url+'#'+new URLSearchParams({'ppm-unlock':'1',c:it.code,e:d.email||''}).toString())}">学習サイトを開く</a><button class="btn" data-copy="${esc(it.code)}">購入コードをコピー</button></div>`
-      :it.type==='game'&&it.code?`<p style="margin:0">${here?'この端末は、もうフル版になっています。':'この購入コードは、ほかの端末で使われています。この端末で遊ぶときは、ゲームの「購入コードをお持ちの方」から引っ越してください。'}</p><p class="note" style="margin:0">1つの購入コードで遊べるのは<b>1台</b>です。機種変更のときは、新しい端末でメールアドレス（${esc(d.email||'')}）と購入コードを入れると<b>引っ越し</b>できます（<b>1回まで</b>。前の端末では遊べなくなります）。購入コードは人に教えないでください。</p><div class="code">${esc(it.code)}</div><div class="row"><a class="btn pri big" href="${esc(it.url)}">ゲームセンターを開く</a><button class="btn" data-copy="${esc(it.code)}">購入コードをコピー</button></div>`
+      :it.type==='game'&&it.code?`<p style="margin:0">${here?'この端末は、もうフル版になっています。':'この購入コードは、ほかの端末で使われています。この端末で遊ぶときは、ゲームの「購入コードをお持ちの方」から引っ越してください。'}</p><p class="note" style="margin:0">1つの購入コードで遊べるのは<b>1台</b>です。機種変更のときは、新しい端末でメールアドレス（${esc(d.email||'')}）と購入コードを入れると<b>引っ越し</b>できます（<b>1回まで</b>。前の端末では遊べなくなります）。購入コードは人に教えないでください。</p><div class="code">${esc(it.code)}</div><div class="row"><a class="btn pri big" href="${esc(it.url)}">${it.pid==='ppm-solo'?'ゲームを開く':'ゲームセンターを開く'}</a><button class="btn" data-copy="${esc(it.code)}">購入コードをコピー</button></div>`
       : it.url?`<p style="margin:0">下のボタンからダウンロードしてください。${d.mail?'ダウンロードが完了すると、確認のメールが届きます。':''}</p><a class="btn pri big" href="${esc(it.url)}">ダウンロードする</a>`:`<p class="status err">${esc(it.note||'')}</p>`}</div>`}).join('');
   box.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;navigator.clipboard&&navigator.clipboard.writeText(b.dataset.copy).then(()=>b.textContent='コピーしました',()=>{})});
   const s=d.seller||{};
@@ -46,7 +46,8 @@
   const first=d.items[0]||{};const name=first.name||'';
   const shareLink=location.origin+'/'+(first.pid==='ppm-learn'?'item.html?id=ppm-learn':first.pid==='ppm-game'?'gamecenter.html':first.pid==='ppm-solo'?'item.html?id=ppm-solo':'');
   const shareText=`${S.name||''}で「${name}」を手に入れました！`;
-  const others=(await products()).filter(p=>!d.items.some(i=>i.pid===p.id)).slice(0,3);
+  const same={'ppm-solo':'ppm-game','ppm-game':'ppm-solo'};/* 同じゲームの別の買い方はおすすめに出さない */
+  const others=(await products()).filter(p=>!d.items.some(i=>i.pid===p.id||same[i.pid]===p.id)).slice(0,3);
   const sh=document.getElementById('share');sh.hidden=false;
   sh.innerHTML=`<h2 style="font-size:17px">よかったらシェアしてください</h2>${shareHtml(shareLink,shareText)}${others.length?`<h2 style="font-size:17px;margin-top:6px">こちらもおすすめ</h2><div class="grid">${others.map(p=>`<a class="card" href="${p.id==='ppm-game'?'gamecenter.html':'item.html?id='+encodeURIComponent(p.id)}"><div class="img">${p.image?`<img src="${esc(p.image)}" alt="" loading="lazy">`:''}</div><div class="body"><span class="t">${esc(p.title)}</span><span class="p">${p.price?yen(p.price):'無料'}</span></div></a>`).join('')}</div>`:''}${S.lineUrl?`<p style="margin:0">新しいゲームやコンテンツのお知らせは、<a href="${esc(S.lineUrl)}" target="_blank" rel="noopener">LINE公式アカウント</a>でお届けしています。</p>`:''}`;
 })();
