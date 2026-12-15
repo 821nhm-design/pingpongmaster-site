@@ -56,7 +56,26 @@
       '<input type="text" inputmode="email" id="ppmPassMail" placeholder="購入時のメールアドレス" autocomplete="email" autocapitalize="off">' +
       '<input type="text" id="ppmPassCode" placeholder="購入コード（ppm-game.から始まる文字）" autocomplete="off" autocapitalize="off">' +
       '<button class="btn" id="ppmPassGo" type="button">この端末で遊ぶ</button><div class="st" id="ppmPassSt"></div>' +
-      '<p class="hint"><a href="' + root + 'restore.html" style="color:#8fe9ff">購入コードを忘れた方（再表示）</a></p></div>';
+      '<p class="hint"><a href="' + root + 'restore.html" style="color:#8fe9ff">購入コードを忘れた方（再表示）</a></p></div>' +
+      '<details class="card"><summary style="cursor:pointer;font-weight:700">オーナー（販売者）の方</summary>' +
+      '<p class="hint">Cloudflareに入れた合言葉（ADMIN_KEY_NEW、なければ ADMIN_KEY）を入れると、この端末が回数の制限なしになります。一度入れれば、次からは入力不要です。</p>' +
+      '<input type="password" id="ppmPassOwnKey" placeholder="合言葉" autocomplete="off" autocapitalize="off">' +
+      '<button class="btn" id="ppmPassOwnGo" type="button">オーナーとして遊ぶ</button><div class="st" id="ppmPassOwnSt"></div></details>';
+  }
+
+  /* オーナー：合言葉からオーナー用コード（無制限・何台でも）を取り出して、この端末をパスにする */
+  function ownerUnlock(){
+    var k = (document.getElementById('ppmPassOwnKey').value || '').trim(), st = document.getElementById('ppmPassOwnSt');
+    if (!k) { st.textContent = '合言葉を入力してください。'; return; }
+    st.textContent = '確認しています…';
+    fetch(root + 'api/owner-code', { method: 'POST', headers: { 'x-admin-key': k } }).then(function(r){ return r.json(); }).then(function(d){
+      var c = d && d.ok && (d.codes || []).filter(function(x){ return x.pid === NEED; })[0];
+      if (!c) { st.textContent = d && d.reason === 'auth' ? '合言葉が違います。' : 'オーナー用コードを出せませんでした。'; return; }
+      return post(root + 'api/activate', { code: c.code, email: '', device: device(), confirmMove: false }).then(function(x){
+        if (x && x.ok && x.pid === NEED) { saveLic(c.code, NEED); try { var L = lic(); L.owner = true; localStorage.setItem(LKEY, JSON.stringify(L)); } catch(e){} st.textContent = 'オーナーとして、この端末で何回でも遊べます！'; setTimeout(unlock, 700); return; }
+        st.textContent = 'オーナー用コードを確かめられませんでした。';
+      });
+    }).catch(function(){ st.textContent = '通信できませんでした。ネットにつないでもう一度お試しください。'; });
   }
 
   function render(mode){
@@ -83,6 +102,8 @@
     box.innerHTML = h;
     var go = document.getElementById('ppmPassGo');
     if (go) go.onclick = function(){ submit(false); };
+    var og = document.getElementById('ppmPassOwnGo');
+    if (og) og.onclick = ownerUnlock;
   }
 
   function submit(confirmMove){
