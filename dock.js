@@ -18,7 +18,7 @@
     { k: 'home', href: root + 'index.html', on: here === 'index.html', label: 'ホーム', en: 'HOME', img: root + 'assets/ppm-og.jpg', title: 'PingPongMaster', desc: '技・ゲーム・クイズ・診断の入口。', pts: ['卓球タイプ診断', '今日のREALチャレンジ', '学年別おすすめ'] },
     { k: 'learn', href: S.learnUrl || (root + 'item.html?id=ppm-learn'), ext: !!S.learnUrl, label: '学習', en: 'LEARN', img: root + 'assets/ppm-learn-cover.png', title: '学習サイト', desc: 'クイズ1032問・戦術・回転理論・体幹トレーニング。', pts: ['用語集358語はずっと無料', '各項目の最初の3つも無料', '全部ひらくパス 1,000円'] },
     { k: 'play', href: root + 'gamecenter.html', on: here === 'gamecenter.html', label: 'ゲーム', en: 'PLAY', img: root + 'assets/ppm-cover-title.jpg', title: 'ゲームセンター', desc: 'ネオンの卓球台で、練習・試合・大会。', pts: ['無料で2回遊べる', 'スマホ・iPad・PCで遊べる', '買い切り500円で遊び放題'] },
-    { k: 'skill', href: root + 'learn.html', on: here === 'learn.html', label: '技', en: 'SKILL', img: root + 'assets/preview-skills.jpg', title: '技を学ぶ', desc: '11の技を「どんな技・いつ・コツ」で解説。', pts: ['ドライブ・チキータ・カット…', '読んだらゲームで練習', 'REALの台で試そう'] }
+    { k: 'skill', href: root + 'learn.html', on: here === 'learn.html' || here === 'zukan.html', label: '技', en: 'SKILL', img: root + 'assets/preview-skills.jpg', title: '技を学ぶ', desc: '11の技を「どんな技・いつ・コツ」で解説。', pts: ['ドライブ・チキータ・カット…', 'フォーム図鑑：18の技を5コマで', '読んだらゲームで練習'] }
   ];
   const nav = document.createElement('nav');
   nav.className = 'dock'; nav.setAttribute('aria-label', 'サイト間の移動（長押しでのぞき見）');

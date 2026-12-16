@@ -11,6 +11,7 @@ window.SHOP = {
   xUrl: '',          // XのURL
   instagramUrl: '',  // InstagramのURL
   news: [
+    { date: '2026-12-16', title: '「卓球フォーム図鑑」を公開しました（18の技を5コマのシーケンス図で。購入者にはPDF版をプレゼント）', url: 'zukan.html' },
     { date: '2026-11-30', title: '「ゲームセンター」を公開しました（無料で2回遊べて、500円で遊び放題）', url: 'gamecenter.html' },
     { date: '2026-11-30', title: '学習サイトに「全部ひらく」パス（1,000円）が登場。用語集358語はずっと無料です', url: 'item.html?id=ppm-learn' },
     { date: '2026-11-11', title: '卓球ゲーム「PING PONG MASTER」を公開しました（無料で2回遊べます）', url: 'game/' },
