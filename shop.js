@@ -38,7 +38,7 @@
     const h = document.createElement('header'); h.className = 'site';
     h.innerHTML = `<div class="wrap"><a class="logo" href="${root}index.html">${esc(S.name || 'PingPongMaster')}</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav">メニュー</button>
-      <nav class="links" id="mainnav" aria-label="メニュー">${L.map(([u,t,ext]) => ext ? `<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>` : `<a href="${root}${u}"${here === u ? ' aria-current="page"' : ''}>${t}</a>`).join('')}${S.lineUrl ? `<a class="line" href="${esc(S.lineUrl)}" target="_blank" rel="noopener">LINE</a>` : ''}
+      <nav class="links" id="mainnav" aria-label="メニュー">${L.map(([u,t,ext]) => ext ? `<a href="${esc(u)}">${t}</a>` : `<a href="${root}${u}"${here === u ? ' aria-current="page"' : ''}>${t}</a>`).join('')}${S.lineUrl ? `<a class="line" href="${esc(S.lineUrl)}" target="_blank" rel="noopener">LINE</a>` : ''}
       <button class="skin" type="button" id="skinBtn"></button></nav></div>`;
     document.body.prepend(h);
     /* 読んだ量を示すバー（ボールが転がる） */
@@ -79,6 +79,6 @@
   });
   window.STORE = { S, CATS, esc, yen, products, buyUrl, upgradeUrl, root, shareHtml };
   /* 全ページ共通のワールドドック */
-  (function(){ const sc = document.createElement('script'); sc.src = root + 'dock.js?v=ryukyu-motion-20261205c'; sc.defer = true; document.head.appendChild(sc); })();
+  (function(){ const sc = document.createElement('script'); sc.src = root + 'dock.js?v=sametab-20261217a'; sc.defer = true; document.head.appendChild(sc); })();
   document.addEventListener('DOMContentLoaded', () => { header(); footer(); document.title = document.title.replace('{shop}', S.name || 'PingPongMaster'); });
 })();

@@ -20,10 +20,10 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
-<link rel="stylesheet" href="style.css?v=ryukyu-motion-20261205c">
-<link rel="stylesheet" href="home.css?v=ryukyu-motion-20261205c">
+<link rel="stylesheet" href="style.css?v=sametab-20261217a">
+<link rel="stylesheet" href="home.css?v=sametab-20261217a">
 <script src="config.js"></script>
-<script src="shop.js?v=ryukyu-motion-20261205c"></script>
+<script src="shop.js?v=sametab-20261217a"></script>
 </head>
 <body class="home">
 <main>
@@ -267,7 +267,7 @@
   </defs>
 </svg>
 
-<script src="fx.js?v=ryukyu-motion-20261205c" defer></script>
+<script src="fx.js?v=sametab-20261217a" defer></script>
 <script>
 (async()=>{
   const {esc,yen,products,CATS,S}=STORE;
@@ -279,7 +279,7 @@
   const show=list.slice(0,3);
   const soon=['document','video','app'].filter(c=>!list.some(p=>p.category===c)).slice(0,Math.max(0,3-show.length));
   document.getElementById('pick').innerHTML=show.map(p=>`<a class="card reveal tilt" href="item.html?id=${encodeURIComponent(p.id)}"><div class="img">${p.image?`<img src="${esc(p.image)}" alt="" loading="lazy">`:''}</div><div class="body"><span class="cat">${esc(CATS[p.category]||'')}</span><span class="t">${esc(p.title)}</span><span class="muted" style="font-size:13px">${esc(p.short||'')}</span><span class="p">${p.price?yen(p.price):'無料'}</span></div></a>`).concat(soon.map(c=>`<div class="card soon reveal"><div class="img">${esc(CATS[c])}</div><div class="body"><span class="t">準備中</span><span class="muted" style="font-size:13px">公開までもうしばらくお待ちください。</span></div></div>`)).join('');
-  if(S.learnUrl){const a=document.getElementById('learnOpen');if(a){a.href=S.learnUrl;a.target='_blank';a.rel='noopener';a.textContent='学習サイトへ ↗'}}
+  if(S.learnUrl){const a=document.getElementById('learnOpen');if(a){a.href=S.learnUrl;a.textContent='学習サイトへ →'}}
   document.getElementById('videoBox').innerHTML=S.youtubeUrl?`<p class="muted" style="margin:0 0 12px">プレー動画や技の解説をYouTubeで公開しています。</p><a class="btn pri" href="${esc(S.youtubeUrl)}" target="_blank" rel="noopener">YouTubeで見る</a>`:'<p class="muted" style="margin:0">動画は準備中です。</p>';
   document.getElementById('news').innerHTML=(S.news||[]).map(n=>{const inner=`<time datetime="${esc(n.date)}">${esc(String(n.date).replace(/-/g,'.'))}</time><span>${esc(n.title)}</span>`;return n.url?`<a href="${esc(n.url)}">${inner}</a>`:`<div>${inner}</div>`}).join('')||'<p class="muted">お知らせはまだありません。</p>';
   document.getElementById('contact').textContent=S.email?('メール：'+S.email):'お問い合わせ先は準備中です。';

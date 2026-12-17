@@ -213,7 +213,7 @@
   const panel = $('#whoPanel');
   function showWho(k, anim){
     const w = WHO[k]; if (!panel || !w) return;
-    panel.innerHTML = `<div class="who-lead"><div class="lv">${w.lv}</div><h3>${esc(w.h)}</h3><p>${esc(w.p)}</p></div><div class="who-links">${w.links.map(([u, s, b, d]) => `<a href="${esc(u)}"${/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ''}><small>${s}</small><b>${esc(b)}</b><span>${esc(d)}</span></a>`).join('')}</div>`;
+    panel.innerHTML = `<div class="who-lead"><div class="lv">${w.lv}</div><h3>${esc(w.h)}</h3><p>${esc(w.p)}</p></div><div class="who-links">${w.links.map(([u, s, b, d]) => `<a href="${esc(u)}"${/^https?:/.test(u) && u !== LEARN ? ' target="_blank" rel="noopener"' : ''}><small>${s}</small><b>${esc(b)}</b><span>${esc(d)}</span></a>`).join('')}</div>`;
     if (anim) { panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap'); }
   }
   const tabs = $$('.who-tabs [role=tab]');
@@ -230,7 +230,7 @@
   const STEP = ['はじめに', 'つぎに', 'もっと'];
   const mapIn = $('#whoMapIn');
   if (mapIn) {
-    const link = ([u, , b, d]) => `<a href="${esc(u)}"${/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ''}><b>${esc(b)}</b><span>${esc(d)}</span></a>`;
+    const link = ([u, , b, d]) => `<a href="${esc(u)}"${/^https?:/.test(u) && u !== LEARN ? ' target="_blank" rel="noopener"' : ''}><b>${esc(b)}</b><span>${esc(d)}</span></a>`;
     mapIn.innerHTML = `<table class="who-table"><caption class="sr">学年ごとのおすすめ早見表</caption>
       <thead><tr><th scope="col">学年</th>${STEP.map(x => `<th scope="col">${x}</th>`).join('')}</tr></thead>
       <tbody>${Object.keys(WHO).map(k => `<tr><th scope="row"><button type="button" data-pick="${k}">${WHO_NAME[k]}</button><small>${esc(WHO[k].h)}</small></th>${WHO[k].links.map((l, i) => `<td data-step="${STEP[i]}">${link(l)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
