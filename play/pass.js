@@ -57,10 +57,10 @@
       '<input type="text" id="ppmPassCode" placeholder="購入コード（ppm-game.から始まる文字）" autocomplete="off" autocapitalize="off">' +
       '<button class="btn" id="ppmPassGo" type="button">この端末で遊ぶ</button><div class="st" id="ppmPassSt"></div>' +
       '<p class="hint"><a href="' + root + 'restore.html" style="color:#8fe9ff">購入コードを忘れた方（再表示）</a></p></div>' +
-      '<details class="card"><summary style="cursor:pointer;font-weight:700">オーナー（販売者）の方</summary>' +
+      (/[?&]owner\b/.test(location.search) ? '<details class="card" open><summary style="cursor:pointer;font-weight:700">オーナー（販売者）の方</summary>' +
       '<p class="hint">Cloudflareに入れた合言葉（ADMIN_KEY_NEW、なければ ADMIN_KEY）を入れると、この端末が回数の制限なしになります。一度入れれば、次からは入力不要です。</p>' +
       '<input type="password" id="ppmPassOwnKey" placeholder="合言葉" autocomplete="off" autocapitalize="off">' +
-      '<button class="btn" id="ppmPassOwnGo" type="button">オーナーとして遊ぶ</button><div class="st" id="ppmPassOwnSt"></div></details>';
+      '<button class="btn" id="ppmPassOwnGo" type="button">オーナーとして遊ぶ</button><div class="st" id="ppmPassOwnSt"></div></details>' : '');
   }
 
   /* オーナー：合言葉からオーナー用コード（無制限・何台でも）を取り出して、この端末をパスにする */
@@ -93,7 +93,7 @@
     } else {
       var pp = passHref();
       h = '<h1>ゲームセンターのパスで遊べます</h1>' +
-        '<div class="card"><p>このゲームは、ゲームセンターのパス（買い切り）をお持ちの方が遊べます。PING PONG MASTER（無料で2回あり）と、ほかのゲームが遊び放題になります。今後ふえるゲームも、同じ購入コードで遊べます。</p><div class="price">¥500</div>' +
+        '<div class="card"><p>このゲームは、ゲームセンターのパス（買い切り）をお持ちの方が遊べます。PING PONG MASTER（無料で3回あり）と、ほかのゲームが遊び放題になります。今後ふえるゲームも、同じ購入コードで遊べます。</p><div class="price">¥500</div>' +
         (pp ? '<a class="btn" href="' + esc(pp) + '">購入する（カード決済）</a>' : '<button class="btn" disabled>準備中（まだ購入できません）</button>') +
         '<p class="hint">1つの購入コードで遊べるのは1台です。機種変更のときは、1回だけ新しい端末に移せます。デジタル商品のため、購入後の返品・キャンセルはできません（不具合で遊べない場合は返金します）。<a href="' + root + 'legal/tokushoho.html" style="color:#8fe9ff">特定商取引法に基づく表記</a>・<a href="' + root + 'legal/terms.html" style="color:#8fe9ff">利用規約</a></p></div>' + form();
     }

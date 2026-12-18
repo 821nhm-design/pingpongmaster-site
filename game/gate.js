@@ -1,11 +1,21 @@
-/* PING PONG MASTER 公開版：無料2回＋購入コードでフル版（1台まで・機種変更の引っ越し1回）＋オーナーは合言葉で無制限＋段位認定証 */
+/* PING PONG MASTER 公開版：無料3回（端末とお店の裏側の両方で数える）＋購入コードでフル版（1台まで・機種変更の引っ越し1回）＋段位認定証
+   オーナー用の入口は画面に出さない。game/?owner で開いたときだけ、購入画面に「オーナー（販売者）の方」が出る */
 (function(){
-  var FREE = 2, KEY = 'ppm-free-plays', LKEY = 'ppm-license', DKEY = 'ppm-device', PID = 'ppm-game';
+  var FREE = 3, KEY = 'ppm-free-plays', LKEY = 'ppm-license', DKEY = 'ppm-device', PID = 'ppm-game';
   var SITE = location.origin + '/';
   var product = null, upg = null, installEvt = null;
   fetch('../products.json', { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(l){ product = l.find(function(p){ return p.id === PID; }) || null; upg = l.find(function(p){ return p.id === 'ppm-upgrade'; }) || null; if (typeof SCREEN !== 'undefined' && SCREEN === 'title' && window.PPM_AFTER_TITLE) window.PPM_AFTER_TITLE(); }).catch(function(){});
   function lic(){ try { return JSON.parse(localStorage.getItem(LKEY) || 'null'); } catch(e){ return null; } }
-  function used(){ try { return +(localStorage.getItem(KEY) || 0); } catch(e){ return 0; } }
+  /* 無料プレイの回数：localStorage とクッキーの両方に入れ、多いほうを使う。お店の裏側の回数とも合わせる */
+  function cookieGet(k){ var m = document.cookie.match(new RegExp('(?:^|; )' + k + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : ''; }
+  function cookieSet(k, v){ try { document.cookie = k + '=' + encodeURIComponent(v) + '; max-age=157680000; path=/; samesite=lax'; } catch(e){} }
+  function used(){ var a = 0; try { a = +(localStorage.getItem(KEY) || 0) || 0; } catch(e){} return Math.min(FREE, Math.max(a, +(cookieGet(KEY) || 0) || 0)); }
+  function setUsed(n){ n = Math.min(FREE, Math.max(used(), n | 0)); try { localStorage.setItem(KEY, String(n)); } catch(e){} cookieSet(KEY, n); }
+  function serverFree(use){
+    return fetch('../api/free-play', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ device: device(), local: used(), use: !!use }) })
+      .then(function(r){ return r.json(); }).then(function(d){ if (d && d.ok && typeof d.used === 'number') setUsed(d.used); return d; }).catch(function(){ return null; });
+  }
+  var OWNER_UI = /[?&]owner\b/.test(location.search);
   function price(){ return product && product.price ? '¥' + Number(product.price).toLocaleString('ja-JP') : '¥500'; }
   function buyHref(){ if (!product || !product.paymentLink) return ''; var u = new URL(product.paymentLink); u.searchParams.set('client_reference_id', PID); return u.toString(); }
   /* ゲーム単体（300円）をお持ちの方が、あと200円でゲームセンターのパスと同じ内容にする購入リンク。購入コードを client_reference_id に付ける（. は使えないので _ に変える） */
@@ -17,17 +27,21 @@
   function device(){
     try {
       var d = localStorage.getItem(DKEY);
-      if (!d) { d = (crypto.randomUUID ? crypto.randomUUID() : (Date.now().toString(36) + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2))).replace(/[^A-Za-z0-9-]/g, ''); localStorage.setItem(DKEY, d); }
+      if (!d || !/^[A-Za-z0-9-]{16,64}$/.test(d)) d = cookieGet(DKEY);
+      if (!d || !/^[A-Za-z0-9-]{16,64}$/.test(d)) d = (crypto.randomUUID ? crypto.randomUUID() : (Date.now().toString(36) + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2))).replace(/[^A-Za-z0-9-]/g, '');
+      localStorage.setItem(DKEY, d); cookieSet(DKEY, d);
       return d;
     } catch(err){ return ''; }
   }
   window.PPM_DEVICE = device;
+  /* 開いたときに、お店の裏側の回数を読みこむ（端末の記録を消しても、ここで元の回数に戻る） */
+  if (!lic()) serverFree(false).then(function(){ if (typeof SCREEN !== 'undefined' && SCREEN === 'title') { var c = document.querySelector('#sheet .ppm-chip'); if (c) { c.remove(); window.PPM_AFTER_TITLE(); } } });
 
   window.PPM_GATE = function(){
     if (lic()) return true;
     var n = used();
     if (n < FREE) {
-      try { localStorage.setItem(KEY, String(n + 1)); } catch(err){}
+      setUsed(n + 1); serverFree(true);
       setTimeout(function(){ try { say('無料プレイ ' + (n + 1) + '回目（のこり' + (FREE - n - 1) + '回）。気に入ったら' + price() + 'でフル版に。', 'FREE PLAY'); } catch(err){} }, 1600);
       return true;
     }
@@ -39,22 +53,24 @@
   window.showPaywall = function(msg){
     var href = buyHref();
     show('paywall', '<button class="btn sm back" data-act="title">← メニュー</button>' +
-      '<div class="card"><h2>' + (msg ? e(msg) : '無料プレイは終わりました') + '</h2>' +
+      '<div class="card"><h2>' + (msg ? e(msg) : FREE + '回の無料体験、ありがとうございました！') + '</h2>' +
+      (msg ? '' : '<p style="margin:0;font-weight:700;line-height:1.7">ここから先は購入者限定です。購入後すぐに解放され、何回でもくり返し練習できます。</p>') +
       '<p class="hint">フル版（ゲームセンターのパス）にすると、練習・試合・大会・リーグ戦・ランキング挑戦がすべて、回数の制限なしで遊べます。ライジング道場・こすって回転をかける練習も、同じ購入コードで遊べます。買い切りなので、追加の料金はかかりません。</p>' +
       '<div style="text-align:center"><span class="chip on">発売記念価格</span></div>' +
       '<div class="big" style="color:var(--gold)">' + price() + '</div>' +
-      (href ? '<a class="btn pri" style="text-align:center;text-decoration:none" href="' + e(href) + '" target="_top">購入する（カード決済）</a>' : '<button class="btn pri" disabled>準備中（まだ購入できません）</button>') +
+      (href ? '<a class="btn pri" style="text-align:center;text-decoration:none" href="' + e(href) + '" target="_top">今すぐ購入する（カード決済）</a>' : '<button class="btn pri" disabled>準備中（まだ購入できません）</button>') +
+      '<button class="btn" type="button" id="ppmHave">購入済みの方はこちら</button>' +
       '<p class="hint">' + RULES + '</p>' +
       '<p class="hint">お支払いが終わると、購入完了ページで自動的にこの端末がフル版になります。デジタル商品のため、購入後の返品・キャンセルはできません（不具合で遊べない場合は返金します）。<a href="../legal/tokushoho.html" target="_top" style="color:var(--ao)">特定商取引法に基づく表記</a>・<a href="../legal/terms.html" target="_top" style="color:var(--ao)">利用規約</a></p></div>' +
-      '<div class="card"><h3>購入コードをお持ちの方（機種変更など）</h3><p class="hint">購入したときのメールアドレスと、購入コードを入れてください。</p>' +
+      '<div class="card" id="ppmHaveCard"><h3>購入済みの方（機種変更など）</h3><p class="hint">購入したときのメールアドレスと、購入コードを入れてください。</p>' +
       '<input type="text" inputmode="email" id="ppmMail" placeholder="購入時のメールアドレス" autocomplete="email" autocapitalize="off">' +
       '<input type="text" id="ppmCode" placeholder="購入コード（ppm-game.から始まる文字）" autocomplete="off">' +
       '<div class="row"><button class="btn pri" id="ppmVerify">この端末で遊ぶ</button></div><div class="status" id="ppmSt" style="line-height:1.6"></div>' +
       '<p class="hint"><a href="../restore.html" target="_top" style="color:var(--ao)">購入コードを忘れた方（再表示）</a></p></div>' +
-      '<details class="card"><summary style="cursor:pointer;font-weight:700">オーナー（販売者）の方</summary>' +
+      (OWNER_UI ? '<details class="card" open><summary style="cursor:pointer;font-weight:700">オーナー（販売者）の方</summary>' +
       '<p class="hint">Cloudflareに入れた合言葉（ADMIN_KEY_NEW、なければ ADMIN_KEY）を入れると、この端末が回数の制限なしになります。一度入れれば、次からは入力不要です。</p>' +
       '<input type="password" id="ppmOwnKey" placeholder="合言葉" autocomplete="off" autocapitalize="off">' +
-      '<div class="row"><button class="btn pri" id="ppmOwnGo">オーナーとして遊ぶ</button></div><div class="status" id="ppmOwnSt" style="line-height:1.6"></div></details>');
+      '<div class="row"><button class="btn pri" id="ppmOwnGo">オーナーとして遊ぶ</button></div><div class="status" id="ppmOwnSt" style="line-height:1.6"></div></details>' : ''));
   };
 
   /* オーナー：合言葉からオーナー用コード（無制限・何台でも）を取り出して、この端末をフル版にする */
@@ -94,9 +110,10 @@
   }
 
   document.addEventListener('click', function(ev){
-    var b = ev.target.closest && ev.target.closest('#ppmVerify, #ppmOwnGo, [data-act="paywall"], [data-act="cert"], [data-act="upgrade"]');
+    var b = ev.target.closest && ev.target.closest('#ppmVerify, #ppmOwnGo, #ppmHave, [data-act="paywall"], [data-act="cert"], [data-act="upgrade"]');
     if (!b) return;
     if (b.id === 'ppmOwnGo') { ownerUnlock(); return; }
+    if (b.id === 'ppmHave') { var hc = document.getElementById('ppmHaveCard'); if (hc) { hc.scrollIntoView({ behavior: 'smooth', block: 'start' }); var m = document.getElementById('ppmMail'); if (m) setTimeout(function(){ m.focus(); }, 400); } return; }
     if (b.dataset.act === 'upgrade') { showUpgrade(); return; }
     if (b.dataset.act === 'paywall') { showPaywall('フル版にする'); return; }
     if (b.dataset.act === 'cert') { showCert(); return; }
