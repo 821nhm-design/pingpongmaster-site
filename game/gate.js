@@ -1,4 +1,4 @@
-/* PING PONG MASTER 公開版：無料2回＋購入コードでフル版（1台まで・機種変更の引っ越し1回）＋段位認定証 */
+/* PING PONG MASTER 公開版：無料2回＋購入コードでフル版（1台まで・機種変更の引っ越し1回）＋オーナーは合言葉で無制限＋段位認定証 */
 (function(){
   var FREE = 2, KEY = 'ppm-free-plays', LKEY = 'ppm-license', DKEY = 'ppm-device', PID = 'ppm-game';
   var SITE = location.origin + '/';
@@ -50,17 +50,33 @@
       '<input type="text" inputmode="email" id="ppmMail" placeholder="購入時のメールアドレス" autocomplete="email" autocapitalize="off">' +
       '<input type="text" id="ppmCode" placeholder="購入コード（ppm-game.から始まる文字）" autocomplete="off">' +
       '<div class="row"><button class="btn pri" id="ppmVerify">この端末で遊ぶ</button></div><div class="status" id="ppmSt" style="line-height:1.6"></div>' +
-      '<p class="hint"><a href="../restore.html" target="_top" style="color:var(--ao)">購入コードを忘れた方（再表示）</a></p></div>');
+      '<p class="hint"><a href="../restore.html" target="_top" style="color:var(--ao)">購入コードを忘れた方（再表示）</a></p></div>' +
+      '<details class="card"><summary style="cursor:pointer;font-weight:700">オーナー（販売者）の方</summary>' +
+      '<p class="hint">Cloudflareに入れた合言葉（ADMIN_KEY_NEW、なければ ADMIN_KEY）を入れると、この端末が回数の制限なしになります。一度入れれば、次からは入力不要です。</p>' +
+      '<input type="password" id="ppmOwnKey" placeholder="合言葉" autocomplete="off" autocapitalize="off">' +
+      '<div class="row"><button class="btn pri" id="ppmOwnGo">オーナーとして遊ぶ</button></div><div class="status" id="ppmOwnSt" style="line-height:1.6"></div></details>');
   };
 
+  /* オーナー：合言葉からオーナー用コード（無制限・何台でも）を取り出して、この端末をフル版にする */
+  function ownerUnlock(){
+    var k = (document.getElementById('ppmOwnKey').value || '').trim(), st = document.getElementById('ppmOwnSt');
+    if (!k) { st.textContent = '合言葉を入力してください。'; return; }
+    st.textContent = '確認しています…';
+    fetch('../api/owner-code', { method: 'POST', headers: { 'x-admin-key': k } }).then(function(r){ return r.json(); }).then(function(d){
+      var c = d && d.ok && (d.codes || []).filter(function(x){ return x.pid === PID; })[0];
+      if (!c) { st.textContent = d && d.reason === 'auth' ? '合言葉が違います。' : 'オーナー用コードを出せませんでした。'; return; }
+      return activate(c.code, '', false).then(function(x){ handle(x, c.code, '', st); });
+    }).catch(function(){ st.textContent = '通信できませんでした。ネットにつないでもう一度お試しください。'; });
+  }
+
   var OK_PIDS = [PID, 'ppm-solo']; /* ゲームセンターのパスと、ゲーム単体のどちらでも遊べる */
-  function saveLic(code, pid){ try { localStorage.setItem(LKEY, JSON.stringify({ code: code, pid: pid || PID, at: Date.now() })); } catch(err){} }
+  function saveLic(code, pid, owner){ try { localStorage.setItem(LKEY, JSON.stringify({ code: code, pid: pid || PID, owner: !!owner, at: Date.now() })); } catch(err){} }
   function activate(code, mail, confirmMove){
     return fetch('../api/activate', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code: code, email: mail, device: device(), confirmMove: !!confirmMove }) }).then(function(r){ return r.json(); });
   }
   function handle(d, code, mail, st){
     if (d && d.ok && OK_PIDS.indexOf(d.pid) !== -1) {
-      saveLic(code, d.pid);
+      saveLic(code, d.pid, d.owner);
       st.innerHTML = d.owner ? 'オーナー用コードです。この端末で、何回でも遊べます！' : d.moved ? 'この端末に引っ越しました。前の端末では遊べなくなりました。<br>引っ越しは、これで使い終わりました。' : 'この端末がフル版になりました！';
       setTimeout(showTitle, d.moved ? 2600 : 900);
       return;
@@ -78,8 +94,9 @@
   }
 
   document.addEventListener('click', function(ev){
-    var b = ev.target.closest && ev.target.closest('#ppmVerify, [data-act="paywall"], [data-act="cert"], [data-act="upgrade"]');
+    var b = ev.target.closest && ev.target.closest('#ppmVerify, #ppmOwnGo, [data-act="paywall"], [data-act="cert"], [data-act="upgrade"]');
     if (!b) return;
+    if (b.id === 'ppmOwnGo') { ownerUnlock(); return; }
     if (b.dataset.act === 'upgrade') { showUpgrade(); return; }
     if (b.dataset.act === 'paywall') { showPaywall('フル版にする'); return; }
     if (b.dataset.act === 'cert') { showCert(); return; }
@@ -107,7 +124,7 @@
     var d = document.createElement('div'); d.className = 'ppm-chip'; d.style.cssText = 'margin-top:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center';
     var back = '<a class="btn sm" href="../index.html" target="_top" style="text-decoration:none">サイトへ戻る</a>';
     if (lic() && lic().pid === 'ppm-solo') d.innerHTML = '<span class="chip on">ゲーム単体</span><button class="btn sm pri" data-act="upgrade">あと200円で全部ひらく</button>' + back;
-    else if (lic()) d.innerHTML = '<span class="chip on">フル版</span>' + back;
+    else if (lic()) d.innerHTML = '<span class="chip on">' + (lic().owner ? 'オーナー（無制限）' : 'フル版') + '</span>' + back;
     else d.innerHTML = '<span class="chip">無料プレイ のこり' + Math.max(0, FREE - used()) + '回</span><button class="btn sm pri" data-act="paywall">フル版にする ' + price() + '</button>' + back;
     brand.appendChild(d);
   };
