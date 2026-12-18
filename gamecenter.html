@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ゲームセンター｜PingPongMaster</title>
-<meta name="description" content="ネオンの卓球ゲーム「PING PONG MASTER」が遊べるゲームセンター。無料で2回遊べて、気に入ったら500円（買い切り）で遊び放題。スマホ・iPad・パソコンで遊べます。">
+<meta name="description" content="ネオンの卓球ゲーム「PING PONG MASTER」が遊べるゲームセンター。無料で3回遊べて、気に入ったら500円（買い切り）で遊び放題。スマホ・iPad・パソコンで遊べます。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ゲームセンター｜PingPongMaster">
-<meta property="og:description" content="ネオンの卓球台で世界の選手と勝負！無料で2回遊べて、500円（買い切り）で遊び放題。">
+<meta property="og:description" content="ネオンの卓球台で世界の選手と勝負！無料で3回遊べて、500円（買い切り）で遊び放題。">
 <meta property="og:image" content="https://pingpongmaster-site.pages.dev/assets/ppm-cover-title.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#070b22">
@@ -27,10 +27,10 @@
         <h1 class="neon-sign">ゲームセンター</h1>
         <p class="lead">ネオンの卓球台で、世界の選手と勝負。琉球ビーチで技をみがいて、試合・大会・リーグ戦へ。スマホ・iPad・パソコンで遊べます。</p>
         <div class="gc-price"><span class="chip on">発売記念価格</span><span class="price" id="price">¥500<small>税込・買い切りで遊び放題</small></span></div>
-        <div class="row" id="cta"><a class="btn pri big" href="game/">無料で遊ぶ（2回まで）</a><span id="buyHere"></span></div>
+        <div class="row" id="cta"><a class="btn pri big" href="game/">無料で遊ぶ（3回まで）</a><span id="buyHere"></span></div>
         <div class="gc-banner" id="owned" hidden style="margin-top:14px">購入ずみです。この端末では、遊び放題です。</div>
         <div class="gc-banner" id="soloUp" hidden style="margin-top:14px"></div>
-        <p class="muted" style="font-size:13px;margin:12px 0 0">ログインは不要です。PING PONG MASTERは、無料の2回が終わったら、500円のパスで続きが遊べます。パスで、下の3本が遊び放題になります。</p>
+        <p class="muted" style="font-size:13px;margin:12px 0 0">ログインは不要です。PING PONG MASTERは、無料の3回が終わったら、500円のパスで続きが遊べます。パスで、下の3本が遊び放題になります。</p>
       </div>
     </section>
   </div>
@@ -199,7 +199,7 @@
       <div class="eyebrow">PRICE &amp; PURCHASE</div>
       <h2>料金・購入について</h2>
       <div class="steps">
-        <div><b>1</b><h3>まず無料で2回</h3><p class="muted" style="margin:6px 0 0">登録もログインもなしで、すぐ遊べます。</p></div>
+        <div><b>1</b><h3>まず無料で3回</h3><p class="muted" style="margin:6px 0 0">登録もログインもなしで、すぐ遊べます。</p></div>
         <div><b>2</b><h3>500円で3本あそび放題</h3><p class="muted" style="margin:6px 0 0">PING PONG MASTER・ライジング道場・こすって回転をかける練習。今後ふえるゲームも、同じ購入コードで遊べます。カード決済（Stripe）。買い切りで、追加の料金はありません。</p></div>
         <div><b>3</b><h3>1台で使えます</h3><p class="muted" style="margin:6px 0 0">1つの購入コードで遊べるのは1台。機種変更のときは、1回だけ新しい端末に移せます。</p></div>
       </div>
@@ -284,7 +284,7 @@
   document.getElementById('buyHere').innerHTML=buy?`<a class="btn big" href="${esc(buy)}">購入する（カード決済）</a>`:'<button class="btn big" disabled>購入は準備中です</button>';
   try{const l=JSON.parse(localStorage.getItem('ppm-license')||'null');if(l&&l.pid==='ppm-game'){document.getElementById('owned').hidden=false;document.getElementById('buyHere').innerHTML=''}else if(l&&l.pid==='ppm-solo'){const up=STORE.upgradeUrl(list);const b=document.getElementById('soloUp');b.hidden=false;document.getElementById('buyHere').innerHTML='';b.innerHTML='ゲーム単体（300円）をお持ちです。あと200円で、ゲームセンターのパスと同じ内容になり、ライジング道場・こすって回転をかける練習も遊べます。'+(up?` <a class="btn" href="${esc(up)}">あと200円で全部ひらく</a>`:'')}}catch(e){}
   const base=location.origin+location.pathname.replace(/[^/]*$/,'');
-  document.getElementById('share').innerHTML=shareHtml(base+'gamecenter.html','ネオンの卓球ゲームが遊べる「ゲームセンター」！無料で2回遊べるよ🏓');
+  document.getElementById('share').innerHTML=shareHtml(base+'gamecenter.html','ネオンの卓球ゲームが遊べる「ゲームセンター」！無料で3回遊べるよ🏓');
   if(S.learnUrl){const a=document.getElementById('learnOpen');a.href=S.learnUrl;a.hidden=false}
 })();
 </script>

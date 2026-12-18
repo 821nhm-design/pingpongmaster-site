@@ -304,6 +304,25 @@ async function rankApi(request, env) {
   return json({ ok: true, improved, rank: at < 0 ? null : at + 1, entries: rankPublic(rec.e, id) });
 }
 
+/* 無料プレイの回数：端末の記録を消しても戻らないように、お店の裏側（KV）でも数える。
+   端末ID と「接続元＋ブラウザ」の2つの目印で数え、多いほうを使う（ログインなしで、できるだけ戻らないようにする） */
+const FREE_PLAYS = 3;
+async function freePlayApi(request, env) {
+  if (request.method !== 'POST') return json({ ok: false }, 405);
+  if (!env.STORE_KV) return json({ ok: false, reason: 'no_kv' });
+  let b = {}; try { b = await request.json(); } catch (e) {}
+  const dev = goodDevice(b.device) ? 'fp:d:' + b.device : '';
+  const ip = request.headers.get('CF-Connecting-IP') || '';
+  const net = ip ? 'fp:n:' + await sha16(ip + '|' + (request.headers.get('user-agent') || '')) : '';
+  const keys = [dev, net].filter(Boolean);
+  let used = Math.min(FREE_PLAYS, Math.max(0, Number(b.local) || 0));
+  for (const k of keys) { const v = await kvGet(env, k); if (v && v.n > used) used = Math.min(FREE_PLAYS, v.n); }
+  let allowed = null;
+  if (b.use) { allowed = used < FREE_PLAYS; if (allowed) used += 1; }
+  for (const k of keys) { const v = await kvGet(env, k); if (!v || v.n < used) await kvPut(env, k, { n: used, at: new Date().toISOString() }); }
+  return json({ ok: true, used, free: FREE_PLAYS, left: Math.max(0, FREE_PLAYS - used), allowed });
+}
+
 const handler = {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -316,6 +335,7 @@ const handler = {
     }
     // ゲームのランキング（購入まわりの設定がなくても動く）
     if (url.pathname === '/api/rank') return rankApi(request, env);
+    if (url.pathname === '/api/free-play') return freePlayApi(request, env);
     if (!stripeKey(env) || !env.LICENSE_SECRET) return json({ ok: false, reason: 'not_configured' }, 503);
     const later = p => { if (ctx && ctx.waitUntil) ctx.waitUntil(p); else return p; };
     try {
