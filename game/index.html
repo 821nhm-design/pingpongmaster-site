@@ -16,7 +16,7 @@
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}</style>
 </head>
 <body>
-<title>PING PONG MASTER</title>
+<title>PING PONG MASTER NEO</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
 <style>
@@ -841,7 +841,7 @@ function drawArena(){
   // LED board
   const bh=Math.max(14,H*.025);c.fillStyle='#0b1030';c.fillRect(0,fl-bh,W,bh);
   c.save();c.beginPath();c.rect(0,fl-bh,W,bh);c.clip();c.font=`700 ${Math.round(bh*.62)}px "Chakra Petch",sans-serif`;c.textBaseline='middle';
-  const txt='PING PONG MASTER  ·  RYUKYU OPEN  ·  賞金総額 ¥3,000,000  ·  ';const tw=c.measureText(txt).width;const off=(GS.time*40)%tw;
+  const txt='PING PONG MASTER NEO  ·  RYUKYU OPEN  ·  賞金総額 ¥3,000,000  ·  ';const tw=c.measureText(txt).width;const off=(GS.time*40)%tw;
   for(let x=-off;x<W;x+=tw){const g=c.createLinearGradient(x,0,x+tw,0);g.addColorStop(0,'#4ff0e6');g.addColorStop(.5,'#ff5fa2');g.addColorStop(1,'#ffd25e');c.fillStyle=g;c.fillText(txt,x,fl-bh/2)}c.restore();
   // floor grid
   c.fillStyle='#0c0824';c.fillRect(0,fl,W,H-fl);
@@ -1011,7 +1011,7 @@ function meCard(){
 }
 function showTitle(){
   if(GS.mode!=='demo')startDemo();exitGame();
-  show('title',`<div class="brand"><div class="eyebrow">RYUKYU NEON TABLE TENNIS</div><h1>PING PONG<br>MASTER</h1><p>蒼と紅のラリー</p></div>
+  show('title',`<div class="brand"><div class="eyebrow">RYUKYU NEON TABLE TENNIS</div><h1>PING PONG<br>MASTER NEO</h1><p>蒼と紅のラリー</p></div>
   ${PROF.created?meCard():`<div class="card"><h2>ようこそ</h2><p class="hint">まずは自分の選手を作りましょう。国（チーム）・プレースタイル・ジャケット・髪型・体型を選べます。</p><button class="btn pri" data-act="editor">選手をつくる</button></div>`}
   <div class="menu">
     <button class="mbtn sea" data-act="practice"><small>PRACTICE</small><b>練習</b><span>琉球ビーチで打ち方の練習。10級〜1級</span></button>
@@ -1135,7 +1135,7 @@ let deviceKind=function(){const ua=navigator.userAgent||'';if(/iPad/.test(ua)||(
 function showInstall(){
   const k=deviceKind();
   const steps={
-    ipad:['下の「リンクをコピー」を押します。','Safariを開き、アドレス欄に貼り付けて開きます（Claudeアプリの中からはホーム画面に追加できません）。','画面右上の共有ボタン（四角から上向きの矢印）を押します。','「ホーム画面に追加」を選び、名前を「PING PONG MASTER」にして「追加」を押します。','ホーム画面のアイコンから起動します。初めての時はClaudeにサインインしてください。'],
+    ipad:['下の「リンクをコピー」を押します。','Safariを開き、アドレス欄に貼り付けて開きます（Claudeアプリの中からはホーム画面に追加できません）。','画面右上の共有ボタン（四角から上向きの矢印）を押します。','「ホーム画面に追加」を選び、名前を「PING PONG MASTER NEO」にして「追加」を押します。','ホーム画面のアイコンから起動します。初めての時はClaudeにサインインしてください。'],
     iphone:['下の「リンクをコピー」を押します。','Safariを開き、アドレス欄に貼り付けて開きます（Claudeアプリの中からはホーム画面に追加できません）。','画面下の共有ボタン（四角から上向きの矢印）を押します。','「ホーム画面に追加」を選び、「追加」を押します。','ホーム画面のアイコンから起動します。初めての時はClaudeにサインインしてください。'],
     android:['下の「リンクをコピー」を押します。','Chromeを開き、アドレス欄に貼り付けて開きます。','右上の︙メニューを押します。','「ホーム画面に追加」を選び、「追加」を押します。','ホーム画面のアイコンから起動します。'],
     pc:['下の「リンクをコピー」を押します。','ChromeかEdgeでリンクを開きます。','ブックマークに追加するか、︙メニューの「保存して共有」→「ショートカットを作成」で、デスクトップにアイコンを作れます。MacのSafariなら「ファイル」→「Dockに追加」。','アイコンから起動します。初めての時はClaudeにサインインしてください。']

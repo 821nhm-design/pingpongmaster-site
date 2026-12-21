@@ -1,4 +1,4 @@
-/* PING PONG MASTER 公開版：無料3回（端末とお店の裏側の両方で数える）＋購入コードでフル版（1台まで・機種変更の引っ越し1回）＋段位認定証
+/* PING PONG MASTER NEO 公開版：無料3回（端末とお店の裏側の両方で数える）＋購入コードでフル版（1台まで・機種変更の引っ越し1回）＋段位認定証
    オーナー用の入口は画面に出さない。game/?owner で開いたときだけ、購入画面に「オーナー（販売者）の方」が出る */
 (function(){
   var FREE = 3, KEY = 'ppm-free-plays', LKEY = 'ppm-license', DKEY = 'ppm-device', PID = 'ppm-game';
@@ -61,7 +61,7 @@
       (href ? '<a class="btn pri" style="text-align:center;text-decoration:none" href="' + e(href) + '" target="_top">今すぐ購入する（カード決済）</a>' : '<button class="btn pri" disabled>準備中（まだ購入できません）</button>') +
       '<button class="btn" type="button" id="ppmHave">購入済みの方はこちら</button>' +
       '<p class="hint">' + RULES + '</p>' +
-      '<p class="hint">お支払いが終わると、購入完了ページで自動的にこの端末がフル版になります。デジタル商品のため、購入後の返品・キャンセルはできません（不具合で遊べない場合は返金します）。<a href="../legal/tokushoho.html" target="_top" style="color:var(--ao)">特定商取引法に基づく表記</a>・<a href="../legal/terms.html" target="_top" style="color:var(--ao)">利用規約</a></p></div>' +
+      '<p class="hint">お支払いが終わると、購入完了ページで自動的にこの端末がフル版になります。デジタル商品のため、購入後の返品・キャンセルはできません（不具合で遊べない場合は、ご購入日から7日以内にお問い合わせください。確認のうえ返金します）。<a href="../legal/tokushoho.html" target="_top" style="color:var(--ao)">特定商取引法に基づく表記</a>・<a href="../legal/terms.html" target="_top" style="color:var(--ao)">利用規約</a></p></div>' +
       '<div class="card" id="ppmHaveCard"><h3>購入済みの方（機種変更など）</h3><p class="hint">購入したときのメールアドレスと、購入コードを入れてください。</p>' +
       '<input type="text" inputmode="email" id="ppmMail" placeholder="購入時のメールアドレス" autocomplete="email" autocapitalize="off">' +
       '<input type="text" id="ppmCode" placeholder="購入コード（ppm-game.から始まる文字）" autocomplete="off">' +
@@ -130,10 +130,10 @@
     var href = upgradeHref();
     show('upgrade', '<button class="btn sm back" data-act="title">← メニュー</button>' +
       '<div class="card"><h2>あと200円で、全部ひらく</h2>' +
-      '<p class="hint">いまは「ゲーム単体（300円）」で、PING PONG MASTER を遊べます。あと200円（合計500円）で、ゲームセンターのパスと同じ内容になります。ライジング道場・こすって回転をかける練習のほか、今後ふえるゲームも遊べます。</p>' +
+      '<p class="hint">いまは「ゲーム単体（300円）」で、PING PONG MASTER NEO を遊べます。あと200円（合計500円）で、ゲームセンターのパスと同じ内容になります。ライジング道場・こすって回転をかける練習のほか、今後ふえるゲームも遊べます。</p>' +
       '<div class="big" style="color:var(--gold)">＋¥200</div>' +
       (href ? '<a class="btn pri" style="text-align:center;text-decoration:none" href="' + e(href) + '" target="_top">あと200円で全部ひらく（カード決済）</a>' : '<button class="btn pri" disabled>準備中（まだ購入できません）</button>') +
-      '<p class="hint">お支払いが終わると、購入完了ページで新しい購入コードが出て、この端末がゲームセンターのパスになります。デジタル商品のため、購入後の返品・キャンセルはできません（不具合で遊べない場合は返金します）。<a href="../legal/tokushoho.html" target="_top" style="color:var(--ao)">特定商取引法に基づく表記</a>・<a href="../legal/terms.html" target="_top" style="color:var(--ao)">利用規約</a></p></div>');
+      '<p class="hint">お支払いが終わると、購入完了ページで新しい購入コードが出て、この端末がゲームセンターのパスになります。デジタル商品のため、購入後の返品・キャンセルはできません（不具合で遊べない場合は、ご購入日から7日以内にお問い合わせください。確認のうえ返金します）。<a href="../legal/tokushoho.html" target="_top" style="color:var(--ao)">特定商取引法に基づく表記</a>・<a href="../legal/terms.html" target="_top" style="color:var(--ao)">利用規約</a></p></div>');
   }
 
   window.PPM_AFTER_TITLE = function(){
@@ -175,7 +175,7 @@
     rr(c, 60, 60, 960, 1230, 36); c.lineWidth = 6; c.strokeStyle = '#2fd9cf'; c.stroke();
     rr(c, 82, 82, 916, 1186, 26); c.lineWidth = 2; c.strokeStyle = 'rgba(255,209,102,.7)'; c.stroke();
     c.textAlign = 'center'; c.textBaseline = 'alphabetic';
-    c.fillStyle = '#2fd9cf'; c.font = '700 40px "Chakra Petch", sans-serif'; c.fillText('PING PONG MASTER', 540, 170);
+    c.fillStyle = '#2fd9cf'; c.font = '700 40px "Chakra Petch", sans-serif'; c.fillText('PING PONG MASTER NEO', 540, 170);
     c.fillStyle = '#ffffff'; c.font = '900 92px "Dela Gothic One", "Zen Kaku Gothic New", sans-serif'; c.fillText('段位認定証', 540, 290);
     nopi(c, 540, 520, 1.25);
     c.fillStyle = '#ffd166'; c.font = '900 170px "Dela Gothic One", "Zen Kaku Gothic New", sans-serif'; c.fillText(lv + '級', 540, 830);
@@ -183,12 +183,12 @@
     c.font = '900 64px "Zen Kaku Gothic New", sans-serif'; c.fillText(String(name).slice(0, 14) + ' 殿', 540, 1010);
     c.fillStyle = 'rgba(255,255,255,.85)'; c.font = '500 30px "Zen Kaku Gothic New", sans-serif'; c.fillText('琉球ビーチ練習場にて、上記の級に合格したことを', 540, 1066); c.fillText('認定します', 540, 1106);
     var dt = new Date(); c.fillText(dt.getFullYear() + '年' + (dt.getMonth() + 1) + '月' + dt.getDate() + '日', 540, 1156);
-    c.fillStyle = '#2fd9cf'; c.font = '700 34px "Chakra Petch", sans-serif'; c.fillText('#ピンポンマスター挑戦　' + location.host, 540, 1230);
+    c.fillStyle = '#2fd9cf'; c.font = '700 34px "Chakra Petch", sans-serif'; c.fillText('#ピンポンマスターNEO挑戦　' + location.host, 540, 1230);
     return { canvas: cv, lv: lv, drill: drill, name: name };
   }
   function showCert(){
     var C = makeCert(); var url = C.canvas.toDataURL('image/png');
-    var text = 'PING PONG MASTER で「' + C.drill + '」' + C.lv + '級に合格！ あなたは何級？ #ピンポンマスター挑戦';
+    var text = 'PING PONG MASTER NEO で「' + C.drill + '」' + C.lv + '級に合格！ あなたは何級？ #ピンポンマスターNEO挑戦';
     var su = encodeURIComponent(SITE + 'game/'), st = encodeURIComponent(text);
     show('cert', '<button class="btn sm back" data-act="title">← メニュー</button>' +
       '<div class="card" style="align-items:center"><h2>段位認定証</h2><img src="' + url + '" alt="段位認定証" style="width:100%;max-width:380px;border-radius:14px;display:block;margin:0 auto">' +
