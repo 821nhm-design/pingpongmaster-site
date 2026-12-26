@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>お問い合わせ | {shop}</title>
+<meta name="theme-color" content="#070b22">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="../style.css?v=ryukyu-motion-20261205c">
+<script src="../config.js"></script>
+<script src="../shop.js?v=ryukyu-motion-20261205c"></script>
+<style>
+.ct{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:6px 0 8px}
+.ct .mail{font-size:clamp(18px,5vw,24px);font-weight:900;word-break:break-all;margin:6px 0 14px}
+.ct .row{display:flex;flex-wrap:wrap;gap:10px}
+.ct .btn{min-height:48px}
+.doc ol{padding-left:1.4em}
+.doc details{border-bottom:1px solid var(--line);padding:12px 0}
+.doc summary{cursor:pointer;font-weight:700;min-height:32px}
+</style>
+</head>
+<body>
+<main class="wrap doc">
+<h1>お問い合わせ</h1>
+<div class="ct">
+<p style="margin:0">ご質問・不具合のご連絡・返金のご相談は、メールで受け付けています。</p>
+<p class="mail" data-v="email"></p>
+<div class="row">
+<a class="btn pri" id="mailBtn" href="#">メールを書く</a>
+<button class="btn" id="copyBtn" type="button">アドレスをコピー</button>
+</div>
+<p class="note" id="copyMsg" aria-live="polite" style="margin:10px 0 0">受付時間：<span data-v="hours"></span></p>
+</div>
+
+<h2>メールに書いていただくこと</h2>
+<ol>
+<li>お名前</li>
+<li>買った商品の名前と、買った日</li>
+<li>購入コード（不具合・返金のときだけ）</li>
+<li>使っている端末（例：iPad、iPhone、パソコン）と、困っていること</li>
+</ol>
+<p class="note">パスワードやカード番号は、メールに書かないでください。</p>
+
+<h2>よくあるご質問</h2>
+<details><summary>返金はできますか？</summary><p>不具合でご利用いただけない場合に限り、ご購入日から7日以内にメールでご連絡ください。内容を確認のうえ、返金いたします。それ以外の理由での返品・キャンセルはお受けしておりません。</p></details>
+<details><summary>機種変更したら、どうなりますか？</summary><p>1つの購入コードは1台で使えます。機種変更のときは、1回だけ新しい端末に移せます。</p></details>
+<details><summary>住所と電話番号を知りたいです</summary><p>メールでご請求いただければ、遅滞なくお知らせします。</p></details>
+
+<p class="note" style="margin-top:20px"><a href="tokushoho.html">特定商取引法に基づく表記</a>・<a href="privacy.html">プライバシーポリシー</a></p>
+<p class="note">最終更新：<span data-v="legalUpdated"></span></p>
+<script>
+document.querySelectorAll("[data-v]").forEach(el=>{const v=(window.SHOP||{})[el.dataset.v];if(v){el.textContent=v}else{el.textContent="【未設定：管理画面の「お店の設定」で入力してください】";el.classList.add("empty")}});
+(function(){
+  var S=window.SHOP||{}, mail=S.email||"";
+  var a=document.getElementById("mailBtn"), b=document.getElementById("copyBtn"), m=document.getElementById("copyMsg");
+  if(!mail){a.style.display="none";b.style.display="none";return;}
+  a.href="mailto:"+mail+"?subject="+encodeURIComponent((S.name||"")+" お問い合わせ");
+  b.addEventListener("click",function(){
+    var done=function(){m.textContent="アドレスをコピーしました。";};
+    var fail=function(){m.textContent="コピーできませんでした。上のアドレスを長押ししてコピーしてください。";};
+    try{navigator.clipboard.writeText(mail).then(done,fail);}catch(e){fail();}
+  });
+})();
+</script></main></body></html>

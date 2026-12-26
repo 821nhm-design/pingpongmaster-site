@@ -57,7 +57,7 @@
     const soc = [['youtubeUrl','YouTube'],['xUrl','X'],['instagramUrl','Instagram'],['lineUrl','LINE']].filter(([k]) => S[k]);
     const f = document.createElement('footer'); f.className = 'site';
     f.innerHTML = `<div class="wrap"><div style="display:flex;flex-direction:column;gap:6px"><span>© ${new Date().getFullYear()} ${esc(S.seller || S.name || '')}${S.email ? '　お問い合わせ：' + esc(S.email) : ''}</span>${soc.length ? `<span class="social">${soc.map(([k,t]) => `<a href="${esc(S[k])}" target="_blank" rel="noopener">${t}</a>`).join('')}</span>` : ''}</div>
-      <nav aria-label="規約"><a href="${root}legal/tokushoho.html">特定商取引法に基づく表記</a><a href="${root}legal/privacy.html">プライバシーポリシー</a><a href="${root}legal/terms.html">利用規約</a></nav></div>`;
+      <nav aria-label="規約"><a href="${root}legal/tokushoho.html">特定商取引法に基づく表記</a><a href="${root}legal/privacy.html">プライバシーポリシー</a><a href="${root}legal/terms.html">利用規約</a><a href="${root}legal/contact.html">お問い合わせ</a></nav></div>`;
     document.body.append(f);
   }
   /* シェア（友だち・SNS）：X・LINE・Facebook・リンクのコピー・端末の共有メニュー */

@@ -20,17 +20,26 @@
 <tr><th>所在地</th><td data-v="addressNote"></td></tr>
 <tr><th>電話番号</th><td data-v="phoneNote"></td></tr>
 <tr><th>メールアドレス</th><td data-v="email"></td></tr>
-<tr><th>販売価格</th><td>各商品ページに表示しています（消費税込み）。</td></tr>
+<tr><th>お問い合わせ受付時間</th><td data-v="hours"></td></tr>
+<tr><th>販売価格</th><td>
+<table class="tbl" style="font-size:inherit">
+<tr><td style="padding:4px 0;border:0;width:auto">PING PONG MASTER 学習サイト（全部ひらくパス）</td><td style="padding:4px 0;border:0;text-align:right;white-space:nowrap">1,000円</td></tr>
+<tr><td style="padding:4px 0;border:0;width:auto">PING PONG MASTER ゲームセンター（遊び放題パス）</td><td style="padding:4px 0;border:0;text-align:right;white-space:nowrap">500円</td></tr>
+<tr><td style="padding:4px 0;border:0;width:auto">PING PONG MASTER（ゲーム単体）</td><td style="padding:4px 0;border:0;text-align:right;white-space:nowrap">300円</td></tr>
+<tr><td style="padding:4px 0;border:0;width:auto">PING PONG MASTER 追加分（ゲーム単体から500円版へ）</td><td style="padding:4px 0;border:0;text-align:right;white-space:nowrap">200円</td></tr>
+</table>
+すべて消費税込みの価格です。各商品ページにも表示しています。</td></tr>
 <tr><th>商品代金以外の必要料金</th><td>インターネット接続料金・通信料金はお客様のご負担となります。</td></tr>
-<tr><th>お支払い方法</th><td>クレジットカード（決済サービスStripeを利用します）。</td></tr>
-<tr><th>お支払い時期</th><td>ご注文の手続きが完了した時点でお支払いが確定します。</td></tr>
-<tr><th>商品の引渡時期</th><td>お支払い完了後、すぐに表示される購入完了ページからご利用いただけます。</td></tr>
-<tr><th>返品・キャンセル</th><td>デジタルコンテンツの性質上、お支払い完了後の返品・キャンセルはお受けしておりません。ただし、商品に不具合があり、当方の対応でも解決できない場合は、ご購入代金を全額返金いたします。お問い合わせはメールでお願いします。</td></tr>
+<tr><th>お支払い方法</th><td>クレジットカードなど、決済サービスStripeの購入画面に表示されるお支払い方法がご利用いただけます。</td></tr>
+<tr><th>お支払い時期</th><td>購入画面でお手続きが完了した時点でお支払いが確定します。カードの引き落とし日は、各カード会社の規定によります。</td></tr>
+<tr><th>商品の引渡時期</th><td>お支払い完了後すぐに表示される購入完了ページで購入コードをお渡しし、そのままご利用いただけます。</td></tr>
+<tr><th>返品・キャンセル・返金</th><td>デジタル商品の性質上、お支払い完了後の返品・キャンセルはお受けしておりません。<br>ただし、商品の不具合でご利用いただけない場合に限り、ご購入日から7日以内にメールでお問い合わせください。内容を確認のうえ、ご購入代金を返金いたします。</td></tr>
+<tr><th>購入コードの利用</th><td>1つの購入コードでご利用いただけるのは1台です。機種変更のときは、1回だけ新しい端末に移せます。購入コードは人に教えないでください。</td></tr>
 <tr><th>動作環境</th><td>各商品ページの「動作環境」をご確認ください。</td></tr>
 <tr><th>販売数量・申込期間の制限</th><td>特にありません。</td></tr>
 </table>
-<p class="note">所在地・電話番号は、ご購入者様には購入完了画面と購入確認メールでお知らせします。ご購入前に確認したい方は、メールでご請求いただければ遅滞なく開示いたします。</p>
-<p class="note">最終更新：<span data-v="updated"></span></p>
+<p class="note">所在地・電話番号を知りたい方は、<a href="contact.html">お問い合わせ</a>からメールでご請求ください。遅滞なくお知らせします。</p>
+<p class="note">最終更新：<span data-v="legalUpdated"></span></p>
 <script>
 document.querySelectorAll("[data-v]").forEach(el=>{const v=(window.SHOP||{})[el.dataset.v];if(v){el.textContent=v}else{el.textContent="【未設定：管理画面の「お店の設定」で入力してください】";el.classList.add("empty")}});
 </script></main></body></html>

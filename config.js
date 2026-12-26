@@ -2,9 +2,9 @@
 window.SHOP = {
   name: 'PingPongMaster',
   tagline: '沖縄から発信する卓球の総合サイト。学ぶ・遊ぶ・手に入れる。',
-  seller: '',        // 販売事業者名（個人なら氏名）
-  manager: '',       // 運営統括責任者（個人なら氏名）
-  email: '',         // お問い合わせ用メールアドレス
+  seller: 'PingPongMaster（東恩納 伸也）',   // 販売事業者名（個人なら氏名）
+  manager: '東恩納 伸也',   // 運営統括責任者（個人なら氏名）
+  email: '821nhm@gmail.com',   // お問い合わせ用メールアドレス
   learnUrl: 'https://pingpongai-fy83ekxm.manus.space/',   // 学習サイト（Manus）のアドレス
   lineUrl: '',       // LINE公式アカウントの友だち追加URL（https://lin.ee/...）
   youtubeUrl: '',    // YouTubeチャンネルのURL
@@ -17,7 +17,9 @@ window.SHOP = {
     { date: '2026-11-11', title: '卓球ゲーム「PING PONG MASTER」を公開しました（無料で2回遊べます）', url: 'game/' },
     { date: '2026-11-11', title: '技を学ぶページを公開しました（ドライブ・チキータなど11種類）', url: 'learn.html' }
   ],
-  addressNote: '請求があった場合には遅滞なく開示いたします（ご購入者様には購入完了画面と購入確認メールでお知らせします）。',
-  phoneNote: '請求があった場合には遅滞なく開示いたします（ご購入者様には購入完了画面と購入確認メールでお知らせします）。',
+  addressNote: '請求があった場合には、遅滞なく電子メールにて開示いたします。',
+  phoneNote: '請求があった場合には、遅滞なく電子メールにて開示いたします。',
+  hours: '毎日 8:30〜22:00（お返事はメールでいたします）',   // お問い合わせ受付時間
+  legalUpdated: '2026年12月26日',   // 特商法・プライバシーポリシー・お問い合わせの最終更新日
   updated: '2026年11月30日'
 };
