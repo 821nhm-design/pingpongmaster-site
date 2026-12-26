@@ -187,7 +187,7 @@ async function mailOrder(env, origin, d, session) {
   await sendMail(env, d.email, `【${shop}】ご購入ありがとうございます（ご注文の確認）`,
     `<p>このたびは${h(shop)}でご購入いただき、ありがとうございます。お支払いを確認しました。</p>${itemsHtml(d.items)}
      <p>ゲーム・学習サイトとも、1つの購入コードで使える端末は1台です。機種変更のときは、新しい端末でこのメールアドレスと購入コードを入力すると、引っ越しできます（引っ越しは1回まで。前の端末では使えなくなります）。購入コードは人に教えないでください。</p>
-     <p>デジタル商品のため、お支払い後の返品・キャンセルはお受けしていません。不具合で使えない場合は、このメールにご返信ください。</p>${mailFooter(env, origin)}`);
+     <p>デジタル商品のため、お支払い後の返品・キャンセルはお受けしていません。不具合で使えない場合に限り、ご購入日から7日以内にこのメールにご返信いただければ、確認のうえ返金します。</p>${mailFooter(env, origin)}`);
   if (env.SELLER_EMAIL) await sendMail(env, env.SELLER_EMAIL, `【${shop}】注文が入りました：${d.items.map(i => i.name).join('、')}`,
     `<p>新しい注文がありました。</p><p>商品：${h(d.items.map(i => i.name).join('、'))}<br>金額：¥${Number(session.amount_total || 0).toLocaleString('ja-JP')}<br>購入者：${h(d.email)}<br>日時：${new Date().toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' })}</p><p>受け取り（ダウンロード）されると、もう一度お知らせします。注文一覧：${h(origin)}/orders.html</p>`);
 }
